@@ -1,0 +1,23 @@
+{
+  "record_type": "user_provided_curriculum_information",
+  "source_id": "S1",
+  "course": {
+    "course_id": "ES-BTM101",
+    "course_name": "Engineering Graphics"
+  },
+  "representation": "machine-readable registry record derived from curriculum information supplied to this project",
+  "is_original_source_file": false,
+  "modules": [
+    {"module_id": "M1", "name": "Lines, Lettering, Dimensioning, Scales and Engineering Curves"},
+    {"module_id": "M2", "name": "Projection of Points and Lines"},
+    {"module_id": "M3", "name": "Projection of Planes"},
+    {"module_id": "M4", "name": "Projection of Regular Solids"},
+    {"module_id": "M5", "name": "Advanced Engineering Graphics"}
+  ],
+  "provenance": {
+    "provided_by": "project user",
+    "collection_date": "2026-08-23",
+    "original_document_present": false,
+    "notes": "This record does not claim to be or replace an original SPCE syllabus document."
+  }
+}

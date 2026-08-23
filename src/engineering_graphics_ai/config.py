@@ -1,0 +1,20 @@
+"""Central, environment-driven project configuration."""
+
+from pydantic import Field
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    """Runtime settings. Secrets are supplied through environment variables."""
+
+    model_config = SettingsConfigDict(env_file=".env", env_prefix="EGAI_", extra="ignore")
+
+    llm_provider: str = "mock"
+    llm_model: str | None = None
+    api_key: str | None = Field(default=None, repr=False)
+    embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
+    dataset_version: str = "0.1.0"
+    log_level: str = "INFO"
+
+
+settings = Settings()

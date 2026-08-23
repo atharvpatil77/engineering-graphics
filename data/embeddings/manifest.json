@@ -1,0 +1,9 @@
+{
+  "format_version": "1",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_dimension": 384,
+  "knowledge_unit_count": 50,
+  "normalization_policy": "l2_normalized_sentence_transformer_embeddings",
+  "build_timestamp": "2026-08-23T19:06:49.062887+00:00",
+  "knowledge_corpus_hash": "2d6a75f04584a41cf414f6c45f8c7e2d95b46df729e583e15ea08373a7c817f4"
+}
