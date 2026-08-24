@@ -1,0 +1,89 @@
+"""Cross-encoder rerankers for second-stage candidate re-ranking."""
+
+from __future__ import annotations
+
+from typing import Sequence
+from engineering_graphics_ai.retrieval.interfaces import Reranker, RetrievedChunk
+
+
+DEFAULT_RERANKER_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+
+
+class CrossEncoderReranker:
+    """Second-stage neural re-ranker using a cross-encoder model.
+
+    Evaluates full cross-attention between the query and candidate documents,
+    enabling fine-grained semantic disambiguation among top dense retrieval candidates.
+    """
+
+    def __init__(self, model_name: str = DEFAULT_RERANKER_MODEL) -> None:
+        self.model_name = model_name
+        self._model = None  # Lazy initialization
+
+    def _get_model(self):
+        if self._model is None:
+            from sentence_transformers import CrossEncoder
+            self._model = CrossEncoder(self.model_name)
+        return self._model
+
+    def rerank(
+        self,
+        query: str,
+        chunks: Sequence[RetrievedChunk],
+    ) -> list[RetrievedChunk]:
+        """Rerank a sequence of retrieved chunks against *query* using cross-attention.
+
+        Args:
+            query: The user's query string.
+            chunks: Candidate chunks retrieved from the first-stage dense index.
+
+        Returns:
+            A new list of ``RetrievedChunk`` objects ordered by descending cross-encoder score.
+        """
+        if not chunks:
+            return []
+
+        model = self._get_model()
+
+        # Format candidates with Title and Content for cross-attention
+        pairs = [
+            (query, f"Title: {chunk.title}\nContent: {chunk.content}")
+            for chunk in chunks
+        ]
+
+        scores = model.predict(pairs)
+
+        # Pair chunks with new scores and sort descending
+        scored_chunks: list[RetrievedChunk] = []
+        for chunk, score in zip(chunks, scores):
+            dump = chunk.model_dump()
+            dump["score"] = float(score)
+            scored_chunks.append(RetrievedChunk.model_validate(dump))
+
+        scored_chunks.sort(key=lambda c: c.score, reverse=True)
+        return scored_chunks
+
+
+class FakeReranker:
+    """Deterministic in-memory reranker for testing without ML dependencies."""
+
+    def __init__(self, scores: dict[str, float] | None = None) -> None:
+        self.scores = scores or {}
+
+    def rerank(
+        self,
+        query: str,
+        chunks: Sequence[RetrievedChunk],
+    ) -> list[RetrievedChunk]:
+        if not chunks:
+            return []
+
+        scored_chunks: list[RetrievedChunk] = []
+        for chunk in chunks:
+            new_score = self.scores.get(chunk.id, chunk.score)
+            dump = chunk.model_dump()
+            dump["score"] = float(new_score)
+            scored_chunks.append(RetrievedChunk.model_validate(dump))
+
+        scored_chunks.sort(key=lambda c: c.score, reverse=True)
+        return scored_chunks

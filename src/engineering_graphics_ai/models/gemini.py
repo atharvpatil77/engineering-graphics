@@ -20,7 +20,7 @@ _GEMINI_ENDPOINT = (
     "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 )
 
-DEFAULT_MODEL = "gemini-2.0-flash"
+DEFAULT_MODEL = "gemini-3.6-flash"
 
 # HTTP status codes that are safe to retry (transient server-side errors).
 # 4xx errors other than 429 indicate client problems that won't be resolved by retrying.

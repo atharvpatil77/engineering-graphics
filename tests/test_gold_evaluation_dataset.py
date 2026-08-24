@@ -93,7 +93,7 @@ def test_gold_questions_have_valid_taxonomy_and_types() -> None:
 def test_all_expected_knowledge_units_exist_in_corpus() -> None:
     """Every KnowledgeUnit referenced by a gold question must exist in data/knowledge/."""
     known_ku_ids = _load_all_knowledge_unit_ids()
-    assert len(known_ku_ids) == 50, f"Expected 50 KUs in corpus, found {len(known_ku_ids)}"
+    assert len(known_ku_ids) >= 50, f"Expected at least 50 KUs in corpus, found {len(known_ku_ids)}"
 
     questions = load_gold_questions()
     for q in questions:

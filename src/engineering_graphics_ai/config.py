@@ -1,5 +1,7 @@
 """Central, environment-driven project configuration."""
 
+import os
+
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -11,7 +13,10 @@ class Settings(BaseSettings):
 
     llm_provider: str = "mock"
     llm_model: str | None = None
-    api_key: str | None = Field(default=None, repr=False)
+    api_key: str | None = Field(
+        default_factory=lambda: os.getenv("EGAI_API_KEY") or os.getenv("GEMINI_API_KEY"),
+        repr=False,
+    )
     llm_timeout: float = Field(
         default=60.0,
         gt=0,

@@ -9,7 +9,7 @@ import numpy as np
 
 from engineering_graphics_ai.embeddings.embedder import KnowledgeEmbedder
 from engineering_graphics_ai.embeddings.build_index import KNOWLEDGE_ROOT, MANIFEST_FILE, knowledge_corpus_hash
-from engineering_graphics_ai.retrieval.interfaces import RetrievedChunk
+from engineering_graphics_ai.retrieval.interfaces import Reranker, RetrievedChunk
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
@@ -30,6 +30,8 @@ class KnowledgeRetriever:
         manifest_file: Path | None = None,
         embedder: KnowledgeEmbedder | None = None,
         knowledge_root: Path = KNOWLEDGE_ROOT,
+        reranker: Reranker | None = None,
+        rerank_depth: int | None = None,
     ) -> None:
         if not embeddings_file.exists():
             raise FileNotFoundError(
@@ -62,11 +64,15 @@ class KnowledgeRetriever:
             self._validate_manifest(resolved_manifest, knowledge_root)
 
         self.embedder = embedder or KnowledgeEmbedder()
+        self.reranker = reranker
+        self.rerank_depth = rerank_depth
 
     def _validate_manifest(self, manifest_file: Path, knowledge_root: Path) -> None:
         if not manifest_file.exists():
-            raise FileNotFoundError(f"Embedding manifest not found: {manifest_file}")
+            raise FileNotFoundError(f"Manifest file not found: {manifest_file}")
+
         manifest = json.loads(manifest_file.read_text(encoding="utf-8"))
+
         if manifest.get("knowledge_unit_count") != len(self.metadata):
             raise ValueError("Manifest knowledge-unit count does not match metadata.")
         if manifest.get("embedding_dimension") != int(self.embeddings.shape[1]):
@@ -85,8 +91,18 @@ class KnowledgeRetriever:
         limit: int = 5,
         *,
         top_k: int | None = None,
+        reranker: Reranker | None = None,
+        rerank_depth: int | None = None,
     ) -> list[RetrievedChunk]:
-        """Return the most relevant knowledge units for a query."""
+        """Return the most relevant knowledge units for a query.
+
+        Args:
+            query: The user's query.
+            limit: Final number of ranked chunks to return.
+            top_k: Legacy alias for limit.
+            reranker: Optional second-stage reranker (overrides instance reranker).
+            rerank_depth: Number of first-stage dense candidates to feed into the reranker.
+        """
 
         if not query.strip():
             raise ValueError("Query cannot be empty.")
@@ -96,6 +112,10 @@ class KnowledgeRetriever:
         if limit < 1:
             raise ValueError("limit must be at least 1.")
 
+        active_reranker = reranker or self.reranker
+        active_depth = rerank_depth or self.rerank_depth
+        initial_limit = max(limit, active_depth or limit) if active_reranker else limit
+
         query_embedding = np.asarray(
             self.embedder.embed_text(query),
             dtype=np.float32,
@@ -104,7 +124,7 @@ class KnowledgeRetriever:
         # Embeddings are normalized, so dot product equals cosine similarity.
         scores = self.embeddings @ query_embedding
 
-        ranked_indices = np.argsort(scores)[::-1][:limit]
+        ranked_indices = np.argsort(scores)[::-1][:initial_limit]
 
         results: list[RetrievedChunk] = []
 
@@ -114,5 +134,9 @@ class KnowledgeRetriever:
                 "score": float(scores[index]),
             })
             results.append(result)
+
+        if active_reranker is not None:
+            reranked = active_reranker.rerank(query, results)
+            return reranked[:limit]
 
         return results

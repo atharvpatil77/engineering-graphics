@@ -1,0 +1,2537 @@
+{
+  "timestamp": "2026-08-24T13:33:33.210634+00:00",
+  "model": "gemini-3.5-flash-lite",
+  "dense_results": [
+    {
+      "question_id": "GOLD-001",
+      "question": "What is the definition of a point in Engineering Graphics and how is it represented in technical drawing?",
+      "expected_ids": [
+        "KU-0001"
+      ],
+      "retrieved_ids": [
+        "KU-0001",
+        "KU-0002",
+        "KU-0004",
+        "KU-0044",
+        "KU-0035"
+      ],
+      "first_rank": 1,
+      "generated_answer": "Based on the provided engineering graphics knowledge context:\n\n**Definition:**\nA point is a theoretical location that has neither width, height, nor depth, and it describes an exact location in space [KU-0001].\n\n**Representation:**\nIn technical drawing, a point is represented as a small cross made of dashes [KU-0001].\n\n*Source:* S3-B (`s3-b-lecture2-geometrical-construction`), Page 8 [KU-0001].",
+      "reference_answer": "A point is a theoretical location that has neither width, height, nor depth. It describes an exact location in space and is represented in technical drawing as a small cross made of dashes.",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.9375,
+        "groundedness_score": 0.5938,
+        "procedural_order_score": 1.0,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 13,
+        "composite_score": 0.836
+      },
+      "latency": 1.483175299999857
+    },
+    {
+      "question_id": "GOLD-002",
+      "question": "Why do we use points in geometric construction and where are they typically placed?",
+      "expected_ids": [
+        "KU-0002"
+      ],
+      "retrieved_ids": [
+        "KU-0002",
+        "KU-0001",
+        "KU-0008",
+        "KU-0004",
+        "KU-0044"
+      ],
+      "first_rank": 1,
+      "generated_answer": "Based on the provided engineering graphics knowledge, points are used to mark locations of centers and loci, as well as intersections, ends, and middle positions of geometric entities (Source: S3-B, Page 9). \n\nRegarding where they are typically placed, a point describes an exact location in space, and it is used to mark these specific locations and positions of geometric entities (Source: S3-B, Pages 8-9).",
+      "reference_answer": "A point is used to mark locations of centers and loci, as well as intersections, ends, and middle positions of geometric entities.",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.981,
+        "groundedness_score": 0.6,
+        "procedural_order_score": 1.0,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 12,
+        "composite_score": 0.8534
+      },
+      "latency": 0.976711700001033
+    },
+    {
+      "question_id": "GOLD-003",
+      "question": "Define a line in Engineering Graphics and explain what a ray is.",
+      "expected_ids": [
+        "KU-0003"
+      ],
+      "retrieved_ids": [
+        "KU-0003",
+        "KU-0004",
+        "KU-0011",
+        "KU-0010",
+        "KU-0030"
+      ],
+      "first_rank": 1,
+      "generated_answer": "Based on the provided Engineering Graphics knowledge context:\n\n**Definition:**\n* **Line:** A line is a geometric primitive that has length and direction, but no thickness. It may be straight, curved, or a combination of these. Lines can have relationships or conditions such as parallel, intersecting, and tangent, and may have a specific or non-specific length [KU-0003, Source: S3-B, Page: 10].\n\n**Concept:**\n* **Ray:** A ray is a straight line that extends to infinity from a specified point [KU-0003, Source: S3-B, Page: 10].",
+      "reference_answer": "A line is a geometric primitive that has length and direction, but no thickness. It may be straight, curved, or a combination of these. Lines can have relationships or conditions such as parallel, intersecting, and tangent. A line may have a specific or non-specific length. A ray is a straight line that extends to infinity from a specified point.",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.9789,
+        "groundedness_score": 0.6667,
+        "procedural_order_score": 1.0,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 11,
+        "composite_score": 0.876
+      },
+      "latency": 1.3622737000005145
+    },
+    {
+      "question_id": "GOLD-004",
+      "question": "What is a planar tangent condition in geometric drawing?",
+      "expected_ids": [
+        "KU-0007"
+      ],
+      "retrieved_ids": [
+        "KU-0007",
+        "KU-0011",
+        "KU-0010",
+        "KU-0004",
+        "KU-0009"
+      ],
+      "first_rank": 1,
+      "generated_answer": "Based on the supplied Engineering Graphics knowledge context:\n\n**Definition:**\nA planar tangent condition exists when two geometric forms meet at a single point and do not intersect (Source: S3-B, page 14).\n\n**Key Concepts:**\n- Tangent\n- Tangent condition\n- Single point\n- Geometric forms \n\n(Source: S3-B, page 14)",
+      "reference_answer": "A planar tangent condition exists when two geometric forms meet at a single point and do not intersect.",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 1.0,
+        "groundedness_score": 0.5217,
+        "procedural_order_score": 1.0,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 11,
+        "composite_score": 0.8326
+      },
+      "latency": 1.386121199999252
+    },
+    {
+      "question_id": "GOLD-005",
+      "question": "Can geometric construction techniques be used to find where a circle or arc meets a line tangentially?",
+      "expected_ids": [
+        "KU-0008"
+      ],
+      "retrieved_ids": [
+        "KU-0008",
+        "KU-0009",
+        "KU-0011",
+        "KU-0010",
+        "KU-0021"
+      ],
+      "first_rank": 1,
+      "generated_answer": "Yes. Geometric construction can be used to locate tangent points on circles and arcs (Source: S3-B, Document: s3-b-lecture2-geometrical-construction, page 15).",
+      "reference_answer": "Yes, geometric construction can be used to locate tangent points on circles and arcs.",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 1.0,
+        "groundedness_score": 0.5714,
+        "procedural_order_score": 1.0,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 6,
+        "composite_score": 0.85
+      },
+      "latency": 0.9787307999995392
+    },
+    {
+      "question_id": "GOLD-006",
+      "question": "What is the procedure for bisecting a line in engineering drawing?",
+      "expected_ids": [
+        "KU-0005"
+      ],
+      "retrieved_ids": [
+        "KU-0005",
+        "KU-0006",
+        "KU-0004",
+        "KU-0044",
+        "KU-0011"
+      ],
+      "first_rank": 1,
+      "generated_answer": "Based on the supplied engineering graphics knowledge, the procedure for bisecting a line is:\n\n**Procedure:**\n1. Construct the required geometry for the line.\n2. Locate the midpoint of the line.\n\n*(Source: S3-B, s3-b-lecture2-geometrical-construction, page 12)*",
+      "reference_answer": "A line can be bisected by: 1. Constructing the required geometry for the line. 2. Locating the midpoint of the line.",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.5534,
+        "groundedness_score": 0.4444,
+        "procedural_order_score": 1.0,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 10,
+        "composite_score": 0.6492
+      },
+      "latency": 0.9957548999991559
+    },
+    {
+      "question_id": "GOLD-007",
+      "question": "How do I divide a line into equal parts using geometric construction?",
+      "expected_ids": [
+        "KU-0006"
+      ],
+      "retrieved_ids": [
+        "KU-0006",
+        "KU-0004",
+        "KU-0005",
+        "KU-0003",
+        "KU-0012"
+      ],
+      "first_rank": 1,
+      "generated_answer": "To divide a line into equal parts using geometric construction, you can use an auxiliary line and parallel construction lines (Source: S3-B, Document: s3-b-lecture2-geometrical-construction, p. 13). \n\n**Key Concepts:**\n* Equal division, line construction, auxiliary line, parallel lines, equal parts (Source: S3-B, Document: s3-b-lecture2-geometrical-construction, p. 13)\n\n**Procedure:**\n1. Draw line MO at a convenient angle, preferably an acute angle, from point M.\n2. From M along MO, mark equal divisions of a convenient length.\n3. Draw the required joining line.\n4. Draw lines parallel to the joining line through the remaining division points on MO.\n5. Use the intersections of these parallel lines with the given line to obtain equal divisions.\n\n*(Source: S3-B, Document: s3-b-lecture2-geometrical-construction, page 13)*",
+      "reference_answer": "To divide a line into equal parts: 1. Draw line MO at a convenient angle, preferably an acute angle, from point M. 2. From M along MO, mark equal divisions of a convenient length. 3. Draw the required joining line. 4. Draw lines parallel to the joining line through the remaining division points on MO. 5. Use the intersections of these parallel lines with the given line to obtain equal divisions.",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.994,
+        "groundedness_score": 0.7632,
+        "procedural_order_score": 0.8571,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 9,
+        "composite_score": 0.8936
+      },
+      "latency": 1.2958034000002954
+    },
+    {
+      "question_id": "GOLD-008",
+      "question": "I have a line AB and a point T on it. How do I construct an arc of a given radius tangent to AB at T?",
+      "expected_ids": [
+        "KU-0009"
+      ],
+      "retrieved_ids": [
+        "KU-0009",
+        "KU-0021",
+        "KU-0010",
+        "KU-0011",
+        "KU-0008"
+      ],
+      "first_rank": 1,
+      "generated_answer": "To construct an arc of a given radius tangent to the line AB at a given tangent point T, follow this procedure:\n\n1. Given line AB and tangent point T (Source: S3-B, p. 16).\n2. Construct a line perpendicular to AB through T (Source: S3-B, p. 16).\n3. Locate the center of the arc on the perpendicular line using the required radius (Source: S3-B, p. 16).\n4. Set the compass to the required radius (Source: S3-B, p. 16).\n5. Draw the arc so that it is tangent to the line through T (Source: S3-B, p. 16).\n\n**Source and Provenance:**\n* Document: `s3-b-lecture2-geometrical-construction` (Source: S3-B), Page 16.",
+      "reference_answer": "To draw an arc tangent to a given point on a line: 1. Given line AB and tangent point T. 2. Construct a line perpendicular to AB through T. 3. Locate the center of the arc on the perpendicular line using the required radius. 4. Set the compass to the required radius. 5. Draw the arc so that it is tangent to the line through T.",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.9172,
+        "groundedness_score": 0.6667,
+        "procedural_order_score": 0.6,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 8,
+        "composite_score": 0.7944
+      },
+      "latency": 1.5699125999999524
+    },
+    {
+      "question_id": "GOLD-009",
+      "question": "Describe how to construct a regular polygon of a given side length AB using the semicircle method.",
+      "expected_ids": [
+        "KU-0012"
+      ],
+      "retrieved_ids": [
+        "KU-0012",
+        "KU-0014",
+        "KU-0013",
+        "KU-0016",
+        "KU-0015"
+      ],
+      "first_rank": 1,
+      "generated_answer": "Based on the supplied Engineering Graphics knowledge context, here is the procedure for the construction of a regular polygon of a given length:\n\n**Definitions and Concepts:**\n* **Key concepts:** regular polygon, given length, side length, semicircle, division points (Source: S3-B, Document: s3-b-lecture2-geometrical-construction, page 19).\n\n**Procedure:**\n1. Draw a line of length AB.\n2. With A as centre and radius AB, draw a semicircle.\n3. Divide the semicircle into the required number of sides.\n4. Draw a line joining A with the appropriate division point.\n\n**Source Reference:**\n* Source: S3-B, Document: s3-b-lecture2-geometrical-construction, page 19",
+      "reference_answer": "To construct a regular polygon of given length: 1. Draw a line of length AB. 2. With A as centre and radius AB, draw a semicircle. 3. Divide the semicircle into the required number of sides. 4. Draw a line joining A with the appropriate division point.",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.9295,
+        "groundedness_score": 0.5405,
+        "procedural_order_score": 0.75,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 17,
+        "composite_score": 0.777
+      },
+      "latency": 1.5824190999992425
+    },
+    {
+      "question_id": "GOLD-010",
+      "question": "How is a regular polygon construction completed using the inscribed circle or arc method?",
+      "expected_ids": [
+        "KU-0013"
+      ],
+      "retrieved_ids": [
+        "KU-0013",
+        "KU-0016",
+        "KU-0014",
+        "KU-0015",
+        "KU-0012"
+      ],
+      "first_rank": 1,
+      "generated_answer": "Based on the provided Engineering Graphics knowledge context, here are the definitions, concepts, and procedure for the regular polygon construction completed using the inscribed circle or arc method:\n\n### Concepts and Definitions\n* **Key concepts:** regular polygon, perpendicular bisector, circumference, inscribed circle method, arc method (Source: S3-B, Page 20).\n\n### Procedure\n1. Locate O from the perpendicular bisectors of A2 and AB.\n2. Draw a circle with centre O and radius OA.\n3. Using length A2, mark the required points on the circumference.\n4. Alternatively, use the arc method from the appropriate centre.\n5. Repeat the construction for the remaining polygon points.\n\n*(Source: S3-B, Document: s3-b-lecture2-geometrical-construction, Page: 20)*",
+      "reference_answer": "To complete regular polygon construction: 1. Locate O from the perpendicular bisectors of A2 and AB. 2. Draw a circle with centre O and radius OA. 3. Using length A2, mark the required points on the circumference. 4. Alternatively, use the arc method from the appropriate centre. 5. Repeat the construction for the remaining polygon points.",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.9528,
+        "groundedness_score": 0.619,
+        "procedural_order_score": 0.8333,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 16,
+        "composite_score": 0.8251
+      },
+      "latency": 1.4632653999997274
+    },
+    {
+      "question_id": "GOLD-011",
+      "question": "What is the general method for drawing regular polygons such as squares, pentagons, and hexagons from a given side length AB?",
+      "expected_ids": [
+        "KU-0014"
+      ],
+      "retrieved_ids": [
+        "KU-0014",
+        "KU-0012",
+        "KU-0016",
+        "KU-0013",
+        "KU-0018"
+      ],
+      "first_rank": 1,
+      "generated_answer": "Based on the supplied Engineering Graphics knowledge context, the general method for obtaining regular polygons such as a square, pentagon, hexagon, heptagon, and octagon from a given side length is a procedure consisting of the following steps:\n\n1. Draw AB equal to the given polygon side length. (Source: S3-B, Document: s3-b-lecture2-geometrical-construction, page 21)\n2. At B, draw BP perpendicular to AB and equal to AB. (Source: S3-B, Document: s3-b-lecture2-geometrical-construction, page 21)\n3. Draw straight line AP. (Source: S3-B, Document: s3-b-lecture2-geometrical-construction, page 21)\n4. With B as centre and radius AB, draw the required arc. (Source: S3-B, Document: s3-b-lecture2-geometrical-construction, page 21)\n5. Use the perpendicular bisector of AB to locate the required construction points. (Source: S3-B, Document: s3-b-lecture2-geometrical-construction, page 21)\n6. Construct circles with the corresponding centres and radii. (Source: S3-B, Document: s3-b-lecture2-geometrical-construction, page 21)\n7. Inscribe the required regular polygons in the respective circles. (Source: S3-B, Document: s3-b-lecture2-geometrical-construction, page 21)",
+      "reference_answer": "The general method is: 1. Draw AB equal to the given polygon side length. 2. At B, draw BP perpendicular to AB and equal to AB. 3. Draw straight line AP. 4. With B as centre and radius AB, draw the required arc. 5. Use the perpendicular bisector of AB to locate the required construction points. 6. Construct circles with the corresponding centres and radii. 7. Inscribe the required regular polygons in the respective circles.",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.9543,
+        "groundedness_score": 0.68,
+        "procedural_order_score": 0.5385,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 16,
+        "composite_score": 0.8028
+      },
+      "latency": 1.4784981000011612
+    },
+    {
+      "question_id": "GOLD-012",
+      "question": "How do you inscribe a circle inside a regular polygon?",
+      "expected_ids": [
+        "KU-0015"
+      ],
+      "retrieved_ids": [
+        "KU-0015",
+        "KU-0016",
+        "KU-0017",
+        "KU-0020",
+        "KU-0018"
+      ],
+      "first_rank": 1,
+      "generated_answer": "To inscribe a circle inside a regular polygon, follow the procedure below:\n\n**Procedure:**\n1. Bisect two adjacent internal angles of the polygon.\n2. Locate their intersection at O.\n3. From O, draw a perpendicular to one side of the polygon.\n4. Use the perpendicular distance as the radius.\n5. Draw the circle with O as centre.\n\n**Key concepts:** regular polygon, inscribed circle, angle bisector, perpendicular, radius  \n**Source:** S3-B (`s3-b-lecture2-geometrical-construction`, page 22)",
+      "reference_answer": "To inscribe a circle inside a regular polygon: 1. Bisect two adjacent internal angles of the polygon. 2. Locate their intersection at O. 3. From O, draw a perpendicular to one side of the polygon. 4. Use the perpendicular distance as the radius. 5. Draw the circle with O as centre.",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.9917,
+        "groundedness_score": 0.7273,
+        "procedural_order_score": 1.0,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 9,
+        "composite_score": 0.9017
+      },
+      "latency": 1.213856799999121
+    },
+    {
+      "question_id": "GOLD-013",
+      "question": "Explain the procedure to inscribe a regular polygon of n sides inside a given circle.",
+      "expected_ids": [
+        "KU-0016"
+      ],
+      "retrieved_ids": [
+        "KU-0016",
+        "KU-0015",
+        "KU-0017",
+        "KU-0020",
+        "KU-0018"
+      ],
+      "first_rank": 1,
+      "generated_answer": "Based on the supplied Engineering Graphics knowledge context, here is the procedure to inscribe a regular polygon in a circle:\n\n**Procedure:**\n1. Draw the circle with diameter AB.\n2. Divide AB into n equal parts.\n3. Number the division points.\n4. With A and B as centres and radius AB, draw arcs intersecting at P.\n5. Draw line P2 and extend it to meet the circle at C.\n6. Use AC as the length of the polygon side.\n\n**Source and Provenance:**\n* Source: S3-B\n* Document: s3-b-lecture2-geometrical-construction\n* Page: 23",
+      "reference_answer": "To inscribe a regular polygon in a circle: 1. Draw the circle with diameter AB. 2. Divide AB into n equal parts. 3. Number the division points. 4. With A and B as centres and radius AB, draw arcs intersecting at P. 5. Draw line P2 and extend it to meet the circle at C. 6. Use AC as the length of the polygon side.",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.9937,
+        "groundedness_score": 0.6216,
+        "procedural_order_score": 1.0,
+        "citation_score": 0.5,
+        "unsupported_claims_count": 14,
+        "composite_score": 0.7904
+      },
+      "latency": 1.2120248000010179
+    },
+    {
+      "question_id": "GOLD-014",
+      "question": "How can I construct an arc that is tangent to both a straight line and an existing arc?",
+      "expected_ids": [
+        "KU-0011"
+      ],
+      "retrieved_ids": [
+        "KU-0010",
+        "KU-0011",
+        "KU-0009",
+        "KU-0021",
+        "KU-0008"
+      ],
+      "first_rank": 2,
+      "generated_answer": "Based on the supplied Engineering Graphics knowledge context, an arc can be constructed tangent to a line and an arc, considering cases where the given entities intersect or do not intersect [KU-0011]. \n\n**Source Reference:**\n* Source: S3-B\n* Document: s3-b-lecture2-geometrical-construction\n* Page: 18\n\n*(Note: The supplied context states that this construction can be performed for intersecting and non-intersecting cases, but it does not provide the detailed procedural steps for this specific construction.)*",
+      "reference_answer": "An arc can be constructed tangent to a line and an arc by applying geometric construction considering cases where the given entities intersect or do not intersect.",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.8277,
+        "groundedness_score": 0.3824,
+        "procedural_order_score": 1.0,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 21,
+        "composite_score": 0.7235
+      },
+      "latency": 1.1192594000003737
+    },
+    {
+      "question_id": "GOLD-015",
+      "question": "How can equal circles be constructed inside a regular polygon such that each circle touches one side and two other circles?",
+      "expected_ids": [
+        "KU-0017"
+      ],
+      "retrieved_ids": [
+        "KU-0018",
+        "KU-0017",
+        "KU-0020",
+        "KU-0016",
+        "KU-0015"
+      ],
+      "first_rank": 2,
+      "generated_answer": "To construct equal circles inside a regular polygon so that each circle touches one side of the polygon and two other circles, follow the procedure below:\n\n**Procedure:**\n1. Draw bisectors of the polygon angles.\n2. Locate their intersection at O.\n3. Divide the polygon into corresponding triangles.\n4. Inscribe a circle in each triangle.\n\n**Key concepts:** regular polygon, equal circles, angle bisectors, inscribed circle\n\n**Source:** \n* Source: S3-B\n* Document: s3-b-lecture2-geometrical-construction\n* Page: 24",
+      "reference_answer": "To arrange equal circles inside a regular polygon: 1. Draw bisectors of the polygon angles. 2. Locate their intersection at O. 3. Divide the polygon into corresponding triangles. 4. Inscribe a circle in each triangle.",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.9303,
+        "groundedness_score": 0.6944,
+        "procedural_order_score": 1.0,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 11,
+        "composite_score": 0.8686
+      },
+      "latency": 1.2626560000007885
+    },
+    {
+      "question_id": "GOLD-016",
+      "question": "How do you construct a circle that is tangent to three inclined lines that do not form a triangle?",
+      "expected_ids": [
+        "KU-0019"
+      ],
+      "retrieved_ids": [
+        "KU-0019",
+        "KU-0009",
+        "KU-0010",
+        "KU-0021",
+        "KU-0011"
+      ],
+      "first_rank": 1,
+      "generated_answer": "To construct a circle that is tangent to three inclined lines that do not form a triangle, follow the procedure below:\n\n**Procedure:**\n1. Consider the three given lines.\n2. Draw the bisectors of two angles.\n3. Locate their intersection at O.\n4. From O, draw a perpendicular to one of the lines.\n5. Use the perpendicular distance OP as the radius.\n6. Draw the desired circle with O as centre.\n\n*(Source: S3-B, s3-b-lecture2-geometrical-construction, page 26)*",
+      "reference_answer": "To draw a circle touching three inclined lines: 1. Consider the three given lines. 2. Draw the bisectors of two angles. 3. Locate their intersection at O. 4. From O, draw a perpendicular to one of the lines. 5. Use the perpendicular distance OP as the radius. 6. Draw the desired circle with O as centre.",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.9398,
+        "groundedness_score": 0.75,
+        "procedural_order_score": 1.0,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 8,
+        "composite_score": 0.8914
+      },
+      "latency": 1.1609504000007291
+    },
+    {
+      "question_id": "GOLD-017",
+      "question": "What is the procedure for drawing common external tangents (open belt) to two circles of unequal radii?",
+      "expected_ids": [
+        "KU-0022"
+      ],
+      "retrieved_ids": [
+        "KU-0022",
+        "KU-0023",
+        "KU-0021",
+        "KU-0010",
+        "KU-0008"
+      ],
+      "first_rank": 1,
+      "generated_answer": "Based on the provided engineering graphics knowledge context, here is the procedure for the open-belt construction (which determines common external tangents to two circles of given radii):\n\n**Procedure:**\n1. With P as centre, draw an arc with radius equal to R - R1. (Source: S3-B, Page: 29)\n2. Locate the midpoint M of OP. (Source: S3-B, Page: 29)\n3. With M as centre, draw the required semicircle. (Source: S3-B, Page: 29)\n4. Locate the intersection T between the semicircle and the construction circle. (Source: S3-B, Page: 29)\n5. Draw PT and extend it to locate T1. (Source: S3-B, Page: 29)\n6. Draw OT2 parallel to PT1. (Source: S3-B, Page: 29)\n7. The line T1T2 is the required tangent. (Source: S3-B, Page: 29)",
+      "reference_answer": "The open-belt external tangent construction: 1. With P as centre, draw an arc with radius equal to R - R1. 2. Locate the midpoint M of OP. 3. With M as centre, draw the required semicircle. 4. Locate the intersection T between the semicircle and the construction circle. 5. Draw PT and extend it to locate T1. 6. Draw OT2 parallel to PT1. 7. The line T1T2 is the required tangent.",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.9394,
+        "groundedness_score": 0.75,
+        "procedural_order_score": 0.5,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 10,
+        "composite_score": 0.8163
+      },
+      "latency": 20.324401099998795
+    },
+    {
+      "question_id": "GOLD-018",
+      "question": "Explain how to construct common internal tangents (crossed belt) to two circles.",
+      "expected_ids": [
+        "KU-0023"
+      ],
+      "retrieved_ids": [
+        "KU-0023",
+        "KU-0022",
+        "KU-0021",
+        "KU-0010",
+        "KU-0008"
+      ],
+      "first_rank": 1,
+      "generated_answer": "Based on the provided Engineering Graphics knowledge context, here is the explanation for constructing common internal tangents (crossed belt) to two circles:\n\n### Concept\nThe crossed-belt construction determines common internal tangents to two circles (KU-0023).\n\n*Key concepts:* two circles, crossed belt, internal tangent, radii, tangent line (KU-0023).\n\n### Procedure\n1. With P as centre, draw an arc with radius equal to R + R1. (KU-0023)\n2. Through O, draw a tangent to this arc. (KU-0023)\n3. Draw line PT cutting the circle at T1. (KU-0023)\n4. Through O, draw OT2 parallel to PT1. (KU-0023)\n5. The line T1T2 is the required tangent. (KU-0023)\n\n**Source:** S3-B, Document: s3-b-lecture2-geometrical-construction, Page: 30 (KU-0023).",
+      "reference_answer": "The crossed-belt internal tangent construction: 1. With P as centre, draw an arc with radius equal to R + R1. 2. Through O, draw a tangent to this arc. 3. Draw line PT cutting the circle at T1. 4. Through O, draw OT2 parallel to PT1. 5. The line T1T2 is the required tangent.",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.9529,
+        "groundedness_score": 0.5814,
+        "procedural_order_score": 0.5333,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 18,
+        "composite_score": 0.767
+      },
+      "latency": 1.3615150000005087
+    },
+    {
+      "question_id": "GOLD-019",
+      "question": "Define a solid in Engineering Graphics and state how solids are mainly classified.",
+      "expected_ids": [
+        "KU-0024"
+      ],
+      "retrieved_ids": [
+        "KU-0024",
+        "KU-0028",
+        "KU-0034",
+        "KU-0029",
+        "KU-0044"
+      ],
+      "first_rank": 1,
+      "generated_answer": "Based on the provided engineering graphics knowledge context:\n\n**Definition:**\nA solid is a three-dimensional object having length, breadth and thickness and bounded by surfaces that may be plane, curved, or a combination of both (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, Page: 2).\n\n**Classification:**\nSolids are mainly classified as polyhedra and solids of revolution (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, Page: 2).",
+      "reference_answer": "A solid is a three-dimensional object having length, breadth and thickness and bounded by surfaces that may be plane, curved, or a combination of both. Solids are classified mainly as polyhedra and solids of revolution.",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.9543,
+        "groundedness_score": 0.5938,
+        "procedural_order_score": 1.0,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 13,
+        "composite_score": 0.8418
+      },
+      "latency": 1.3195106999992277
+    },
+    {
+      "question_id": "GOLD-020",
+      "question": "Name the five regular polyhedra and describe the faces of each.",
+      "expected_ids": [
+        "KU-0025"
+      ],
+      "retrieved_ids": [
+        "KU-0025",
+        "KU-0027",
+        "KU-0031",
+        "KU-0026",
+        "KU-0014"
+      ],
+      "first_rank": 1,
+      "generated_answer": "Based on the provided engineering graphics knowledge context, the five regular polyhedra and their faces are as follows:\n\n1. **Tetrahedron**: Has four equal equilateral triangular faces (Source: S3-B, Page: 3).\n2. **Cube or Hexahedron**: Has six equal square faces (Source: S3-B, Page: 3).\n3. **Octahedron**: Has eight equal equilateral triangular faces (Source: S3-B, Page: 3).\n4. **Dodecahedron**: Has twelve equal regular pentagonal faces (Source: S3-B, Page: 3).\n5. **Icosahedron**: Has twenty equal equilateral triangular faces (Source: S3-B, Page: 3).",
+      "reference_answer": "The five regular polyhedra are: 1. Tetrahedron \u2014 four equal equilateral triangular faces. 2. Cube or hexahedron \u2014 six equal square faces. 3. Octahedron \u2014 eight equal equilateral triangular faces. 4. Dodecahedron \u2014 twelve equal regular pentagonal faces. 5. Icosahedron \u2014 twenty equal equilateral triangular faces.",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.8359,
+        "groundedness_score": 0.6897,
+        "procedural_order_score": 1.0,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 9,
+        "composite_score": 0.834
+      },
+      "latency": 1.215757300000405
+    },
+    {
+      "question_id": "GOLD-021",
+      "question": "What is the difference between a prism and a pyramid in technical drawing?",
+      "expected_ids": [
+        "KU-0026",
+        "KU-0027"
+      ],
+      "retrieved_ids": [
+        "KU-0026",
+        "KU-0027",
+        "KU-0047",
+        "KU-0046",
+        "KU-0043"
+      ],
+      "first_rank": 1,
+      "generated_answer": "Based on the provided knowledge context, the definitions are as follows:\n\n* **Prism (Definition):** A prism is a polyhedron formed by two equal parallel regular polygonal end faces connected by side faces. The side faces are either rectangles or parallelograms (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, Page: 4).\n* **Pyramid (Definition):** A pyramid is a polyhedron having a plane surface as its base and a number of triangular side faces meeting at a point called the vertex or apex (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, Page: 5).\n\nThe available knowledge does not contain any further technical information comparing the differences between them beyond these definitions.",
+      "reference_answer": "A prism is a polyhedron formed by two equal parallel regular polygonal end faces connected by side faces that are either rectangles or parallelograms. A pyramid is a polyhedron having a plane surface as its base and a number of triangular side faces (inclined or slant faces) meeting at a point called the vertex or apex. The axis is the imaginary line connecting the apex and the center of the base.",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.7451,
+        "groundedness_score": 0.5294,
+        "procedural_order_score": 1.0,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 24,
+        "composite_score": 0.7461
+      },
+      "latency": 1.2739216999998462
+    },
+    {
+      "question_id": "GOLD-022",
+      "question": "What are solids of revolution, and what are the standard examples in Engineering Graphics?",
+      "expected_ids": [
+        "KU-0028"
+      ],
+      "retrieved_ids": [
+        "KU-0028",
+        "KU-0024",
+        "KU-0044",
+        "KU-0037",
+        "KU-0034"
+      ],
+      "first_rank": 1,
+      "generated_answer": "Based on the provided Engineering Graphics knowledge context:\n\n**Definition:**\n* A **solid of revolution** is a three-dimensional object (or solid) generated when a plane figure is revolved about one of its sides (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, pp. 2, 7).\n\n**Standard Examples:**\n* Cylinder\n* Cone\n* Sphere\n\n*(Source: S3-B, Document: s3-b-lecture10-projection-of-solids, Page: 7)*",
+      "reference_answer": "A solid of revolution is generated when a plane figure is revolved about one of its sides. Examples of solids of revolution are the cylinder, cone and sphere.",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.8615,
+        "groundedness_score": 0.5517,
+        "procedural_order_score": 1.0,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 13,
+        "composite_score": 0.7946
+      },
+      "latency": 1.2639581999992515
+    },
+    {
+      "question_id": "GOLD-023",
+      "question": "What are the general rules for showing visible versus hidden features in orthographic views?",
+      "expected_ids": [
+        "KU-0030"
+      ],
+      "retrieved_ids": [
+        "KU-0030",
+        "KU-0033",
+        "KU-0032",
+        "KU-0031",
+        "KU-0036"
+      ],
+      "first_rank": 1,
+      "generated_answer": "Based on the provided Engineering Graphics context, the general rules for showing visible versus hidden features in orthographic views are as follows:\n\n* **Concept (Visibility in Orthographic Views):** When drawing orthographic views of an object, visible details are shown as visible outlines while hidden details are represented by dashed lines. The rules of visibility are applied separately to the top, front and side views (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, p. 9).\n\nAdditionally, the procedures for specific views state:\n* **Front View:** The faces lying toward the front observer are visible, and the visible corners and their corresponding edges are shown by full lines (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, p. 11).\n* **Top View:** The highest portions of the object are visible (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, p. 10).\n* **Side View:** The faces lying on the corresponding side are visible, with visible corners and their corresponding edges represented by full lines, while edges that are hidden are represented according to the visibility rules (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, p. 12).",
+      "reference_answer": "When drawing orthographic views of an object, visible details are shown as visible outlines while hidden details are represented by dashed lines. The rules of visibility are applied separately to the top, front and side views.",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 1.0,
+        "groundedness_score": 0.6154,
+        "procedural_order_score": 1.0,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 20,
+        "composite_score": 0.8654
+      },
+      "latency": 1.4595406999997067
+    },
+    {
+      "question_id": "GOLD-024",
+      "question": "When looking at the top view of an object like a frustum of a pentagonal pyramid, which features are drawn with full visible lines?",
+      "expected_ids": [
+        "KU-0031"
+      ],
+      "retrieved_ids": [
+        "KU-0031",
+        "KU-0046",
+        "KU-0032",
+        "KU-0027",
+        "KU-0030"
+      ],
+      "first_rank": 1,
+      "generated_answer": "Based on the supplied knowledge context, in the top view, the highest portions of the object are visible, and for the frustum of a pentagonal pyramid, the upper pentagonal face is completely visible and its edges are represented by full lines (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, Page: 10).",
+      "reference_answer": "In the top view, the highest portions of the object are visible. For the frustum of a pentagonal pyramid, the upper pentagonal face is completely visible and its edges are represented by full lines.",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.9879,
+        "groundedness_score": 0.6154,
+        "procedural_order_score": 1.0,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 10,
+        "composite_score": 0.8612
+      },
+      "latency": 1.1664187999995193
+    },
+    {
+      "question_id": "GOLD-025",
+      "question": "What are the possible positions in which a solid may be placed with respect to the horizontal plane (HP) and vertical plane (VP)?",
+      "expected_ids": [
+        "KU-0034"
+      ],
+      "retrieved_ids": [
+        "KU-0034",
+        "KU-0035",
+        "KU-0037",
+        "KU-0036",
+        "KU-0038"
+      ],
+      "first_rank": 1,
+      "generated_answer": "Based on the supplied knowledge context, solids may be placed in different positions depending on how the axis of the solid is oriented with respect to HP, VP, or both [Knowledge 1]. Specifically:\n* The axis may be perpendicular to HP or VP [Knowledge 1].\n* The axis may be parallel to one reference plane and inclined to the other [Knowledge 1].\n* The axis may be inclined to both reference planes [Knowledge 1].\n\n**Source:** S3-B, Document: s3-b-lecture10-projection-of-solids, page 13.",
+      "reference_answer": "Solids may be placed on HP in different positions depending on how the axis of the solid is oriented with respect to HP, VP or both. The axis may be perpendicular to HP or VP, parallel to one reference plane and inclined to the other, or inclined to both reference planes.",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.9391,
+        "groundedness_score": 0.6429,
+        "procedural_order_score": 1.0,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 10,
+        "composite_score": 0.8537
+      },
+      "latency": 1.068978800001787
+    },
+    {
+      "question_id": "GOLD-026",
+      "question": "If a solid has its axis perpendicular to VP, in which orthographic view does its base appear in true shape?",
+      "expected_ids": [
+        "KU-0036"
+      ],
+      "retrieved_ids": [
+        "KU-0036",
+        "KU-0035",
+        "KU-0037",
+        "KU-0034",
+        "KU-0038"
+      ],
+      "first_rank": 1,
+      "generated_answer": "Based on the supplied knowledge context:\n\n**Concept:**\nWhen a solid is placed with its axis perpendicular to VP, its base is perpendicular to HP and parallel to VP. Therefore, in the front view, the base is projected in its true shape [KU-0036].\n\n**Source Reference:**\n- Source: S3-B (Document: `s3-b-lecture10-projection-of-solids`, Page: 18) [KU-0036]",
+      "reference_answer": "When a solid is placed with its axis perpendicular to VP, its base is perpendicular to HP and parallel to VP. Therefore, in the front view, the base is projected in its true shape.",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 1.0,
+        "groundedness_score": 0.56,
+        "procedural_order_score": 1.0,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 11,
+        "composite_score": 0.846
+      },
+      "latency": 1.1621529000003648
+    },
+    {
+      "question_id": "GOLD-027",
+      "question": "How do you construct the projections of a solid when it is required to rest with an edge of its base on HP?",
+      "expected_ids": [
+        "KU-0038"
+      ],
+      "retrieved_ids": [
+        "KU-0038",
+        "KU-0040",
+        "KU-0045",
+        "KU-0035",
+        "KU-0041"
+      ],
+      "first_rank": 1,
+      "generated_answer": "Based on the supplied knowledge context, here is the procedure for when a solid is required to rest with an edge of its base on HP.\n\n### Concept and Initial Position\nWhen a solid is required to rest with an edge of its base on HP, it is initially placed in the simple position with its base on HP [KU-0038]. The orientation is selected so that the required base edge is perpendicular to VP, or to the XY line in the top view, before the front view is tilted to obtain the required inclination [KU-0038].\n\n### Procedure\n1. Place the solid initially with its base on HP [KU-0038].\n2. Orient the required base edge perpendicular to VP [KU-0038].\n3. Draw the initial top and front views [KU-0038].\n4. Tilt the appropriate front view about the required resting edge [KU-0038].\n5. Redraw the view in the inclined position [KU-0038].\n\n**Source and Provenance:**\n* Source: S3-B [KU-0038]\n* Document: s3-b-lecture10-projection-of-solids [KU-0038]\n* Page: 23 [KU-0038]",
+      "reference_answer": "When a solid rests with an edge of its base on HP: 1. Place the solid initially with its base on HP. 2. Orient the required base edge perpendicular to VP (or to the XY line in the top view). 3. Draw the initial top and front views. 4. Tilt the appropriate front view about the required resting edge. 5. Redraw the view in the inclined position.",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.9268,
+        "groundedness_score": 0.6667,
+        "procedural_order_score": 1.0,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 15,
+        "composite_score": 0.8577
+      },
+      "latency": 1.7713710999996692
+    },
+    {
+      "question_id": "GOLD-028",
+      "question": "Explain the change of position method for drawing the projections of solids.",
+      "expected_ids": [
+        "KU-0044"
+      ],
+      "retrieved_ids": [
+        "KU-0044",
+        "KU-0034",
+        "KU-0038",
+        "KU-0036",
+        "KU-0035"
+      ],
+      "first_rank": 1,
+      "generated_answer": "Based on the supplied Engineering Graphics knowledge context, here is the explanation of the change of position method:\n\n### Concept\n* **Change of position method:** A method used for drawing projections of solids where the solid is placed first in a simple position and then tilted successively in two or three stages to obtain the final position (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, page 33). \n\n### Related Concepts and Contexts\n* **Positions of solids:** Solids may be placed on HP in different positions depending on how the axis is oriented with respect to HP, VP, or both (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, page 13). \n* **Simple position:** When a solid is placed on HP with its axis perpendicular to HP, its base lies on HP, which represents the simplest position of a solid (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, page 14).",
+      "reference_answer": "The change of position method places the solid first in a simple position and then tilts it successively in two or three stages to obtain the final position.",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.8254,
+        "groundedness_score": 0.617,
+        "procedural_order_score": 0.5,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 18,
+        "composite_score": 0.7298
+      },
+      "latency": 1.362188299999616
+    },
+    {
+      "question_id": "GOLD-029",
+      "question": "A cube of 30 mm side rests with one of its edges on HP such that a square face containing that edge is inclined at 30 degrees to HP and the resting edge is inclined at 60 degrees to VP. Describe the setup and projection requirements.",
+      "expected_ids": [
+        "KU-0045"
+      ],
+      "retrieved_ids": [
+        "KU-0045",
+        "KU-0046",
+        "KU-0038",
+        "KU-0049",
+        "KU-0041"
+      ],
+      "first_rank": 1,
+      "generated_answer": "Based on the supplied knowledge context, here are the setup and projection requirements for the cube:\n\n**Concept / Problem Description**\n* A cube of 30 mm side rests with one of its edges on HP. \n* One of the square faces containing that edge is inclined at 30 degrees to HP.\n* The resting edge is inclined at 60 degrees to VP.\n* The task is to draw its projections (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, page 34).\n\n**Source Reference**\n* Source: S3-B, Document: s3-b-lecture10-projection-of-solids, page 34 ([KU-0045]).",
+      "reference_answer": "A cube of 30 mm side rests with one of its edges on HP. One of the square faces containing that edge is inclined at 30 degrees to HP and the resting edge is inclined at 60 degrees to VP. The task is to draw its projections by placing it initially in simple position and tilting successively according to the specified inclinations.",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.6536,
+        "groundedness_score": 0.4545,
+        "procedural_order_score": 1.0,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 18,
+        "composite_score": 0.6878
+      },
+      "latency": 1.4860793000007106
+    },
+    {
+      "question_id": "GOLD-030",
+      "question": "How is a projection problem solved when a solid's axis is inclined to both reference planes (HP and VP)?",
+      "expected_ids": [
+        "KU-0050"
+      ],
+      "retrieved_ids": [
+        "KU-0036",
+        "KU-0034",
+        "KU-0037",
+        "KU-0035",
+        "KU-0050"
+      ],
+      "first_rank": 5,
+      "generated_answer": "Based on the supplied Engineering Graphics knowledge context, a projection problem when a solid's axis is inclined to both reference planes is solved in three stages (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, Page: 39). \n\n**Procedure:**\n1. Place the solid initially in a suitable simple position.\n2. Obtain the required intermediate projection.\n3. Change the position successively to obtain the final orientation.\n\n*(Source: S3-B, Document: s3-b-lecture10-projection-of-solids, Page: 39)*",
+      "reference_answer": "When the axis of a solid is inclined to both reference planes, the problem is solved in three stages: 1. Place the solid initially in a suitable simple position. 2. Obtain the required intermediate projection. 3. Change the position successively to obtain the final orientation.",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.9163,
+        "groundedness_score": 0.6857,
+        "procedural_order_score": 1.0,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 11,
+        "composite_score": 0.8607
+      },
+      "latency": 1.0952068000005966
+    }
+  ],
+  "rerank_results": [
+    {
+      "question_id": "GOLD-001",
+      "first_rank": 1,
+      "generated_answer": "Based on the supplied Engineering Graphics knowledge context:\n\n**Definition:**\nA point is a theoretical location that has neither width, height, nor depth, and it describes an exact location in space (Source: S3-B, Document: s3-b-lecture2-geometrical-construction, Page: 8).\n\n**Representation in technical drawing:**\nIt is represented in technical drawing as a small cross made of dashes (Source: S3-B, Document: s3-b-lecture2-geometrical-construction, Page: 8).",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.9625,
+        "groundedness_score": 0.5938,
+        "procedural_order_score": 1.0,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 13,
+        "composite_score": 0.8447
+      },
+      "latency": 8.063835400000244
+    },
+    {
+      "question_id": "GOLD-002",
+      "first_rank": 1,
+      "generated_answer": "Based on the provided engineering graphics knowledge context, points are used to mark locations of centers, loci, intersections, ends, and middle positions of geometric entities (KU-0002). \n\nRegarding where they are placed, a point describes an exact location in space (KU-0001). Specifically, it is used to mark the locations of:\n- Centers\n- Loci\n- Intersections\n- Ends (endpoints)\n- Middle positions of geometric entities\n\nSources:\n- KU-0001 (Source: S3-B, Document: s3-b-lecture2-geometrical-construction, Page: 8)\n- KU-0002 (Source: S3-B, Document: s3-b-lecture2-geometrical-construction, Page: 9)",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.8205,
+        "groundedness_score": 0.5,
+        "procedural_order_score": 1.0,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 18,
+        "composite_score": 0.7622
+      },
+      "latency": 1.4438903000009304
+    },
+    {
+      "question_id": "GOLD-003",
+      "first_rank": 1,
+      "generated_answer": "Based on the provided engineering graphics knowledge context, here are the definition of a line and the explanation of a ray:\n\n* **Definition of a line:** A line is a geometric primitive that has length and direction, but no thickness. It may be straight, curved, or a combination of these. Lines can have relationships or conditions such as parallel, intersecting, and tangent, and may have a specific or non-specific length [KU-0003].\n* **Explanation of a ray:** A ray is a straight line that extends to infinity from a specified point [KU-0003].\n\n**Source:** S3-B, *s3-b-lecture2-geometrical-construction*, page 10 [KU-0003].",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.9789,
+        "groundedness_score": 0.6216,
+        "procedural_order_score": 1.0,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 14,
+        "composite_score": 0.8602
+      },
+      "latency": 20.323901800000385
+    },
+    {
+      "question_id": "GOLD-004",
+      "first_rank": 1,
+      "generated_answer": "Based on the provided engineering graphics context:\n\n**Definition:**\nA planar tangent condition exists when two geometric forms meet at a single point and do not intersect (KU-0007).\n\n**Key Concepts:**\n* Tangent\n* Tangent condition\n* Single point\n* Geometric forms\n\n**Source:**\n* Source: S3-B, Document: s3-b-lecture2-geometrical-construction, Page: 14 (KU-0007)",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 1.0,
+        "groundedness_score": 0.4815,
+        "procedural_order_score": 1.0,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 14,
+        "composite_score": 0.8185
+      },
+      "latency": 1.2052149999999529
+    },
+    {
+      "question_id": "GOLD-005",
+      "first_rank": 1,
+      "generated_answer": "Yes. According to the supplied engineering graphics knowledge, geometric construction can be used to locate tangent points on circles and arcs (Source: S3-B, Document: s3-b-lecture2-geometrical-construction, page 15).",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.9692,
+        "groundedness_score": 0.4211,
+        "procedural_order_score": 1.0,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 11,
+        "composite_score": 0.7866
+      },
+      "latency": 1.1747689999992872
+    },
+    {
+      "question_id": "GOLD-006",
+      "first_rank": 1,
+      "generated_answer": "Based on the supplied Engineering Graphics knowledge context, here is the procedure for bisecting a line:\n\n**Procedure:**\n1. Construct the required geometry for the line. (Source: S3-B, s3-b-lecture2-geometrical-construction, p. 12)\n2. Locate the midpoint of the line. (Source: S3-B, s3-b-lecture2-geometrical-construction, p. 12)",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.5323,
+        "groundedness_score": 0.4211,
+        "procedural_order_score": 0.6667,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 11,
+        "composite_score": 0.5837
+      },
+      "latency": 1.1282787999989523
+    },
+    {
+      "question_id": "GOLD-007",
+      "first_rank": 1,
+      "generated_answer": "Based on the provided Engineering Graphics knowledge context, here is the procedure for dividing a line into equal parts:\n\n**Procedure:**\n1. Draw line MO at a convenient angle, preferably an acute angle, from point M (Source: S3-B, Page 13).\n2. From M along MO, mark equal divisions of a convenient length (Source: S3-B, Page 13).\n3. Draw the required joining line (Source: S3-B, Page 13).\n4. Draw lines parallel to the joining line through the remaining division points on MO (Source: S3-B, Page 13).\n5. Use the intersections of these parallel lines with the given line to obtain equal divisions (Source: S3-B, Page 13).\n\n**Key Concepts:**\n* Equal division, line construction, auxiliary line, parallel lines, equal parts (Source: S3-B, Page 13).",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.9342,
+        "groundedness_score": 0.6923,
+        "procedural_order_score": 0.6,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 12,
+        "composite_score": 0.8093
+      },
+      "latency": 1.651152100001127
+    },
+    {
+      "question_id": "GOLD-008",
+      "first_rank": 1,
+      "generated_answer": "Based on the provided engineering graphics knowledge, here is the procedure to draw an arc tangent to a given point on a line:\n\n**Procedure:**\n1. Given line AB and tangent point T.\n2. Construct a line perpendicular to AB through T.\n3. Locate the center of the arc on the perpendicular line using the required radius.\n4. Set the compass to the required radius.\n5. Draw the arc so that it is tangent to the line through T.\n\n*(Source: S3-B, s3-b-lecture2-geometrical-construction, page 16)*",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.9931,
+        "groundedness_score": 0.5926,
+        "procedural_order_score": 1.0,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 11,
+        "composite_score": 0.855
+      },
+      "latency": 1.294751900000847
+    },
+    {
+      "question_id": "GOLD-009",
+      "first_rank": 1,
+      "generated_answer": "Based on the supplied knowledge context, here are the definitions, concepts, and procedure for constructing a regular polygon of a given length:\n\n### Key Concepts\n* **regular polygon**\n* **given length**\n* **side length**\n* **semicircle**\n* **division points**\n\n### Procedure\n1. Draw a line of length AB.\n2. With A as centre and radius AB, draw a semicircle.\n3. Divide the semicircle into the required number of sides.\n4. Draw a line joining A with the appropriate division point.\n\n**Source Reference:**\n* Source: S3-B\n* Document: s3-b-lecture2-geometrical-construction\n* Page: 19",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.9295,
+        "groundedness_score": 0.5556,
+        "procedural_order_score": 1.0,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 16,
+        "composite_score": 0.8198
+      },
+      "latency": 1.3627949000001536
+    },
+    {
+      "question_id": "GOLD-010",
+      "first_rank": 1,
+      "generated_answer": "Based on the supplied Engineering Graphics knowledge context, the regular polygon construction using the inscribed-circle method or the arc method is defined by the following procedure:\n\n**Procedure:**\n1. Locate O from the perpendicular bisectors of A2 and AB.\n2. Draw a circle with centre O and radius OA.\n3. Using length A2, mark the required points on the circumference.\n4. Alternatively, use the arc method from the appropriate centre.\n5. Repeat the construction for the remaining polygon points.\n\n**Key concepts:** regular polygon, perpendicular bisector, circumference, inscribed circle method, arc method  \n**Source:** S3-B (Document: s3-b-lecture2-geometrical-construction, Page: 20)",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.9528,
+        "groundedness_score": 0.6098,
+        "procedural_order_score": 1.0,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 16,
+        "composite_score": 0.8469
+      },
+      "latency": 1.3612456000009843
+    },
+    {
+      "question_id": "GOLD-011",
+      "first_rank": 1,
+      "generated_answer": "Based on the supplied Engineering Graphics knowledge context, here is the information regarding the general method for drawing regular polygons from a given side length:\n\n**Concept:**\nA general construction method can be used to obtain regular polygons such as a square, pentagon, hexagon, heptagon, and octagon from a given side length (KU-0014).\n\n**Procedure:**\n1. Draw AB equal to the given polygon side length.\n2. At B, draw BP perpendicular to AB and equal to AB.\n3. Draw straight line AP.\n4. With B as centre and radius AB, draw the required arc.\n5. Use the perpendicular bisector of AB to locate the required construction points.\n6. Construct circles with the corresponding centres and radii.\n7. Inscribe the required regular polygons in the respective circles.\n\n**Source and Page References:**\n* Source: S3-B\n* Document: s3-b-lecture2-geometrical-construction\n* Page: 21",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.9886,
+        "groundedness_score": 0.6727,
+        "procedural_order_score": 0.8571,
+        "citation_score": 0.5,
+        "unsupported_claims_count": 18,
+        "composite_score": 0.785
+      },
+      "latency": 1.5082875999996759
+    },
+    {
+      "question_id": "GOLD-012",
+      "first_rank": 1,
+      "generated_answer": "To inscribe a circle inside a regular polygon, follow the procedure below:\n\n**Procedure:**\n1. Bisect two adjacent internal angles of the polygon. [KU-0015]\n2. Locate their intersection at O. [KU-0015]\n3. From O, draw a perpendicular to one side of the polygon. [KU-0015]\n4. Use the perpendicular distance as the radius. [KU-0015]\n5. Draw the circle with O as centre. [KU-0015]\n\n**Source & Provenance:**\n* **Source:** S3-B (Document: `s3-b-lecture2-geometrical-construction`, Page: 22) [KU-0015]",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.9583,
+        "groundedness_score": 0.6774,
+        "procedural_order_score": 1.0,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 10,
+        "composite_score": 0.8725
+      },
+      "latency": 1.328227699999843
+    },
+    {
+      "question_id": "GOLD-013",
+      "first_rank": 2,
+      "generated_answer": "To inscribe a regular polygon of a specified number of sides inside a circle, follow this procedure:\n\n1. Draw the circle with diameter AB.\n2. Divide AB into $n$ equal parts.\n3. Number the division points.\n4. With A and B as centres and radius AB, draw arcs intersecting at P.\n5. Draw line P2 and extend it to meet the circle at C.\n6. Use AC as the length of the polygon side.\n\n**Source Reference:**\n* Source: S3-B (Document: `s3-b-lecture2-geometrical-construction`, Page: 23)",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.981,
+        "groundedness_score": 0.7647,
+        "procedural_order_score": 1.0,
+        "citation_score": 0.5,
+        "unsupported_claims_count": 8,
+        "composite_score": 0.836
+      },
+      "latency": 1.3956096000001708
+    },
+    {
+      "question_id": "GOLD-014",
+      "first_rank": 1,
+      "generated_answer": "Based on the supplied knowledge context, an arc can be constructed tangent to a line and an arc, considering cases where the given entities intersect or do not intersect (Source: S3-B, Page: 18). \n\nHowever, the provided knowledge context does not contain the step-by-step procedure for constructing an arc tangent to a straight line and an existing arc. Therefore, the available knowledge is insufficient to provide the full procedure for this construction.",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.8277,
+        "groundedness_score": 0.4,
+        "procedural_order_score": 1.0,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 18,
+        "composite_score": 0.7297
+      },
+      "latency": 1.2434453000005306
+    },
+    {
+      "question_id": "GOLD-015",
+      "first_rank": 2,
+      "generated_answer": "Based on the supplied knowledge context, here are the details for arranging equal circles inside a regular polygon:\n\n**Key concepts:**\n* regular polygon\n* equal circles\n* angle bisectors\n* inscribed circle\n\n*(Source: S3-B, s3-b-lecture2-geometrical-construction, page 24)*\n\n**Procedure:**\n1. Draw bisectors of the polygon angles.\n2. Locate their intersection at O.\n3. Divide the polygon into corresponding triangles.\n4. Inscribe a circle in each triangle.\n\n*(Source: S3-B, s3-b-lecture2-geometrical-construction, page 24)*",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.9303,
+        "groundedness_score": 0.5882,
+        "procedural_order_score": 0.8,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 14,
+        "composite_score": 0.8015
+      },
+      "latency": 1.4770415000002686
+    },
+    {
+      "question_id": "GOLD-016",
+      "first_rank": 1,
+      "generated_answer": "Based on the supplied Engineering Graphics knowledge context, here is the procedure to construct a circle tangent to three inclined lines that do not form a triangle:\n\n**Concept:**\nA circle can be constructed tangent to three lines inclined to each other but not forming a triangle. \n*Key concepts:* circle, tangent, three lines, angle bisector, perpendicular, radius [KU-0019].\n\n**Procedure:**\n1. Consider the three given lines. [KU-0019]\n2. Draw the bisectors of two angles. [KU-0019]\n3. Locate their intersection at O. [KU-0019]\n4. From O, draw a perpendicular to one of the lines. [KU-0019]\n5. Use the perpendicular distance OP as the radius. [KU-0019]\n6. Draw the desired circle with O as centre. [KU-0019]\n\n**Source:**\n* Source: S3-B [KU-0019]\n* Document: s3-b-lecture2-geometrical-construction [KU-0019]\n* Page: 26 [KU-0019]",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.9021,
+        "groundedness_score": 0.625,
+        "procedural_order_score": 1.0,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 18,
+        "composite_score": 0.8345
+      },
+      "latency": 1.8008429000001343
+    },
+    {
+      "question_id": "GOLD-017",
+      "first_rank": 1,
+      "generated_answer": "Based on the supplied Engineering Graphics knowledge context, here is the procedure for the open-belt construction, which determines common external tangents to two circles of given radii:\n\n**Procedure:**\n1. With P as centre, draw an arc with radius equal to R - R1. [Source: S3-B, Page 29]\n2. Locate the midpoint M of OP. [Source: S3-B, Page 29]\n3. With M as centre, draw the required semicircle. [Source: S3-B, Page 29]\n4. Locate the intersection T between the semicircle and the construction circle. [Source: S3-B, Page 29]\n5. Draw PT and extend it to locate T1. [Source: S3-B, Page 29]\n6. Draw OT2 parallel to PT1. [Source: S3-B, Page 29]\n7. The line T1T2 is the required tangent. [Source: S3-B, Page 29]\n\n**Source and Provenance:**\n* Source: S3-B\n* Document: `s3-b-lecture2-geometrical-construction`\n* Page: 29\n* Source URL: https://www.iitg.ac.in/rkbc/ME111/Lecture2%20Geometrical%20construction.pdf",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.9394,
+        "groundedness_score": 0.566,
+        "procedural_order_score": 0.7778,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 23,
+        "composite_score": 0.7936
+      },
+      "latency": 1.8741267000004882
+    },
+    {
+      "question_id": "GOLD-018",
+      "first_rank": 1,
+      "generated_answer": "Based on the supplied Engineering Graphics knowledge context, here is the explanation for constructing common internal tangents (crossed belt) to two circles.\n\n### Concept\nThe crossed-belt construction determines common internal tangents to two circles (KU-0023). \n* **Key concepts:** two circles, crossed belt, internal tangent, radii, tangent line (KU-0023).\n\n### Procedure\nTo construct the crossed-belt common internal tangents, follow this exact sequence of steps:\n\n1. With P as centre, draw an arc with radius equal to R + R1. (KU-0023)\n2. Through O, draw a tangent to this arc. (KU-0023)\n3. Draw line PT cutting the circle at T1. (KU-0023)\n4. Through O, draw OT2 parallel to PT1. (KU-0023)\n5. The line T1T2 is the required tangent. (KU-0023)\n\n**Source Reference:** \n* Source: S3-B, Document: s3-b-lecture2-geometrical-construction, Page: 30 (KU-0023).",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.9529,
+        "groundedness_score": 0.5102,
+        "procedural_order_score": 0.5333,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 24,
+        "composite_score": 0.7421
+      },
+      "latency": 1.5693719999999303
+    },
+    {
+      "question_id": "GOLD-019",
+      "first_rank": 1,
+      "generated_answer": "**Definition:**\nA solid is a three-dimensional object having length, breadth and thickness and bounded by surfaces that may be plane, curved, or a combination of both [Source: S3-B, Document: s3-b-lecture10-projection-of-solids, Page: 2].\n\n**Classification:**\nSolids are classified mainly as polyhedra and solids of revolution [Source: S3-B, Document: s3-b-lecture10-projection-of-solids, Page: 2].",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.9886,
+        "groundedness_score": 0.7308,
+        "procedural_order_score": 1.0,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 7,
+        "composite_score": 0.9018
+      },
+      "latency": 38.58980059999885
+    },
+    {
+      "question_id": "GOLD-020",
+      "first_rank": 1,
+      "generated_answer": "Based on the supplied knowledge context, the five regular polyhedra and their faces are described as follows:\n\n* **Tetrahedron:** Has four equal equilateral triangular faces (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, Page: 3).\n* **Cube or Hexahedron:** Has six equal square faces (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, Page: 3).\n* **Octahedron:** Has eight equal equilateral triangular faces (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, Page: 3).\n* **Dodecahedron:** Has twelve equal regular pentagonal faces (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, Page: 3).\n* **Icosahedron:** Has twenty equal equilateral triangular faces (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, Page: 3).",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.7949,
+        "groundedness_score": 0.625,
+        "procedural_order_score": 1.0,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 12,
+        "composite_score": 0.797
+      },
+      "latency": 1.6482293999997637
+    },
+    {
+      "question_id": "GOLD-021",
+      "first_rank": 1,
+      "generated_answer": "Based on the supplied Engineering Graphics knowledge context, the definitions are as follows:\n\n*   **Prism (Definition):** A prism is a polyhedron formed by two equal parallel regular polygonal end faces connected by side faces, where the side faces are either rectangles or parallelograms (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, Page: 4).\n*   **Pyramid (Definition):** A pyramid is a polyhedron having a plane surface as its base and a number of triangular side faces meeting at a point called the vertex or apex (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, Page: 5).\n\nThe available knowledge is insufficient to provide any additional differences beyond these definitions.",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.7451,
+        "groundedness_score": 0.551,
+        "procedural_order_score": 1.0,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 22,
+        "composite_score": 0.7536
+      },
+      "latency": 1.2971350999996503
+    },
+    {
+      "question_id": "GOLD-022",
+      "first_rank": 1,
+      "generated_answer": "Based on the provided engineering graphics knowledge context:\n\n**Definition and Concepts:**\n* **Solid of Revolution:** A solid of revolution is generated when a plane figure is revolved about one of its sides (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, Page: 7). \n* **Classification:** Solids are classified mainly as polyhedra and solids of revolution (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, Page: 2).\n\n**Standard Examples:**\nThe standard examples of solids of revolution given in the lecture are the cylinder, cone, and sphere (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, Page: 7).",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.9692,
+        "groundedness_score": 0.5152,
+        "procedural_order_score": 1.0,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 16,
+        "composite_score": 0.8195
+      },
+      "latency": 1.3702582999994775
+    },
+    {
+      "question_id": "GOLD-023",
+      "first_rank": 1,
+      "generated_answer": "Based on the supplied Engineering Graphics knowledge context, the general concept and rules for showing visible versus hidden features in orthographic views are as follows:\n\n* **Concept:** When drawing orthographic views of an object, visible details are shown as visible outlines while hidden details are represented by dashed lines. The rules of visibility are applied separately to the top, front, and side views (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, p. 9).\n\nAdditionally, the context provides specific procedures for individual views:\n* **Front View:** The faces lying toward the front observer are visible, and the visible corners and their corresponding edges are shown by full lines (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, p. 11).\n* **Top View:** The highest portions of the object are visible (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, p. 10).\n* **Side View:** The faces lying on the corresponding side are visible. The visible corners and their corresponding edges are represented by full lines, while edges that are hidden are represented according to the visibility rules (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, p. 12).",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 1.0,
+        "groundedness_score": 0.5926,
+        "procedural_order_score": 1.0,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 22,
+        "composite_score": 0.8574
+      },
+      "latency": 1.639613699999245
+    },
+    {
+      "question_id": "GOLD-024",
+      "first_rank": 1,
+      "generated_answer": "Based on the supplied knowledge context, in the top view, the highest portions of the object are visible, and for the frustum of a pentagonal pyramid, the upper pentagonal face is completely visible and its edges are represented by full lines (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, page 10).",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.9879,
+        "groundedness_score": 0.6154,
+        "procedural_order_score": 1.0,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 10,
+        "composite_score": 0.8612
+      },
+      "latency": 1.1085178000012093
+    },
+    {
+      "question_id": "GOLD-025",
+      "first_rank": 1,
+      "generated_answer": "Based on the supplied knowledge context, solids may be placed on the HP in different positions depending on how the axis of the solid is oriented with respect to HP, VP, or both. Specifically, the axis may be:\n- Perpendicular to HP or VP\n- Parallel to one reference plane and inclined to the other\n- Inclined to both reference planes\n\n*(Source: S3-B, s3-b-lecture10-projection-of-solids, p. 13)*",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.9652,
+        "groundedness_score": 0.6923,
+        "procedural_order_score": 1.0,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 8,
+        "composite_score": 0.8801
+      },
+      "latency": 1.5645770999999513
+    },
+    {
+      "question_id": "GOLD-026",
+      "first_rank": 1,
+      "generated_answer": "Based on the provided engineering graphics knowledge context, when a solid is placed with its axis perpendicular to VP, its base is projected in its true shape in the **front view** (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, p. 18).",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.78,
+        "groundedness_score": 0.5238,
+        "procedural_order_score": 1.0,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 10,
+        "composite_score": 0.7563
+      },
+      "latency": 1.3294971999985137
+    },
+    {
+      "question_id": "GOLD-027",
+      "first_rank": 1,
+      "generated_answer": "Based on the supplied knowledge context, here is the procedure for when a solid is required to rest with an edge of its base on HP:\n\n### Concept and Preparation\nWhen a solid is required to rest with an edge of its base on HP, it is initially placed in the simple position with its base on HP. The orientation is selected so that the required base edge is perpendicular to VP, or to the XY line in the top view, before the front view is tilted to obtain the required inclination (Source: S3-B, s3-b-lecture10-projection-of-solids, p. 23).\n\n### Procedure\n1. Place the solid initially with its base on HP.\n2. Orient the required base edge perpendicular to VP.\n3. Draw the initial top and front views.\n4. Tilt the appropriate front view about the required resting edge.\n5. Redraw the view in the inclined position.\n\n*(Source: S3-B, s3-b-lecture10-projection-of-solids, page 23)*",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.9465,
+        "groundedness_score": 0.6977,
+        "procedural_order_score": 0.8333,
+        "citation_score": 0.5,
+        "unsupported_claims_count": 13,
+        "composite_score": 0.7755
+      },
+      "latency": 1.3878512999999657
+    },
+    {
+      "question_id": "GOLD-028",
+      "first_rank": 1,
+      "generated_answer": "Based on the supplied knowledge context, here is the explanation of the change of position method:\n\n### Concept\n* **Change of Position Method:** This is a method used for drawing projections of solids where the solid is placed first in a simple position and then tilted successively in two or three stages to obtain the final position (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, page 33). \n\n### Related Concepts and Positions\n* **Positions of Solids:** Solids may be placed on the HP in different positions depending on how the axis of the solid is oriented with respect to the HP, VP, or both. The axis may be perpendicular to the HP or VP, parallel to one reference plane and inclined to the other, or inclined to both reference planes (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, page 13).\n* **Axis Perpendicular to HP:** When a solid is placed on the HP with its axis perpendicular to the HP, its base lies on the HP. This is the simplest position of a solid, and in the top view, the base is projected according to its shape (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, page 14).\n* **Axis Perpendicular to VP:** When a solid is placed with its axis perpendicular to the VP, its base is perpendicular to the HP and parallel to the VP. Therefore, in the front view, the base is projected in its true shape (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, page 18).\n\n### Procedure\nFor a solid required to rest with an edge of its base on the HP, the procedure using this method is as follows:\n1. Place the solid initially with its base on HP.\n2. Orient the required base edge perpendicular to VP.\n3. Draw the initial top and front views.\n4. Tilt the appropriate front view about the required resting edge.\n5. Redraw the view in the inclined position.\n\n*(Source: S3-B, Document: s3-b-lecture10-projection-of-solids, page 23)*",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.8254,
+        "groundedness_score": 0.7703,
+        "procedural_order_score": 0.7778,
+        "citation_score": 0.7143,
+        "unsupported_claims_count": 17,
+        "composite_score": 0.7823
+      },
+      "latency": 2.2867690000002767
+    },
+    {
+      "question_id": "GOLD-029",
+      "first_rank": 1,
+      "generated_answer": "Based on the supplied knowledge context, here is the description of the setup and projection requirements for the cube:\n\n### Definition / Concept\n* **Problem description:** A cube of 30 mm side rests with one of its edges on HP. One of the square faces containing that edge is inclined at 30 degrees to HP, and the resting edge is inclined at 60 degrees to VP. The task is to draw its projections (Source: S3-B, Document: *s3-b-lecture10-projection-of-solids*, page 34).\n\n### Key Concepts\n* Cube (30 mm side)\n* Edge on HP\n* 30 degrees to HP\n* 60 degrees to VP\n* Projections\n*(Source: S3-B, Document: s3-b-lecture10-projection-of-solids, page 34)*",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.6679,
+        "groundedness_score": 0.4412,
+        "procedural_order_score": 1.0,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 19,
+        "composite_score": 0.6882
+      },
+      "latency": 1.3712865999987116
+    },
+    {
+      "question_id": "GOLD-030",
+      "first_rank": 1,
+      "generated_answer": "When the axis of a solid is inclined to both reference planes, the problem is solved in three stages (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, page 39). \n\n**Key Concepts:**\n* Axis inclined to both reference planes\n* Three stages\n* Triangular pyramid (illustrated in the lecture using a triangular pyramid initially resting on a side of its base and then obtaining the required final orientation)\n* Simple position\n* Final position\n*(Source: S3-B, Document: s3-b-lecture10-projection-of-solids, page 39)*\n\n**Procedure:**\n1. Place the solid initially in a suitable simple position.\n2. Obtain the required intermediate projection.\n3. Change the position successively to obtain the final orientation.\n*(Source: S3-B, Document: s3-b-lecture10-projection-of-solids, page 39)*",
+      "ans_metrics": {
+        "generation_success": true,
+        "reference_coverage": 0.9907,
+        "groundedness_score": 0.8,
+        "procedural_order_score": 1.0,
+        "citation_score": 1.0,
+        "unsupported_claims_count": 8,
+        "composite_score": 0.9267
+      },
+      "latency": 1.37264949999917
+    }
+  ],
+  "variant_results": {
+    "Variant B (Procedural-Focus)": [
+      {
+        "question_id": "GOLD-001",
+        "generated_answer": "Based on the supplied engineering graphics knowledge context:\n\n**Definition:**\nA point is a theoretical location that has neither width, height, nor depth, and it describes an exact location in space (Source: S3-B, Document: s3-b-lecture2-geometrical-construction, page 8).\n\n**Representation in technical drawing:**\nA point is represented in technical drawing as a small cross made of dashes (Source: S3-B, Document: s3-b-lecture2-geometrical-construction, page 8).",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9625,
+          "groundedness_score": 0.5938,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 13,
+          "composite_score": 0.8447
+        },
+        "latency": 1.0510903000013059
+      },
+      {
+        "question_id": "GOLD-002",
+        "generated_answer": "Based on the supplied Engineering Graphics knowledge context:\n\n**Definition:**\n* A point is a theoretical location that has neither width, height, nor depth, describing an exact location in space (Source: S3-B, Document: s3-b-lecture2-geometrical-construction, Page: 8).\n\n**Concept (Uses and Locations of a Point):**\n* A point is used to mark the locations of centers and loci, as well as intersections, ends, and middle positions of geometric entities (Source: S3-B, Document: s3-b-lecture2-geometrical-construction, Page: 9).",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.981,
+          "groundedness_score": 0.6316,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 14,
+          "composite_score": 0.8644
+        },
+        "latency": 1.1646409000004496
+      },
+      {
+        "question_id": "GOLD-003",
+        "generated_answer": "Based on the provided engineering graphics knowledge context:\n\n**Definition:**\n* **Line:** A line is a geometric primitive that has length and direction, but no thickness. It may be straight, curved, or a combination of these. Lines can have relationships or conditions such as parallel, intersecting, and tangent, and may have a specific or non-specific length [KU-0003, Source: S3-B, Document: s3-b-lecture2-geometrical-construction, Page: 10].\n\n**Concept:**\n* **Ray:** A ray is defined as a straight line that extends to infinity from a specified point [KU-0003, Source: S3-B, Document: s3-b-lecture2-geometrical-construction, Page: 10].",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9789,
+          "groundedness_score": 0.6053,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 15,
+          "composite_score": 0.8545
+        },
+        "latency": 1.268907699999545
+      },
+      {
+        "question_id": "GOLD-004",
+        "generated_answer": "Based on the provided engineering graphics knowledge context:\n\n**Definition:**\nA planar tangent condition exists when two geometric forms meet at a single point and do not intersect (Source: S3-B, Document: s3-b-lecture2-geometrical-construction, p. 14).",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 1.0,
+          "groundedness_score": 0.5417,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 11,
+          "composite_score": 0.8396
+        },
+        "latency": 1.0608389999997598
+      },
+      {
+        "question_id": "GOLD-005",
+        "generated_answer": "Yes. According to the provided engineering graphics context, geometric construction can be used to locate tangent points on circles and arcs (Source: S3-B, Document: s3-b-lecture2-geometrical-construction, page 15).",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9692,
+          "groundedness_score": 0.4211,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 11,
+          "composite_score": 0.7866
+        },
+        "latency": 19.86827600000106
+      },
+      {
+        "question_id": "GOLD-006",
+        "generated_answer": "Based on the supplied Engineering Graphics knowledge context, the procedure for bisecting a line is:\n\nStep 1. Construct the required geometry for the line.\nStep 2. Locate the midpoint of the line.\n\n**Source Reference:**\nSource: S3-B, Document: s3-b-lecture2-geometrical-construction, Page: 12",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.5323,
+          "groundedness_score": 0.4091,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 13,
+          "composite_score": 0.6295
+        },
+        "latency": 1.1533856000005471
+      },
+      {
+        "question_id": "GOLD-007",
+        "generated_answer": "To divide a line into equal parts, you use an auxiliary line and parallel construction lines (Source: S3-B, Document: s3-b-lecture2-geometrical-construction, Page: 13).\n\n**Procedure:**\nStep 1. Draw line MO at a convenient angle, preferably an acute angle, from point M.\nStep 2. From M along MO, mark equal divisions of a convenient length.\nStep 3. Draw the required joining line.\nStep 4. Draw lines parallel to the joining line through the remaining division points on MO.\nStep 5. Use the intersections of these parallel lines with the given line to obtain equal divisions.\n\n*(Source: S3-B, Document: s3-b-lecture2-geometrical-construction, Page: 13)*",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9701,
+          "groundedness_score": 0.7714,
+          "procedural_order_score": 0.8333,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 8,
+          "composite_score": 0.8845
+        },
+        "latency": 1.6854684999998426
+      },
+      {
+        "question_id": "GOLD-008",
+        "generated_answer": "To construct an arc of a given radius tangent to line AB at point T, follow this procedure:\n\nStep 1. Given line AB and tangent point T (Source: S3-B, Page: 16).\nStep 2. Construct a line perpendicular to AB through T (Source: S3-B, Page: 16).\nStep 3. Locate the center of the arc on the perpendicular line using the required radius (Source: S3-B, Page: 16).\nStep 4. Set the compass to the required radius (Source: S3-B, Page: 16).\nStep 5. Draw the arc so that it is tangent to the line through T (Source: S3-B, Page: 16).",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9172,
+          "groundedness_score": 0.75,
+          "procedural_order_score": 0.5556,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 5,
+          "composite_score": 0.8169
+        },
+        "latency": 1.780736100001377
+      },
+      {
+        "question_id": "GOLD-009",
+        "generated_answer": "Based on the provided Engineering Graphics knowledge context, here is the procedure for the construction of a regular polygon of a given length:\n\n**Concept:**\nA regular polygon can be constructed when the given side length AB is known [KU-0012].\n\n**Procedure:**\nStep 1. Draw a line of length AB.\nStep 2. With A as centre and radius AB, draw a semicircle.\nStep 3. Divide the semicircle into the required number of sides.\nStep 4. Draw a line joining A with the appropriate division point.\n\n**Source Reference:**\nSource: S3-B, Document: s3-b-lecture2-geometrical-construction, Page: 19 [KU-0012].",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9016,
+          "groundedness_score": 0.5526,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 17,
+          "composite_score": 0.809
+        },
+        "latency": 1.795705700000326
+      },
+      {
+        "question_id": "GOLD-010",
+        "generated_answer": "Based on the supplied Engineering Graphics knowledge context, the regular polygon construction using the inscribed-circle method or the arc method involves the following procedure:\n\n**Procedure:**\n1. Locate O from the perpendicular bisectors of A2 and AB.\n2. Draw a circle with centre O and radius OA.\n3. Using length A2, mark the required points on the circumference.\n4. Alternatively, use the arc method from the appropriate centre.\n5. Repeat the construction for the remaining polygon points.\n\n**Source and Page Reference:**\n- Source: S3-B (Document: `s3-b-lecture2-geometrical-construction`, Page: 20)",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9528,
+          "groundedness_score": 0.6154,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 15,
+          "composite_score": 0.8489
+        },
+        "latency": 1.158317100000204
+      },
+      {
+        "question_id": "GOLD-011",
+        "generated_answer": "Based on the supplied Engineering Graphics knowledge context, here is the definition and procedure for the general method of drawing regular polygons:\n\n### Concept / Definition\nA general construction method can be used to obtain regular polygons such as a square, pentagon, hexagon, heptagon, and octagon from a given side length (Source: S3-B, Document: s3-b-lecture2-geometrical-construction, Page: 21).\n\n### Procedure\nStep 1. Draw AB equal to the given polygon side length.\nStep 2. At B, draw BP perpendicular to AB and equal to AB.\nStep 3. Draw straight line AP.\nStep 4. With B as centre and radius AB, draw the required arc.\nStep 5. Use the perpendicular bisector of AB to locate the required construction points.\nStep 6. Construct circles with the corresponding centres and radii.\nStep 7. Inscribe the required regular polygons in the respective circles.\n\n*(Source: S3-B, Document: s3-b-lecture2-geometrical-construction, Page: 21)*",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9543,
+          "groundedness_score": 0.6981,
+          "procedural_order_score": 0.875,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 16,
+          "composite_score": 0.8596
+        },
+        "latency": 1.4634033999991516
+      },
+      {
+        "question_id": "GOLD-012",
+        "generated_answer": "To answer your question based on the provided engineering graphics knowledge:\n\n### Concept\nA circle can be inscribed inside a regular polygon by bisecting two adjacent internal angles and using the intersection to locate the centre [KU-0015]. \n\n**Key concepts:** regular polygon, inscribed circle, angle bisector, perpendicular, radius [KU-0015].\n\n### Procedure\n1. Bisect two adjacent internal angles of the polygon.\n2. Locate their intersection at O.\n3. From O, draw a perpendicular to one side of the polygon.\n4. Use the perpendicular distance as the radius.\n5. Draw the circle with O as centre.\n\n**Source:** S3-B (`s3-b-lecture2-geometrical-construction`), page 22 [KU-0015].",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9367,
+          "groundedness_score": 0.5952,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 17,
+          "composite_score": 0.8362
+        },
+        "latency": 2.2164880000000267
+      },
+      {
+        "question_id": "GOLD-013",
+        "generated_answer": "Based on the supplied Engineering Graphics knowledge context, here is the procedure to inscribe a regular polygon in a circle:\n\n**Procedure:**\nStep 1. Draw the circle with diameter AB.\nStep 2. Divide AB into n equal parts.\nStep 3. Number the division points.\nStep 4. With A and B as centres and radius AB, draw arcs intersecting at P.\nStep 5. Draw line P2 and extend it to meet the circle at C.\nStep 6. Use AC as the length of the polygon side.\n\n**Source and Provenance:**\n- Source: S3-B\n- Document: s3-b-lecture2-geometrical-construction\n- Page: 23",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9619,
+          "groundedness_score": 0.6053,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 15,
+          "composite_score": 0.8485
+        },
+        "latency": 1.2716534000010142
+      },
+      {
+        "question_id": "GOLD-014",
+        "generated_answer": "Based on the available engineering graphics knowledge context, an arc can be constructed tangent to a line and an arc, considering cases where the given entities intersect or do not intersect (Source: S3-B, Document: s3-b-lecture2-geometrical-construction, Page: 18). \n\nHowever, the provided knowledge context does not contain the specific step-by-step procedure for constructing an arc tangent to both a straight line and an existing arc. Therefore, the available knowledge is insufficient to provide the complete procedure for this construction.",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.8277,
+          "groundedness_score": 0.3333,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 24,
+          "composite_score": 0.7064
+        },
+        "latency": 1.267960099999982
+      },
+      {
+        "question_id": "GOLD-015",
+        "generated_answer": "To arrange equal circles inside a regular polygon so that each circle touches one side of the polygon and two other circles, follow the procedure below:\n\n**Procedure:**\nStep 1. Draw bisectors of the polygon angles.\nStep 2. Locate their intersection at O.\nStep 3. Divide the polygon into corresponding triangles.\nStep 4. Inscribe a circle in each triangle.\n\n**Source Reference:**\nSource: S3-B (Document: s3-b-lecture2-geometrical-construction, Page: 24)",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9515,
+          "groundedness_score": 0.6765,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 11,
+          "composite_score": 0.8698
+        },
+        "latency": 1.066367999999784
+      },
+      {
+        "question_id": "GOLD-016",
+        "generated_answer": "Based on the supplied Engineering Graphics knowledge context, here is the procedure to construct a circle tangent to three lines inclined to each other but not forming a triangle:\n\n**Procedure:**\nStep 1. Consider the three given lines.\nStep 2. Draw the bisectors of two angles.\nStep 3. Locate their intersection at O.\nStep 4. From O, draw a perpendicular to one of the lines.\nStep 5. Use the perpendicular distance OP as the radius.\nStep 6. Draw the desired circle with O as centre.\n\n**Source and Page Reference:**\n- Source: S3-B\n- Document: s3-b-lecture2-geometrical-construction\n- Page: 26",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.887,
+          "groundedness_score": 0.6429,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 15,
+          "composite_score": 0.8355
+        },
+        "latency": 1.4554685000002792
+      },
+      {
+        "question_id": "GOLD-017",
+        "generated_answer": "Based on the supplied Engineering Graphics knowledge context, the procedure for the open-belt construction (which determines common external tangents to two circles of given radii) is as follows:\n\nStep 1. With P as centre, draw an arc with radius equal to R - R1.\nStep 2. Locate the midpoint M of OP.\nStep 3. With M as centre, draw the required semicircle.\nStep 4. Locate the intersection T between the semicircle and the construction circle.\nStep 5. Draw PT and extend it to locate T1.\nStep 6. Draw OT2 parallel to PT1.\nStep 7. The line T1T2 is the required tangent.\n\n**Source Reference:**\n* Source: S3-B\n* Document: s3-b-lecture2-geometrical-construction\n* Page: 29",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9394,
+          "groundedness_score": 0.6667,
+          "procedural_order_score": 0.7778,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 15,
+          "composite_score": 0.8288
+        },
+        "latency": 1.267577299999175
+      },
+      {
+        "question_id": "GOLD-018",
+        "generated_answer": "Based on the supplied Engineering Graphics knowledge context, here is the explanation for constructing common internal tangents (crossed belt) to two circles.\n\n### Concept Definition\nThe crossed-belt construction determines common internal tangents to two circles (Source: S3-B, page 30).\n* **Key concepts:** two circles, crossed belt, internal tangent, radii, tangent line (Source: S3-B, page 30).\n\n### Procedure\nStep 1. With P as centre, draw an arc with radius equal to R + R1. (Source: S3-B, page 30)\n\nStep 2. Through O, draw a tangent to this arc. (Source: S3-B, page 30)\n\nStep 3. Draw line PT cutting the circle at T1. (Source: S3-B, page 30)\n\nStep 4. Through O, draw OT2 parallel to PT1. (Source: S3-B, page 30)\n\nStep 5. The line T1T2 is the required tangent. (Source: S3-B, page 30)\n\n**Source Reference:**\n* Document: s3-b-lecture2-geometrical-construction, Page: 30 (Source: S3-B)",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9529,
+          "groundedness_score": 0.5556,
+          "procedural_order_score": 0.5,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 20,
+          "composite_score": 0.753
+        },
+        "latency": 1.563916799999788
+      },
+      {
+        "question_id": "GOLD-019",
+        "generated_answer": "Based on the provided engineering graphics knowledge context:\n\n**Definition:**\nA solid is a three-dimensional object having length, breadth and thickness and bounded by surfaces that may be plane, curved, or a combination of both (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, Page: 2).\n\n**Classification:**\nSolids are classified mainly as polyhedra and solids of revolution (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, Page: 2).",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9886,
+          "groundedness_score": 0.5938,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 13,
+          "composite_score": 0.8538
+        },
+        "latency": 13.85454639999989
+      },
+      {
+        "question_id": "GOLD-020",
+        "generated_answer": "Based on the supplied Engineering Graphics knowledge context, the five regular polyhedra and the faces of each are:\n\n* **Tetrahedron:** Has four equal equilateral triangular faces [Source: S3-B, Page: 3, KU-0025].\n* **Cube or Hexahedron:** Has six equal square faces [Source: S3-B, Page: 3, KU-0025].\n* **Octahedron:** Has eight equal equilateral triangular faces [Source: S3-B, Page: 3, KU-0025].\n* **Dodecahedron:** Has twelve equal regular pentagonal faces [Source: S3-B, Page: 3, KU-0025].\n* **Icosahedron:** Has twenty equal equilateral triangular faces [Source: S3-B, Page: 3, KU-0025].",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.7846,
+          "groundedness_score": 0.6667,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 10,
+          "composite_score": 0.808
+        },
+        "latency": 1.7358767999994598
+      },
+      {
+        "question_id": "GOLD-021",
+        "generated_answer": "Based on the supplied Engineering Graphics knowledge context, the definitions are as follows:\n\n*   **Prism:** A prism is a polyhedron formed by two equal parallel regular polygonal end faces connected by side faces. The side faces are either rectangles or parallelograms (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, Page: 4).\n*   **Pyramid:** A pyramid is a polyhedron having a plane surface as its base and a number of triangular side faces meeting at a point called the vertex or apex. Its axis is the imaginary line connecting the apex and the center of the base, and the triangular side faces are called inclined or slant faces (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, Page: 5).",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9642,
+          "groundedness_score": 0.7083,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 14,
+          "composite_score": 0.8854
+        },
+        "latency": 20.749212500000795
+      },
+      {
+        "question_id": "GOLD-022",
+        "generated_answer": "Based on the provided Engineering Graphics knowledge context:\n\n**Definition and Concepts:**\n* **Solid:** A solid is defined as a three-dimensional object having length, breadth, and thickness and bounded by surfaces that may be plane, curved, or a combination of both (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, Page: 2). Solids are classified mainly as polyhedra and solids of revolution (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, Page: 2).\n* **Solid of Revolution:** A solid of revolution is generated when a plane figure is revolved about one of its sides (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, Page: 7). \n\n**Standard Examples:**\nThe lecture gives the cylinder, cone, and sphere as examples of solids of revolution (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, Page: 7).",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9538,
+          "groundedness_score": 0.6667,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 15,
+          "composite_score": 0.8672
+        },
+        "latency": 2.0930695999995805
+      },
+      {
+        "question_id": "GOLD-023",
+        "generated_answer": "Based on the supplied knowledge context, here are the general rules for visibility in orthographic views:\n\n**Concept**\n* **Visibility in Orthographic Views:** When drawing orthographic views of an object, visible details are shown as visible outlines, while hidden details are represented by dashed lines. The rules of visibility are applied separately to the top, front, and side views (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, p. 9).\n\n**Procedures for Specific Views**\n* **Top View:** In the top view, the highest portions of the object are visible (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, p. 10).\n* **Front View:** In the front view, the faces lying toward the front observer are visible, and the visible corners and their corresponding edges are shown by full lines (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, p. 11).\n* **Side View:** In the side view, the faces lying on the corresponding side are visible. Visible corners and their corresponding edges are represented by full lines, while hidden edges are represented according to the visibility rules (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, p. 12).",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 1.0,
+          "groundedness_score": 0.6957,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 14,
+          "composite_score": 0.8935
+        },
+        "latency": 1.5210657999996329
+      },
+      {
+        "question_id": "GOLD-024",
+        "generated_answer": "Based on the supplied engineering graphics context, in the top view, the highest portions of the object are visible. For the frustum of a pentagonal pyramid, the upper pentagonal face is completely visible and its edges are represented by full lines (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, page 10).",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 1.0,
+          "groundedness_score": 0.5926,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 11,
+          "composite_score": 0.8574
+        },
+        "latency": 1.0553510000008828
+      },
+      {
+        "question_id": "GOLD-025",
+        "generated_answer": "Based on the supplied Engineering Graphics knowledge context, solids may be placed on HP in different positions depending on how the axis of the solid is oriented with respect to HP, VP, or both. The specific orientations of the axis are:\n- Perpendicular to HP or VP\n- Parallel to one reference plane and inclined to the other\n- Inclined to both reference planes\n\n*(Source: S3-B, s3-b-lecture10-projection-of-solids, page 13)*",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9652,
+          "groundedness_score": 0.6,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 12,
+          "composite_score": 0.8478
+        },
+        "latency": 1.0877894999994169
+      },
+      {
+        "question_id": "GOLD-026",
+        "generated_answer": "Based on the supplied Engineering Graphics knowledge context:\n\nWhen a solid is placed with its axis perpendicular to VP, its base is projected in its true shape in the **front view** (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, page 18).",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.78,
+          "groundedness_score": 0.5,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 11,
+          "composite_score": 0.748
+        },
+        "latency": 1.0546778999996604
+      },
+      {
+        "question_id": "GOLD-027",
+        "generated_answer": "Based on the supplied knowledge context, here is the procedure for when a solid is required to rest with an edge of its base on HP:\n\n**Procedure:**\nStep 1. Place the solid initially with its base on HP.\nStep 2. Orient the required base edge perpendicular to VP.\nStep 3. Draw the initial top and front views.\nStep 4. Tilt the appropriate front view about the required resting edge.\nStep 5. Redraw the view in the inclined position.\n\n*(Source: S3-B, s3-b-lecture10-projection-of-solids, page 23)*",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.8471,
+          "groundedness_score": 0.6364,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 12,
+          "composite_score": 0.8192
+        },
+        "latency": 1.2247845999991114
+      },
+      {
+        "question_id": "GOLD-028",
+        "generated_answer": "Based on the supplied Engineering Graphics knowledge context, the concept and details of the change of position method are defined as follows:\n\n### Concept\n* **Definition:** The change of position method is a method used for drawing projections of solids where the solid is placed first in a simple position and then tilted successively in two or three stages to obtain the final position (Source: S3-B, Page 33). \n* The lecture also introduces this method for solids whose axes are inclined to both reference planes (Source: S3-B, Page 33).\n\n*(Source: S3-B, Document: s3-b-lecture10-projection-of-solids, Page: 33)*",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.8254,
+          "groundedness_score": 0.6279,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 16,
+          "composite_score": 0.8087
+        },
+        "latency": 1.377729799998633
+      },
+      {
+        "question_id": "GOLD-029",
+        "generated_answer": "Based on the supplied Engineering Graphics knowledge context, the setup and projection requirements for the cube are as follows:\n\n### Definition and Concepts\n* **Object:** A cube of 30 mm side [KU-0045].\n* **Resting Condition:** Rests with one of its edges on the HP (Horizontal Plane) [KU-0045].\n* **Face Inclination:** One of the square faces containing that resting edge is inclined at 30 degrees to the HP [KU-0045].\n* **Edge Inclination:** The resting edge is inclined at 60 degrees to the VP (Vertical Plane) [KU-0045].\n* **Task:** Draw its projections (top and front views) [KU-0045].\n\n**Source:** \n- Document: `s3-b-lecture10-projection-of-solids` (Source: S3-B), Page 34 [KU-0045].",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.5821,
+          "groundedness_score": 0.4651,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 23,
+          "composite_score": 0.6665
+        },
+        "latency": 1.58848240000043
+      },
+      {
+        "question_id": "GOLD-030",
+        "generated_answer": "Based on the supplied Engineering Graphics knowledge context, a projection problem for a solid with its axis inclined to both reference planes is solved using a three-stage procedure (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, Page: 39). \n\n### Concept\n* **Axis Inclined to Both Reference Planes:** When the axis of a solid is inclined to both reference planes, the problem is solved in three stages, illustrated using a triangular pyramid initially resting on a side of its base and then obtaining the required final orientation (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, Page: 39).\n\n### Procedure\nStep 1. Place the solid initially in a suitable simple position (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, Page: 39).\nStep 2. Obtain the required intermediate projection (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, Page: 39).\nStep 3. Change the position successively to obtain the final orientation (Source: S3-B, Document: s3-b-lecture10-projection-of-solids, Page: 39).",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9721,
+          "groundedness_score": 0.6739,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 15,
+          "composite_score": 0.8761
+        },
+        "latency": 2.0067653999994945
+      }
+    ],
+    "Variant C (Structured-Output)": [
+      {
+        "question_id": "GOLD-001",
+        "generated_answer": "- DIRECT ANSWER: \nA point is a theoretical location that has neither width, height, nor depth, and it describes an exact location in space. In technical drawing, it is represented as a small cross made of dashes.\n\n- CITATION: \nSource: S3-B (Document: s3-b-lecture2-geometrical-construction, Page: 8)",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9375,
+          "groundedness_score": 0.7037,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 8,
+          "composite_score": 0.8744
+        },
+        "latency": 1.2382863000002544
+      },
+      {
+        "question_id": "GOLD-002",
+        "generated_answer": "- DIRECT ANSWER: A point is a theoretical location that has neither width, height, nor depth, and it describes an exact location in space. In technical drawing, it is represented as a small cross made of dashes. Points are used to mark locations of centers and loci, as well as intersections, ends, and middle positions of geometric entities.\n- PROCEDURE / STEPS: The available knowledge is insufficient to provide a sequence of steps for this question.\n- CITATION: Source S3-B, Document: s3-b-lecture2-geometrical-construction, pages 8 and 9.",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.981,
+          "groundedness_score": 0.6667,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 16,
+          "composite_score": 0.8767
+        },
+        "latency": 1.4880045999998401
+      },
+      {
+        "question_id": "GOLD-003",
+        "generated_answer": "- DIRECT ANSWER: \nA line is defined as a geometric primitive that has length and direction, but no thickness. It may be straight, curved, or a combination of these. Lines can have relationships or conditions such as parallel, intersecting, and tangent, and may have a specific or non-specific length. A ray is defined as a straight line that extends to infinity from a specified point.\n\n- CITATION: \nSource: S3-B (Document: s3-b-lecture2-geometrical-construction, Page: 10)",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9789,
+          "groundedness_score": 0.7188,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 9,
+          "composite_score": 0.8942
+        },
+        "latency": 1.298192199999903
+      },
+      {
+        "question_id": "GOLD-004",
+        "generated_answer": "- DIRECT ANSWER: A planar tangent condition exists when two geometric forms meet at a single point and do not intersect.\n- PROCEDURE / STEPS: Not applicable.\n- CITATION: S3-B, s3-b-lecture2-geometrical-construction, page 14.",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 1.0,
+          "groundedness_score": 0.5909,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 9,
+          "composite_score": 0.8568
+        },
+        "latency": 0.972414600000775
+      },
+      {
+        "question_id": "GOLD-005",
+        "generated_answer": "- DIRECT ANSWER: Geometric construction can be used to locate tangent points on circles and arcs.\n- PROCEDURE / STEPS: The provided knowledge context does not contain a step-by-step procedure for finding where a circle or arc meets a line tangentially, so the available knowledge is insufficient to answer with a procedure.\n- CITATION: Source S3-B, document \"s3-b-lecture2-geometrical-construction\", page 15.",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9026,
+          "groundedness_score": 0.375,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 20,
+          "composite_score": 0.7472
+        },
+        "latency": 1.2022010000000591
+      },
+      {
+        "question_id": "GOLD-006",
+        "generated_answer": "- DIRECT ANSWER: A line can be bisected by a geometric construction that locates its midpoint.\n- PROCEDURE / STEPS: \n  1. Construct the required geometry for the line.\n  2. Locate the midpoint of the line.\n- CITATION: Source: S3-B (Document: s3-b-lecture2-geometrical-construction, Page: 12)",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.7233,
+          "groundedness_score": 0.5,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 10,
+          "composite_score": 0.7282
+        },
+        "latency": 1.1753729000010935
+      },
+      {
+        "question_id": "GOLD-007",
+        "generated_answer": "- DIRECT ANSWER: A line can be divided into equal parts by using an auxiliary line and parallel construction lines.\n- PROCEDURE / STEPS:\n  1. Draw line MO at a convenient angle, preferably an acute angle, from point M.\n  2. From M along MO, mark equal divisions of a convenient length.\n  3. Draw the required joining line.\n  4. Draw lines parallel to the joining line through the remaining division points on MO.\n  5. Use the intersections of these parallel lines with the given line to obtain equal divisions.\n- CITATION: S3-B, s3-b-lecture2-geometrical-construction, page 13",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9521,
+          "groundedness_score": 0.7778,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 8,
+          "composite_score": 0.9055
+        },
+        "latency": 38.51737689999936
+      },
+      {
+        "question_id": "GOLD-008",
+        "generated_answer": "- DIRECT ANSWER: An arc can be constructed tangent to a given line AB at a given tangent point T using a perpendicular line and a compass set to the required radius.\n- PROCEDURE / STEPS:\n  1. Given line AB and tangent point T.\n  2. Construct a line perpendicular to AB through T.\n  3. Locate the center of the arc on the perpendicular line using the required radius.\n  4. Set the compass to the required radius.\n  5. Draw the arc so that it is tangent to the line through T.\n- CITATION: S3-B, s3-b-lecture2-geometrical-construction, page 16",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9517,
+          "groundedness_score": 0.68,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 8,
+          "composite_score": 0.8711
+        },
+        "latency": 1.0277961000010691
+      },
+      {
+        "question_id": "GOLD-009",
+        "generated_answer": "- DIRECT ANSWER: A regular polygon can be constructed when the given side length AB is known by using a semicircle and division points.\n- PROCEDURE / STEPS:\n  1. Draw a line of length AB.\n  2. With A as centre and radius AB, draw a semicircle.\n  3. Divide the semicircle into the required number of sides.\n  4. Draw a line joining A with the appropriate division point.\n- CITATION: Source S3-B, document s3-b-lecture2-geometrical-construction, page 19.",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9109,
+          "groundedness_score": 0.697,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 10,
+          "composite_score": 0.8628
+        },
+        "latency": 0.9918261000002531
+      },
+      {
+        "question_id": "GOLD-010",
+        "generated_answer": "- DIRECT ANSWER: Regular polygon construction can be completed using the inscribed-circle method or the arc method, utilizing perpendicular bisectors, circumference points, and a specified radius.\n- PROCEDURE / STEPS: \n1. Locate O from the perpendicular bisectors of A2 and AB.\n2. Draw a circle with centre O and radius OA.\n3. Using length A2, mark the required points on the circumference.\n4. Alternatively, use the arc method from the appropriate centre.\n5. Repeat the construction for the remaining polygon points.\n- CITATION: S3-B, Document: s3-b-lecture2-geometrical-construction, Page: 20",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9528,
+          "groundedness_score": 0.7222,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 10,
+          "composite_score": 0.8862
+        },
+        "latency": 1.394107599999188
+      },
+      {
+        "question_id": "GOLD-011",
+        "generated_answer": "- DIRECT ANSWER: A general construction method can be used to obtain regular polygons such as a square, pentagon, hexagon, heptagon, and octagon from a given side length (Source S3-B, Page 21).\n\n- PROCEDURE / STEPS:\n1. Draw AB equal to the given polygon side length.\n2. At B, draw BP perpendicular to AB and equal to AB.\n3. Draw straight line AP.\n4. With B as centre and radius AB, draw the required arc.\n5. Use the perpendicular bisector of AB to locate the required construction points.\n6. Construct circles with the corresponding centres and radii.\n7. Inscribe the required regular polygons in the respective circles.\n\n- CITATION: S3-B, page 21 (Document: s3-b-lecture2-geometrical-construction)",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9771,
+          "groundedness_score": 0.7826,
+          "procedural_order_score": 0.8571,
+          "citation_score": 0.6667,
+          "unsupported_claims_count": 10,
+          "composite_score": 0.8445
+        },
+        "latency": 1.1910001000014745
+      },
+      {
+        "question_id": "GOLD-012",
+        "generated_answer": "- DIRECT ANSWER: A circle can be inscribed inside a regular polygon by bisecting two adjacent internal angles and using the intersection to locate the centre.\n\n- PROCEDURE / STEPS:\n1. Bisect two adjacent internal angles of the polygon.\n2. Locate their intersection at O.\n3. From O, draw a perpendicular to one side of the polygon.\n4. Use the perpendicular distance as the radius.\n5. Draw the circle with O as centre.\n\n- CITATION: Source S3-B, document \"s3-b-lecture2-geometrical-construction\", page 22.",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9367,
+          "groundedness_score": 0.697,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 10,
+          "composite_score": 0.8718
+        },
+        "latency": 1.0032734999986133
+      },
+      {
+        "question_id": "GOLD-013",
+        "generated_answer": "- DIRECT ANSWER: A regular polygon of a specified number of sides can be inscribed in a circle.\n- PROCEDURE / STEPS:\n  1. Draw the circle with diameter AB.\n  2. Divide AB into n equal parts.\n  3. Number the division points.\n  4. With A and B as centres and radius AB, draw arcs intersecting at P.\n  5. Draw line P2 and extend it to meet the circle at C.\n  6. Use AC as the length of the polygon side.\n- CITATION: S3-B, s3-b-lecture2-geometrical-construction, page 23",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9473,
+          "groundedness_score": 0.7576,
+          "procedural_order_score": 1.0,
+          "citation_score": 0.5,
+          "unsupported_claims_count": 8,
+          "composite_score": 0.8217
+        },
+        "latency": 1.3942717999998422
+      },
+      {
+        "question_id": "GOLD-014",
+        "generated_answer": "- DIRECT ANSWER: An arc can be constructed tangent to a line and an arc, considering cases where the given entities intersect or do not intersect.\n- PROCEDURE / STEPS: The available knowledge context states that an arc can be constructed tangent to a line and an arc for intersecting and non-intersecting cases, but it does not supply the specific sequential construction steps for this procedure.\n- CITATION: Source S3-B, s3-b-lecture2-geometrical-construction, page 18.",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.8277,
+          "groundedness_score": 0.4483,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 16,
+          "composite_score": 0.7466
+        },
+        "latency": 1.0939070999993419
+      },
+      {
+        "question_id": "GOLD-015",
+        "generated_answer": "- DIRECT ANSWER: Equal circles can be arranged inside a regular polygon so that each circle touches one side of the polygon and two other circles.\n- PROCEDURE / STEPS:\n  1. Draw bisectors of the polygon angles.\n  2. Locate their intersection at O.\n  3. Divide the polygon into corresponding triangles.\n  4. Inscribe a circle in each triangle.\n- CITATION: S3-B, s3-b-lecture2-geometrical-construction, page 24",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9182,
+          "groundedness_score": 0.75,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 8,
+          "composite_score": 0.8839
+        },
+        "latency": 0.992371300000741
+      },
+      {
+        "question_id": "GOLD-016",
+        "generated_answer": "- DIRECT ANSWER: A circle can be constructed tangent to three lines inclined to each other but not forming a triangle.\n- PROCEDURE / STEPS:\n  1. Consider the three given lines.\n  2. Draw the bisectors of two angles.\n  3. Locate their intersection at O.\n  4. From O, draw a perpendicular to one of the lines.\n  5. Use the perpendicular distance OP as the radius.\n  6. Draw the desired circle with O as centre.\n- CITATION: Source: S3-B, Document: s3-b-lecture2-geometrical-construction, Page: 26",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9247,
+          "groundedness_score": 0.7297,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 10,
+          "composite_score": 0.879
+        },
+        "latency": 1.0918383999996877
+      },
+      {
+        "question_id": "GOLD-017",
+        "generated_answer": "- DIRECT ANSWER: The open-belt construction determines common external tangents to two circles of given radii.\n- PROCEDURE / STEPS:\n1. With P as centre, draw an arc with radius equal to R - R1.\n2. Locate the midpoint M of OP.\n3. With M as centre, draw the required semicircle.\n4. Locate the intersection T between the semicircle and the construction circle.\n5. Draw PT and extend it to locate T1.\n6. Draw OT2 parallel to PT1.\n7. The line T1T2 is the required tangent.\n- CITATION: S3-B, page 29 (Document: s3-b-lecture2-geometrical-construction)",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9758,
+          "groundedness_score": 0.7692,
+          "procedural_order_score": 0.7778,
+          "citation_score": 0.5,
+          "unsupported_claims_count": 9,
+          "composite_score": 0.8024
+        },
+        "latency": 10.72883449999972
+      },
+      {
+        "question_id": "GOLD-018",
+        "generated_answer": "- DIRECT ANSWER: \nThe crossed-belt construction determines common internal tangents to two circles [Knowledge 1].\n\n- PROCEDURE / STEPS: \n1. With P as centre, draw an arc with radius equal to R + R1 [Knowledge 1].\n2. Through O, draw a tangent to this arc [Knowledge 1].\n3. Draw line PT cutting the circle at T1 [Knowledge 1].\n4. Through O, draw OT2 parallel to PT1 [Knowledge 1].\n5. The line T1T2 is the required tangent [Knowledge 1].\n\n- CITATION: \nSource: S3-B, Page 30 [Knowledge 1].",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9373,
+          "groundedness_score": 0.7419,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 8,
+          "composite_score": 0.8877
+        },
+        "latency": 1.0902205999991565
+      },
+      {
+        "question_id": "GOLD-019",
+        "generated_answer": "- DIRECT ANSWER: A solid is a three-dimensional object having length, breadth and thickness and bounded by surfaces that may be plane, curved, or a combination of both. Solids are classified mainly as polyhedra and solids of revolution.\n- CITATION: S3-B, s3-b-lecture10-projection-of-solids, page 2.",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 1.0,
+          "groundedness_score": 0.76,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 6,
+          "composite_score": 0.916
+        },
+        "latency": 1.0075104000006831
+      },
+      {
+        "question_id": "GOLD-020",
+        "generated_answer": "- DIRECT ANSWER: The five regular polyhedra are the tetrahedron, cube or hexahedron, octahedron, dodecahedron, and icosahedron. Each is described by the number and shape of its faces.\n\n- PROCEDURE / STEPS: Not applicable (this is a conceptual definition rather than a geometric construction procedure).\n\n- CITATION: \n  - Source: S3-B (Document: s3-b-lecture10-projection-of-solids), Page: 3.",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.3615,
+          "groundedness_score": 0.375,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 20,
+          "composite_score": 0.5578
+        },
+        "latency": 1.158654299999398
+      },
+      {
+        "question_id": "GOLD-021",
+        "generated_answer": "- DIRECT ANSWER: \nBased on the provided context, the definitions are as follows:\n- **Prism:** A prism is a polyhedron formed by two equal parallel regular polygonal end faces connected by side faces, where the side faces are either rectangles or parallelograms.\n- **Pyramid:** A pyramid is a polyhedron having a plane surface as its base and a number of triangular side faces meeting at a point called the vertex or apex.\n\n- PROCEDURE / STEPS:\nThe available knowledge is insufficient to provide a procedure comparing prisms and pyramids.\n\n- CITATION: \n- Source S3-B, `s3-b-lecture10-projection-of-solids`, page 4 (Prism definition).\n- Source S3-B, `s3-b-lecture10-projection-of-solids`, page 5 (Pyramid definition).",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.7451,
+          "groundedness_score": 0.54,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 23,
+          "composite_score": 0.7498
+        },
+        "latency": 1.43569910000042
+      },
+      {
+        "question_id": "GOLD-022",
+        "generated_answer": "- DIRECT ANSWER: A solid of revolution is a three-dimensional object generated when a plane figure is revolved about one of its sides. The standard examples given are the cylinder, cone, and sphere.\n- CITATION: S3-B, s3-b-lecture10-projection-of-solids, page 7",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9231,
+          "groundedness_score": 0.6667,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 8,
+          "composite_score": 0.8564
+        },
+        "latency": 0.9807901000003767
+      },
+      {
+        "question_id": "GOLD-023",
+        "generated_answer": "- DIRECT ANSWER: When drawing orthographic views of an object, visible details are shown as visible outlines while hidden details are represented by dashed lines. The rules of visibility are applied separately to the top, front, and side views.\n\n- PROCEDURE / STEPS: \n  The provided context does not list a numbered sequence of steps for this general concept, but outlines the specific visibility procedures for individual views:\n  1. Top view: The highest portions of the object are visible; visible edges are represented by full lines.\n  2. Front view: The faces lying toward the front observer are visible, and visible corners and their corresponding edges are shown by full lines.\n  3. Side view: The faces lying on the corresponding side are visible, with visible corners and their corresponding edges represented by full lines, while hidden edges are represented according to the visibility rules.\n\n- CITATION: Source S3-B, Document: s3-b-lecture10-projection-of-solids, pages 9, 10, 11, and 12.",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 1.0,
+          "groundedness_score": 0.5926,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 22,
+          "composite_score": 0.8574
+        },
+        "latency": 20.234595900001295
+      },
+      {
+        "question_id": "GOLD-024",
+        "generated_answer": "- DIRECT ANSWER: In the top view, the highest portions of the object are visible; for the frustum of a pentagonal pyramid, the upper pentagonal face is completely visible and its edges are represented by full lines.\n- PROCEDURE / STEPS: The available knowledge context does not contain a step-by-step procedure for this query; it provides conceptual definitions and visibility rules.\n- CITATION: S3-B, s3-b-lecture10-projection-of-solids, page 10.",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 1.0,
+          "groundedness_score": 0.4865,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 19,
+          "composite_score": 0.8203
+        },
+        "latency": 1.1717929000005824
+      },
+      {
+        "question_id": "GOLD-025",
+        "generated_answer": "- DIRECT ANSWER: Solids may be placed on HP in different positions depending on how the axis of the solid is oriented with respect to HP, VP, or both. Specifically, the axis may be perpendicular to HP or VP, parallel to one reference plane and inclined to the other, or inclined to both reference planes.\n\n- CITATION: Source: S3-B (Document: s3-b-lecture10-projection-of-solids, Page: 13)",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9913,
+          "groundedness_score": 0.6667,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 9,
+          "composite_score": 0.8803
+        },
+        "latency": 1.1132892000005086
+      },
+      {
+        "question_id": "GOLD-026",
+        "generated_answer": "- DIRECT ANSWER: When a solid is placed with its axis perpendicular to VP, its base is projected in its true shape in the front view.\n- PROCEDURE / STEPS: The provided knowledge context does not contain a step-by-step procedure for this specific condition; it defines the concept of an axis perpendicular to VP.\n- CITATION: Source: S3-B, Document: s3-b-lecture10-projection-of-solids, Page: 18.",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.78,
+          "groundedness_score": 0.3871,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 19,
+          "composite_score": 0.7085
+        },
+        "latency": 1.227447299999767
+      },
+      {
+        "question_id": "GOLD-027",
+        "generated_answer": "- DIRECT ANSWER: When a solid is required to rest with an edge of its base on HP, it is initially placed in the simple position with its base on HP, with its orientation selected so that the required base edge is perpendicular to VP (or to the XY line in the top view) before the front view is tilted to obtain the required inclination.\n\n- PROCEDURE / STEPS:\n1. Place the solid initially with its base on HP.\n2. Orient the required base edge perpendicular to VP.\n3. Draw the initial top and front views.\n4. Tilt the appropriate front view about the required resting edge.\n5. Redraw the view in the inclined position.\n\n- CITATION: S3-B, s3-b-lecture10-projection-of-solids, page 23",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9465,
+          "groundedness_score": 0.7692,
+          "procedural_order_score": 1.0,
+          "citation_score": 0.3333,
+          "unsupported_claims_count": 9,
+          "composite_score": 0.8005
+        },
+        "latency": 1.5544418999998015
+      },
+      {
+        "question_id": "GOLD-028",
+        "generated_answer": "- DIRECT ANSWER: The change of position method is a method used for drawing projections of solids where the solid is placed first in a simple position and then tilted successively in two or three stages to obtain the final position.\n\n- PROCEDURE / STEPS: The available knowledge is insufficient to provide a detailed multi-step procedure for the change of position method beyond placing the solid first in a simple position and then tilting it successively in two or three stages.\n\n- CITATION: Source S3-B, s3-b-lecture10-projection-of-solids, page 33.",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.855,
+          "groundedness_score": 0.5135,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 18,
+          "composite_score": 0.779
+        },
+        "latency": 1.0664617000002181
+      },
+      {
+        "question_id": "GOLD-029",
+        "generated_answer": "- DIRECT ANSWER: A cube of 30 mm side rests with one of its edges on HP such that one of the square faces containing that edge is inclined at 30 degrees to HP and the resting edge is inclined at 60 degrees to VP. The task is to draw its projections.\n- PROCEDURE / STEPS: The available knowledge context does not provide a step-by-step construction procedure for this specific problem (KU-0045). Therefore, the available knowledge is insufficient to provide the procedure.\n- CITATION: S3-B, s3-b-lecture10-projection-of-solids, page 34",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.6607,
+          "groundedness_score": 0.4167,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 21,
+          "composite_score": 0.6771
+        },
+        "latency": 1.5995211999997991
+      },
+      {
+        "question_id": "GOLD-030",
+        "generated_answer": "- DIRECT ANSWER: When the axis of a solid is inclined to both reference planes, the projection problem is solved in three stages by placing the solid initially in a suitable simple position, obtaining the required intermediate projection, and then changing the position successively to obtain the final orientation.\n- PROCEDURE / STEPS:\n  1. Place the solid initially in a suitable simple position.\n  2. Obtain the required intermediate projection.\n  3. Change the position successively to obtain the final orientation.\n- CITATION: S3-B, s3-b-lecture10-projection-of-solids, page 39.",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9814,
+          "groundedness_score": 0.7353,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 9,
+          "composite_score": 0.9008
+        },
+        "latency": 1.7804197000004933
+      }
+    ],
+    "Variant D (Combined-Conservative)": [
+      {
+        "question_id": "GOLD-001",
+        "generated_answer": "A point is a theoretical location that has neither width, height, nor depth, and it describes an exact location in space. In technical drawing, it is represented as a small cross made of dashes.\n\nSource: S3-B, s3-b-lecture2-geometrical-construction, page 8",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9375,
+          "groundedness_score": 0.8261,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 4,
+          "composite_score": 0.9173
+        },
+        "latency": 0.9544839000009233
+      },
+      {
+        "question_id": "GOLD-002",
+        "generated_answer": "A point is used to mark locations of centers and loci, as well as intersections, ends, and middle positions of geometric entities. Furthermore, a point is a theoretical location that has neither width, height, nor depth, describing an exact location in space that is represented in technical drawing as a small cross made of dashes.\n\nSource: S3-B, Document: s3-b-lecture2-geometrical-construction, pages 8\u20139.",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 1.0,
+          "groundedness_score": 0.7895,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 8,
+          "composite_score": 0.9263
+        },
+        "latency": 1.0555112000001827
+      },
+      {
+        "question_id": "GOLD-003",
+        "generated_answer": "A line is defined as a geometric primitive that has length and direction, but no thickness, and it may be straight, curved, or a combination of these. A ray is a straight line that extends to infinity from a specified point.\n\nSource: S3-B, s3-b-lecture2-geometrical-construction, page 10.",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.6204,
+          "groundedness_score": 0.75,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 5,
+          "composite_score": 0.7796
+        },
+        "latency": 0.9621559999995952
+      },
+      {
+        "question_id": "GOLD-004",
+        "generated_answer": "A planar tangent condition is defined as existing when two geometric forms meet at a single point and do not intersect.\n\nSource: S3-B, s3-b-lecture2-geometrical-construction, page 14",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9029,
+          "groundedness_score": 0.6667,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 6,
+          "composite_score": 0.8494
+        },
+        "latency": 0.9610711999994237
+      },
+      {
+        "question_id": "GOLD-005",
+        "generated_answer": "Yes, geometric construction can be used to locate tangent points on circles and arcs.\n\nSource: S3-B, Document: s3-b-lecture2-geometrical-construction, page 15",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 1.0,
+          "groundedness_score": 0.5714,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 6,
+          "composite_score": 0.85
+        },
+        "latency": 0.9503683000002638
+      },
+      {
+        "question_id": "GOLD-006",
+        "generated_answer": "A line can be bisected by a geometric construction that locates its midpoint. \n\n**Procedure:**\n1. Construct the required geometry for the line.\n2. Locate the midpoint of the line.\n\nSource: S3-B, s3-b-lecture2-geometrical-construction, page 12",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.7233,
+          "groundedness_score": 0.6667,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 5,
+          "composite_score": 0.7865
+        },
+        "latency": 1.2013263999997434
+      },
+      {
+        "question_id": "GOLD-007",
+        "generated_answer": "A line can be divided into equal parts by using an auxiliary line and parallel construction lines.\n\nProcedure:\n1. Draw line MO at a convenient angle, preferably an acute angle, from point M.\n2. From M along MO, mark equal divisions of a convenient length.\n3. Draw the required joining line.\n4. Draw lines parallel to the joining line through the remaining division points on MO.\n5. Use the intersections of these parallel lines with the given line to obtain equal divisions.\n\nSource: S3-B, Document: s3-b-lecture2-geometrical-construction, Page: 13",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9521,
+          "groundedness_score": 0.8235,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 6,
+          "composite_score": 0.9215
+        },
+        "latency": 1.2312551999984862
+      },
+      {
+        "question_id": "GOLD-008",
+        "generated_answer": "An arc can be constructed tangent to a line AB at a given point T by drawing a perpendicular line through T, locating the center of the arc at the required radius, and drawing the arc using a compass set to that radius.\n\nHere is the procedure:\n1. Given line AB and tangent point T.\n2. Construct a line perpendicular to AB through T.\n3. Locate the center of the arc on the perpendicular line using the required radius.\n4. Set the compass to the required radius.\n5. Draw the arc so that it is tangent to the line through T.\n\nSource: S3-B, s3-b-lecture2-geometrical-construction, page 16.",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9586,
+          "groundedness_score": 0.76,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 6,
+          "composite_score": 0.9015
+        },
+        "latency": 1.1597860999991099
+      },
+      {
+        "question_id": "GOLD-009",
+        "generated_answer": "To construct a regular polygon of a given side length AB (using the semicircle method / construction of a regular polygon of given length), follow these steps:\n\n1. Draw a line of length AB.\n2. With A as centre and radius AB, draw a semicircle.\n3. Divide the semicircle into the required number of sides.\n4. Draw a line joining A with the appropriate division point.\n\nSource: S3-B, s3-b-lecture2-geometrical-construction, Page: 19",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9907,
+          "groundedness_score": 0.7857,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 6,
+          "composite_score": 0.9217
+        },
+        "latency": 38.707985299999564
+      },
+      {
+        "question_id": "GOLD-010",
+        "generated_answer": "A regular polygon construction can be completed using the inscribed-circle method or the arc method.\n\n**Procedure:**\n1. Locate O from the perpendicular bisectors of A2 and AB.\n2. Draw a circle with centre O and radius OA.\n3. Using length A2, mark the required points on the circumference.\n4. Alternatively, use the arc method from the appropriate centre.\n5. Repeat the construction for the remaining polygon points.\n\nSource: S3-B, Document: s3-b-lecture2-geometrical-construction, Page: 20",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9528,
+          "groundedness_score": 0.8065,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 6,
+          "composite_score": 0.9158
+        },
+        "latency": 1.167933400000038
+      },
+      {
+        "question_id": "GOLD-011",
+        "generated_answer": "A general construction method can be used to obtain regular polygons such as a square, pentagon, hexagon, heptagon, and octagon from a given side length.\n\nProcedure:\n1. Draw AB equal to the given polygon side length.\n2. At B, draw BP perpendicular to AB and equal to AB.\n3. Draw straight line AP.\n4. With B as centre and radius AB, draw the required arc.\n5. Use the perpendicular bisector of AB to locate the required construction points.\n6. Construct circles with the corresponding centres and radii.\n7. Inscribe the required regular polygons in the respective circles.\n\nSource: S3-B, s3-b-lecture2-geometrical-construction, page 21",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9771,
+          "groundedness_score": 0.878,
+          "procedural_order_score": 1.0,
+          "citation_score": 0.5,
+          "unsupported_claims_count": 5,
+          "composite_score": 0.8743
+        },
+        "latency": 1.3657376999999542
+      },
+      {
+        "question_id": "GOLD-012",
+        "generated_answer": "A circle can be inscribed inside a regular polygon by bisecting two adjacent internal angles and using the intersection to locate the centre.\n\nHere is the procedure:\n1. Bisect two adjacent internal angles of the polygon.\n2. Locate their intersection at O.\n3. From O, draw a perpendicular to one side of the polygon.\n4. Use the perpendicular distance as the radius.\n5. Draw the circle with O as centre.\n\nSource: S3-B, s3-b-lecture2-geometrical-construction, Page: 22",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9367,
+          "groundedness_score": 0.7931,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 6,
+          "composite_score": 0.9054
+        },
+        "latency": 1.2627097000004142
+      },
+      {
+        "question_id": "GOLD-013",
+        "generated_answer": "A regular polygon of a specified number of sides can be inscribed in a circle.\n\nProcedure:\n1. Draw the circle with diameter AB.\n2. Divide AB into n equal parts.\n3. Number the division points.\n4. With A and B as centres and radius AB, draw arcs intersecting at P.\n5. Draw line P2 and extend it to meet the circle at C.\n6. Use AC as the length of the polygon side.\n\nSource: S3-B (Document: s3-b-lecture2-geometrical-construction, Page: 23)",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9473,
+          "groundedness_score": 0.8065,
+          "procedural_order_score": 1.0,
+          "citation_score": 0.5,
+          "unsupported_claims_count": 6,
+          "composite_score": 0.8388
+        },
+        "latency": 1.1737398999994184
+      },
+      {
+        "question_id": "GOLD-014",
+        "generated_answer": "An arc can be constructed tangent to a line and an arc, considering cases where the given entities intersect or do not intersect. \n\nHowever, the available knowledge is insufficient to provide the specific step-by-step procedure for constructing an arc tangent to both a straight line and an existing arc.\n\nSource: S3-B, s3-b-lecture2-geometrical-construction, Page 18",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.8277,
+          "groundedness_score": 0.4444,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 15,
+          "composite_score": 0.7452
+        },
+        "latency": 1.053206599999612
+      },
+      {
+        "question_id": "GOLD-015",
+        "generated_answer": "Equal circles can be arranged inside a regular polygon so that each circle touches one side of the polygon and two other circles using the procedure of dividing the polygon into corresponding triangles and inscribing a circle in each triangle (KU-0017).\n\n**Procedure:**\n1. Draw bisectors of the polygon angles.\n2. Locate their intersection at O.\n3. Divide the polygon into corresponding triangles.\n4. Inscribe a circle in each triangle.\n\nSource: S3-B, Document: s3-b-lecture2-geometrical-construction, Page: 24",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9182,
+          "groundedness_score": 0.7647,
+          "procedural_order_score": 0.75,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 8,
+          "composite_score": 0.8515
+        },
+        "latency": 1.5988944000000629
+      },
+      {
+        "question_id": "GOLD-016",
+        "generated_answer": "A circle can be constructed tangent to three lines inclined to each other but not forming a triangle by using angle bisectors to find the center and a perpendicular line to determine the radius.\n\n**Procedure:**\n1. Consider the three given lines.\n2. Draw the bisectors of two angles.\n3. Locate their intersection at O.\n4. From O, draw a perpendicular to one of the lines.\n5. Use the perpendicular distance OP as the radius.\n6. Draw the desired circle with O as centre.\n\nSource: S3-B, s3-b-lecture2-geometrical-construction, Page 26",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9247,
+          "groundedness_score": 0.8158,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 7,
+          "composite_score": 0.9092
+        },
+        "latency": 1.3213936000011017
+      },
+      {
+        "question_id": "GOLD-017",
+        "generated_answer": "The procedure for drawing common external tangents (open belt) to two circles of given radii is as follows:\n\n1. With P as centre, draw an arc with radius equal to R - R1.\n2. Locate the midpoint M of OP.\n3. With M as centre, draw the required semicircle.\n4. Locate the intersection T between the semicircle and the construction circle.\n5. Draw PT and extend it to locate T1.\n6. Draw OT2 parallel to PT1.\n7. The line T1T2 is the required tangent.\n\nSource: S3-B, s3-b-lecture2-geometrical-construction, page 29",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9697,
+          "groundedness_score": 0.8333,
+          "procedural_order_score": 0.7778,
+          "citation_score": 0.5,
+          "unsupported_claims_count": 6,
+          "composite_score": 0.8227
+        },
+        "latency": 1.363740200000393
+      },
+      {
+        "question_id": "GOLD-018",
+        "generated_answer": "The crossed-belt construction determines common internal tangents to two circles.\n\n**Procedure:**\n1. With P as centre, draw an arc with radius equal to R + R1.\n2. Through O, draw a tangent to this arc.\n3. Draw line PT cutting the circle at T1.\n4. Through O, draw OT2 parallel to PT1.\n5. The line T1T2 is the required tangent.\n\n**Source Reference:**\nSource: S3-B, Document: s3-b-lecture2-geometrical-construction, Page: 30",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9686,
+          "groundedness_score": 0.7667,
+          "procedural_order_score": 0.7143,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 7,
+          "composite_score": 0.8645
+        },
+        "latency": 1.1250208999990718
+      },
+      {
+        "question_id": "GOLD-019",
+        "generated_answer": "A solid is a three-dimensional object having length, breadth and thickness and bounded by surfaces that may be plane, curved, or a combination of both. Solids are classified mainly as polyhedra and solids of revolution.\n\nSource: S3-B (Document: s3-b-lecture10-projection-of-solids, Page: 2)",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 1.0,
+          "groundedness_score": 0.7917,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 5,
+          "composite_score": 0.9271
+        },
+        "latency": 1.007897999999841
+      },
+      {
+        "question_id": "GOLD-020",
+        "generated_answer": "The five regular polyhedra are the tetrahedron, cube (or hexahedron), octahedron, dodecahedron, and icosahedron. Their faces are described as follows:\n- A tetrahedron has four equal equilateral triangular faces.\n- A cube has six equal square faces.\n- An octahedron has eight equal equilateral triangular faces.\n- A dodecahedron has twelve equal regular pentagonal faces.\n- An icosahedron has twenty equal equilateral triangular faces.\n\nSource: S3-B, s3-b-lecture10-projection-of-solids, page 3",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.7949,
+          "groundedness_score": 0.7407,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 7,
+          "composite_score": 0.8375
+        },
+        "latency": 1.4667638999999326
+      },
+      {
+        "question_id": "GOLD-021",
+        "generated_answer": "A prism is a polyhedron formed by two equal parallel regular polygonal end faces connected by side faces, where the side faces are either rectangles or parallelograms. In contrast, a pyramid is a polyhedron having a plane surface as its base and a number of triangular side faces meeting at a point called the vertex or apex, with an axis being the imaginary line connecting the apex and the center of the base, and its triangular side faces called inclined or slant faces.\n\nSource: S3-B, s3-b-lecture10-projection-of-solids, pages 4 and 5.",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9522,
+          "groundedness_score": 0.85,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 6,
+          "composite_score": 0.9308
+        },
+        "latency": 1.1623626999989938
+      },
+      {
+        "question_id": "GOLD-022",
+        "generated_answer": "A solid of revolution is generated when a plane figure is revolved about one of its sides. The standard examples given in the lecture are the cylinder, cone, and sphere.\n\nSource: S3-B, s3-b-lecture10-projection-of-solids, page 7",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9385,
+          "groundedness_score": 0.7,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 6,
+          "composite_score": 0.8735
+        },
+        "latency": 1.053643799999918
+      },
+      {
+        "question_id": "GOLD-023",
+        "generated_answer": "When drawing orthographic views of an object, visible details are shown as visible outlines while hidden details are represented by dashed lines. The rules of visibility are applied separately to the top, front and side views.\n\nSource: S3-B, s3-b-lecture10-projection-of-solids, Page: 9",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 1.0,
+          "groundedness_score": 0.8,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 5,
+          "composite_score": 0.93
+        },
+        "latency": 0.951422599999205
+      },
+      {
+        "question_id": "GOLD-024",
+        "generated_answer": "In the top view, the highest portions of the object are visible, and for the frustum of a pentagonal pyramid, the upper pentagonal face is completely visible with its edges represented by full lines.\n\nSource: S3-B, s3-b-lecture10-projection-of-solids, Page: 10",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9515,
+          "groundedness_score": 0.7619,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 5,
+          "composite_score": 0.8997
+        },
+        "latency": 0.8921847000001435
+      },
+      {
+        "question_id": "GOLD-025",
+        "generated_answer": "Solids may be placed on HP in different positions depending on how the axis of the solid is oriented with respect to HP, VP, or both. Specifically, the axis may be perpendicular to HP or VP, parallel to one reference plane and inclined to the other, or inclined to both reference planes.\n\nSource: S3-B, Document: s3-b-lecture10-projection-of-solids, Page: 13",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9913,
+          "groundedness_score": 0.75,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 6,
+          "composite_score": 0.9095
+        },
+        "latency": 38.50469410000005
+      },
+      {
+        "question_id": "GOLD-026",
+        "generated_answer": "When a solid is placed with its axis perpendicular to VP, its base is projected in its true shape in the front view.\n\nSource: S3-B, s3-b-lecture10-projection-of-solids, page 18",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.78,
+          "groundedness_score": 0.7333,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 4,
+          "composite_score": 0.8297
+        },
+        "latency": 1.0062235000004875
+      },
+      {
+        "question_id": "GOLD-027",
+        "generated_answer": "When a solid is required to rest with an edge of its base on HP, it is initially placed in the simple position with its base on HP, with its orientation selected so that the required base edge is perpendicular to VP (or to the XY line in the top view) before the front view is tilted to obtain the required inclination.\n\n**Procedure:**\n1. Place the solid initially with its base on HP.\n2. Orient the required base edge perpendicular to VP.\n3. Draw the initial top and front views.\n4. Tilt the appropriate front view about the required resting edge.\n5. Redraw the view in the inclined position.\n\n**Source Reference:**\nSource: S3-B, Document: s3-b-lecture10-projection-of-solids, page 23.",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9465,
+          "groundedness_score": 0.7895,
+          "procedural_order_score": 1.0,
+          "citation_score": 0.3333,
+          "unsupported_claims_count": 8,
+          "composite_score": 0.8076
+        },
+        "latency": 1.2404986000001372
+      },
+      {
+        "question_id": "GOLD-028",
+        "generated_answer": "The change of position method places the solid first in a simple position and then tilts it successively in two or three stages to obtain the final position.\n\nSource: S3-B, s3-b-lecture10-projection-of-solids, page 33",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 1.0,
+          "groundedness_score": 0.7895,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 4,
+          "composite_score": 0.9263
+        },
+        "latency": 1.4286943999995856
+      },
+      {
+        "question_id": "GOLD-029",
+        "generated_answer": "The setup and projection requirements for a cube of 30 mm side resting with one of its edges on HP\u2014with a square face containing that edge inclined at 30 degrees to HP and the resting edge inclined at 60 degrees to VP\u2014are to draw its projections.\n\nSource: S3-B, s3-b-lecture10-projection-of-solids, page 34",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.4857,
+          "groundedness_score": 0.5909,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 9,
+          "composite_score": 0.6768
+        },
+        "latency": 0.9662250999990647
+      },
+      {
+        "question_id": "GOLD-030",
+        "generated_answer": "When the axis of a solid is inclined to both reference planes, the problem is solved in three stages. \n\nProcedure:\n1. Place the solid initially in a suitable simple position.\n2. Obtain the required intermediate projection.\n3. Change the position successively to obtain the final orientation.\n\nSource: S3-B, s3-b-lecture10-projection-of-solids, Page: 39",
+        "ans_metrics": {
+          "generation_success": true,
+          "reference_coverage": 0.9907,
+          "groundedness_score": 0.8571,
+          "procedural_order_score": 1.0,
+          "citation_score": 1.0,
+          "unsupported_claims_count": 4,
+          "composite_score": 0.9467
+        },
+        "latency": 1.2709035000007134
+      }
+    ]
+  }
+}

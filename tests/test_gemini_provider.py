@@ -199,9 +199,9 @@ def test_api_key_is_not_exposed_in_repr() -> None:
 # ---------------------------------------------------------------------------
 
 def test_default_model_is_gemini_flash() -> None:
-    """When no model is supplied, the provider defaults to gemini-2.0-flash."""
+    """When no model is supplied, the provider defaults to gemini-3.6-flash."""
     provider = GeminiProvider(api_key="fake-key-for-test")
-    assert provider.model == "gemini-2.0-flash"
+    assert provider.model == "gemini-3.6-flash"
 
 
 def test_custom_model_is_stored() -> None:

@@ -662,15 +662,17 @@
     "id": "KU-0050",
     "knowledge_type": "procedure",
     "title": "Solid with Axis Inclined to Both Reference Planes",
-    "content": "When the axis of a solid is inclined to both reference planes, the problem is solved in three stages. The lecture illustrates the method using a triangular pyramid initially resting on a side of its base and then obtaining the required final orientation.",
+    "content": "When the axis of a solid is inclined to both reference planes (HP and VP), the problem is solved in three successive stages: (1) Simple initial position resting on HP or VP with axis perpendicular to one plane, (2) Intermediate tilted position satisfying the first inclination angle, and (3) Final orientation position satisfying the second inclination angle.",
     "module_id": "M4",
     "topic_id": "M4-T06",
     "subtopic_id": null,
     "key_concepts": [
       "axis inclined to both reference planes",
+      "HP and VP",
       "three stages",
       "triangular pyramid",
       "simple position",
+      "intermediate position",
       "final position"
     ],
     "procedure_steps": [
@@ -685,6 +687,711 @@
     "content_unit_id": "s3-b-lecture10-projection-of-solids:page:039",
     "page_number": 39,
     "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture10%20Projection%20of%20solids.pdf"
+  },
+  {
+    "id": "KU-0103",
+    "knowledge_type": "definition",
+    "title": "Section Plane and Cutting Plane Line Convention",
+    "content": "An imaginary plane by which an object is severed to reveal internal construction is called a Section Plane or Cutting Plane. In engineering drawings, cutting planes are represented by a chain line (long dash-dot) that is thick at the ends and changes of direction and thin elsewhere.",
+    "module_id": "M5",
+    "topic_id": "M5-T02",
+    "subtopic_id": "M5-T02-S01",
+    "key_concepts": [
+      "section plane",
+      "cutting plane",
+      "thick ends line",
+      "internal construction",
+      "hatching"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [
+      "Drawing cutting plane lines as uniform thin continuous lines."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture11-sections-of-solids",
+    "content_unit_id": "s3-b-lecture11-sections-of-solids:page:002",
+    "page_number": 2,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture11%20Sections%20of%20solids.pdf"
+  },
+  {
+    "id": "KU-0104",
+    "knowledge_type": "definition",
+    "title": "Sectional View, Apparent Section, and True Shape of Section",
+    "content": "The view showing the solid with the portion in front of the cutting plane removed is a Sectional View. When a cutting plane is inclined to reference planes, the projected cut surface is an Apparent Section. The True Shape of Section is the actual shape of the cut surface viewed perpendicular to the cutting plane.",
+    "module_id": "M5",
+    "topic_id": "M5-T02",
+    "subtopic_id": "M5-T02-S01",
+    "key_concepts": [
+      "sectional view",
+      "apparent section",
+      "true shape of section",
+      "hatching lines 45 deg",
+      "auxiliary plane"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [
+      "Confusing apparent sectional view with the true shape of the section."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture11-sections-of-solids",
+    "content_unit_id": "s3-b-lecture11-sections-of-solids:page:005",
+    "page_number": 5,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture11%20Sections%20of%20solids.pdf"
+  },
+  {
+    "id": "KU-0105",
+    "knowledge_type": "procedure",
+    "title": "Determination of True Shape of Section by Auxiliary Plane Method",
+    "content": "To determine the true shape of section when a solid is cut by an auxiliary inclined plane (AIP) perpendicular to VP and inclined at angle θ to HP.",
+    "module_id": "M5",
+    "topic_id": "M5-T02",
+    "subtopic_id": "M5-T02-S01",
+    "key_concepts": [
+      "true shape procedure",
+      "auxiliary plane",
+      "projector perpendicular to cutting plane",
+      "coordinate transfer from top view"
+    ],
+    "procedure_steps": [
+      "Identify and label the cutting points where the cutting plane intersects each edge of the solid in the front view (e.g. 1', 2', 3').",
+      "Draw a new auxiliary reference line X1Y1 parallel to the cutting plane line in the front view.",
+      "From each cutting point in the front view, draw projectors perpendicular to the cutting plane (and to X1Y1).",
+      "Measure the perpendicular distances of the corresponding points from reference line XY in the top view.",
+      "Transfer these distances onto the perpendicular projectors measuring from X1Y1.",
+      "Join the plotted points in proper sequence and hatch the resulting boundary at 45° with thin continuous lines to obtain the True Shape of Section."
+    ],
+    "common_mistakes": [
+      "Measuring transfer distances from the front view instead of the top view."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture11-sections-of-solids",
+    "content_unit_id": "s3-b-lecture11-sections-of-solids:page:012",
+    "page_number": 12,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture11%20Sections%20of%20solids.pdf"
+  },
+  {
+    "id": "KU-0106",
+    "knowledge_type": "concept",
+    "title": "Section of a Cylinder and True Shape Conic Curves",
+    "content": "When a right circular cylinder is cut by a section plane: (1) If cutting plane is parallel to the base, true shape is a Circle. (2) If cutting plane is inclined to the base and cuts all generators, true shape is an Ellipse. (3) If cutting plane is parallel to the cylinder axis, true shape is a Rectangle.",
+    "module_id": "M5",
+    "topic_id": "M5-T02",
+    "subtopic_id": "M5-T02-S01",
+    "key_concepts": [
+      "cylinder section",
+      "circle true shape",
+      "ellipse true shape",
+      "rectangle true shape",
+      "generators"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture11-sections-of-solids",
+    "content_unit_id": "s3-b-lecture11-sections-of-solids:page:025",
+    "page_number": 25,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture11%20Sections%20of%20solids.pdf"
+  },
+  {
+    "id": "KU-0107",
+    "knowledge_type": "concept",
+    "title": "Section of a Cone and Conic Curves Generated",
+    "content": "When a right circular cone is cut by a section plane: (1) Section plane parallel to base -> Circle. (2) Section plane inclined to axis cutting all generators -> Ellipse. (3) Section plane parallel to a generator -> Parabola. (4) Section plane parallel to the axis or making smaller angle with axis than generator -> Hyperbola.",
+    "module_id": "M5",
+    "topic_id": "M5-T02",
+    "subtopic_id": "M5-T02-S01",
+    "key_concepts": [
+      "cone section",
+      "circle from cone",
+      "ellipse from cone",
+      "parabola from cone",
+      "hyperbola from cone"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [
+      "Confusing cutting plane parallel to generator (parabola) with parallel to axis (hyperbola)."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture11-sections-of-solids",
+    "content_unit_id": "s3-b-lecture11-sections-of-solids:page:030",
+    "page_number": 30,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture11%20Sections%20of%20solids.pdf"
+  },
+  {
+    "id": "KU-0108",
+    "knowledge_type": "procedure",
+    "title": "Section of a Regular Prism by Inclined Cutting Plane",
+    "content": "To draw the sectional top view, sectional side view, and true shape of section of a regular prism cut by an auxiliary inclined plane.",
+    "module_id": "M5",
+    "topic_id": "M5-T02",
+    "subtopic_id": "M5-T02-S01",
+    "key_concepts": [
+      "prism section",
+      "sectional top view",
+      "sectional side view",
+      "hatching cut faces"
+    ],
+    "procedure_steps": [
+      "Draw projections of the uncut prism in front view and top view.",
+      "Locate the cutting plane VT in front view cutting the vertical edges at points 1', 2', 3'...",
+      "Project cutting points vertically down onto corresponding prism edges in the top view to obtain the cut boundary.",
+      "Hatch the cut area with thin continuous lines at 45°.",
+      "Retain visible uncut edges of the remaining portion of the prism in dark lines."
+    ],
+    "common_mistakes": [
+      "Hatching the entire top view instead of only the cut surface."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture11-sections-of-solids",
+    "content_unit_id": "s3-b-lecture11-sections-of-solids:page:015",
+    "page_number": 15,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture11%20Sections%20of%20solids.pdf"
+  },
+  {
+    "id": "KU-0109",
+    "knowledge_type": "procedure",
+    "title": "Section of a Regular Pyramid by Inclined Cutting Plane",
+    "content": "To draw sectional views and true shape of section of a pyramid cut by an inclined section plane.",
+    "module_id": "M5",
+    "topic_id": "M5-T02",
+    "subtopic_id": "M5-T02-S01",
+    "key_concepts": [
+      "pyramid section",
+      "slant edge cut",
+      "apex removal",
+      "hatching"
+    ],
+    "procedure_steps": [
+      "Draw initial front view and top view of the pyramid.",
+      "Draw cutting plane VT intersecting slant edges o'a', o'b', o'c'... at 1', 2', 3'...",
+      "Project cutting points vertically down onto top view slant edges oa, ob, oc... to locate points 1, 2, 3...",
+      "If a cutting point falls on a vertical slant edge parallel to projector, rotate point horizontally to true length edge before projecting down.",
+      "Join points 1, 2, 3... and hatch the sectional top view."
+    ],
+    "common_mistakes": [
+      "Directly projecting cutting points that lie on true vertical edges without rotating to true length."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture11-sections-of-solids",
+    "content_unit_id": "s3-b-lecture11-sections-of-solids:page:020",
+    "page_number": 20,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture11%20Sections%20of%20solids.pdf"
+  },
+  {
+    "id": "KU-0110",
+    "knowledge_type": "definition",
+    "title": "Hatching Conventions for Sectional Views",
+    "content": "Sectioned surfaces are indicated by Hatching (section lining). Hatching lines are thin continuous lines drawn at a convenient angle, preferably 45° to the principal outlines or center line of the section, spaced uniformly (1 mm to 3 mm apart).",
+    "module_id": "M5",
+    "topic_id": "M5-T02",
+    "subtopic_id": "M5-T02-S01",
+    "key_concepts": [
+      "hatching lines",
+      "45 degree angle",
+      "thin continuous line",
+      "uniform spacing",
+      "section lining"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [
+      "Drawing hatching lines as thick lines or varying their spacing irregularly."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture11-sections-of-solids",
+    "content_unit_id": "s3-b-lecture11-sections-of-solids:page:008",
+    "page_number": 8,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture11%20Sections%20of%20solids.pdf"
+  },
+  {
+    "id": "KU-0111",
+    "knowledge_type": "concept",
+    "title": "Frustum and Truncated Solid Definitions",
+    "content": "When a pyramid or cone is cut by a section plane parallel to its base and the apex portion is removed, the remaining bottom portion is called a Frustum. When cut by an inclined section plane not parallel to the base, the remaining portion is called a Truncated Solid.",
+    "module_id": "M5",
+    "topic_id": "M5-T02",
+    "subtopic_id": "M5-T02-S01",
+    "key_concepts": [
+      "frustum",
+      "truncated solid",
+      "parallel cut",
+      "inclined cut",
+      "apex removal"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [
+      "Calling a truncated solid a frustum when the cut is inclined."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture11-sections-of-solids",
+    "content_unit_id": "s3-b-lecture11-sections-of-solids:page:004",
+    "page_number": 4,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture11%20Sections%20of%20solids.pdf"
+  },
+  {
+    "id": "KU-0112",
+    "knowledge_type": "concept",
+    "title": "Zone of Section Plane (AIP vs AVP)",
+    "content": "An Auxiliary Inclined Plane (AIP) is perpendicular to VP and inclined to HP (represented by its straight line trace VT in the front view). An Auxiliary Vertical Plane (AVP) is perpendicular to HP and inclined to VP (represented by its straight line trace HT in the top view).",
+    "module_id": "M5",
+    "topic_id": "M5-T02",
+    "subtopic_id": "M5-T02-S01",
+    "key_concepts": [
+      "AIP",
+      "AVP",
+      "VT in front view",
+      "HT in top view",
+      "cutting plane traces"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture11-sections-of-solids",
+    "content_unit_id": "s3-b-lecture11-sections-of-solids:page:003",
+    "page_number": 3,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture11%20Sections%20of%20solids.pdf"
+  },
+  {
+    "id": "KU-0113",
+    "knowledge_type": "concept",
+    "title": "Section of Sphere by Any Plane",
+    "content": "Every section of a solid sphere by any cutting plane is always a true Circle. If the cutting plane passes through the centre, it produces a Great Circle (maximum diameter equal to sphere diameter D).",
+    "module_id": "M5",
+    "topic_id": "M5-T02",
+    "subtopic_id": "M5-T02-S01",
+    "key_concepts": [
+      "sphere section",
+      "circle true shape",
+      "great circle",
+      "sphere diameter"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [
+      "Assuming an inclined cut on a sphere produces an ellipse."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture11-sections-of-solids",
+    "content_unit_id": "s3-b-lecture11-sections-of-solids:page:035",
+    "page_number": 35,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture11%20Sections%20of%20solids.pdf"
+  },
+  {
+    "id": "KU-0114",
+    "knowledge_type": "concept",
+    "title": "Summary of Sectional Views",
+    "content": "Sectional views clarify interior details of complex engineering parts. Cutting plane location is defined on one orthographic view, and the hatched sectional interior is viewed in the adjacent orthographic or auxiliary view.",
+    "module_id": "M5",
+    "topic_id": "M5-T02",
+    "subtopic_id": "M5-T02-S01",
+    "key_concepts": [
+      "interior clarity",
+      "sectional orthographic view",
+      "hatching"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture11-sections-of-solids",
+    "content_unit_id": "s3-b-lecture11-sections-of-solids:page:001",
+    "page_number": 1,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture11%20Sections%20of%20solids.pdf"
+  },
+  {
+    "id": "KU-0115",
+    "knowledge_type": "definition",
+    "title": "Isometric Projection vs Isometric View / Drawing",
+    "content": "An Isometric Projection is drawn using an Isometric Scale where all dimensions are foreshortened by approximately 81.6% (Isometric Length = 0.816 × True Length). An Isometric View (or Isometric Drawing) is drawn using natural true scale (1:1), preserving identical proportions but appearing 122.5% larger than the true isometric projection.",
+    "module_id": "M5",
+    "topic_id": "M5-T04",
+    "subtopic_id": "M5-T04-S01",
+    "key_concepts": [
+      "isometric projection",
+      "isometric view",
+      "isometric drawing",
+      "isometric scale",
+      "0.816 factor",
+      "true scale"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [
+      "Using true scale when an isometric projection is explicitly requested."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture15-isometric-projection",
+    "content_unit_id": "s3-b-lecture15-isometric-projection:page:010",
+    "page_number": 10,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture15%20Isometric%20projection-pkghosh.pdf"
+  },
+  {
+    "id": "KU-0116",
+    "knowledge_type": "definition",
+    "title": "Isometric Axes, Lines, and Planes",
+    "content": "The three lines meeting at a point and making equal angles of 120° with each other are called Isometric Axes. Lines parallel to these axes are Isometric Lines. Lines not parallel to the isometric axes are Non-Isometric Lines and cannot be measured directly with an isometric scale. Planes parallel to the isometric axes planes are Isometric Planes.",
+    "module_id": "M5",
+    "topic_id": "M5-T04",
+    "subtopic_id": "M5-T04-S01",
+    "key_concepts": [
+      "isometric axes",
+      "120 degrees",
+      "isometric lines",
+      "non-isometric lines",
+      "isometric planes"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [
+      "Attempting to measure non-isometric lines directly along their tilted direction instead of transferring coordinate offsets."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture15-isometric-projection",
+    "content_unit_id": "s3-b-lecture15-isometric-projection:page:013",
+    "page_number": 13,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture15%20Isometric%20projection-pkghosh.pdf"
+  },
+  {
+    "id": "KU-0117",
+    "knowledge_type": "procedure",
+    "title": "Construction of Isometric Scale",
+    "content": "An Isometric Scale is constructed geometrically using angles of 30° and 45° to the horizontal to obtain the foreshortening factor cos(45°)/cos(30°) = √(2/3) ≈ 0.8165.",
+    "module_id": "M5",
+    "topic_id": "M5-T04",
+    "subtopic_id": "M5-T04-S01",
+    "key_concepts": [
+      "isometric scale construction",
+      "30 degree line",
+      "45 degree line",
+      "isometric length = 0.816 true length",
+      "ratio root 2/3"
+    ],
+    "procedure_steps": [
+      "Draw a horizontal reference line.",
+      "From a point on the line, draw a line at 45° to represent the True Scale.",
+      "From the same point, draw a line at 30° to represent the Isometric Scale.",
+      "Mark true millimeter and centimeter divisions along the 45° true scale line.",
+      "From each true division point on the 45° line, draw vertical projectors down to intersect the 30° line.",
+      "The divisions obtained on the 30° line give the corresponding calibrated Isometric Scale lengths."
+    ],
+    "common_mistakes": [
+      "Drawing projection lines perpendicular to the 45° line instead of vertically down to the 30° line."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture15-isometric-projection",
+    "content_unit_id": "s3-b-lecture15-isometric-projection:page:015",
+    "page_number": 15,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture15%20Isometric%20projection-pkghosh.pdf"
+  },
+  {
+    "id": "KU-0118",
+    "knowledge_type": "procedure",
+    "title": "Four-Centre Method for Drawing Isometric Circles (Ellipse in Isometric)",
+    "content": "A circle in orthographic projection appears as an ellipse in isometric projection and is constructed using the approximate four-centre method.",
+    "module_id": "M5",
+    "topic_id": "M5-T04",
+    "subtopic_id": "M5-T04-S02",
+    "key_concepts": [
+      "four-centre method",
+      "isometric circle",
+      "isometric ellipse",
+      "rhombus",
+      "major axis",
+      "minor axis"
+    ],
+    "procedure_steps": [
+      "Enclose the circle in a square of side equal to diameter D and draw the corresponding isometric rhombus ABCD with 60° and 120° angles.",
+      "Locate the midpoints 1, 2, 3, 4 of all four sides of the rhombus.",
+      "From the obtuse angle corner A (120°), draw straight lines to opposite side midpoints 2 and 3.",
+      "From the other obtuse angle corner C (120°), draw straight lines to opposite side midpoints 1 and 4.",
+      "The intersections of these lines locate centres C1 and C2 on the diagonal.",
+      "With obtuse corner A as centre and radius A2, draw arc 2-3. With corner C as centre and radius C1, draw arc 1-4.",
+      "With centre C1 and radius C1-1, draw arc 1-2. With centre C2 and radius C2-4, draw arc 3-4 to complete the isometric ellipse."
+    ],
+    "common_mistakes": [
+      "Drawing lines from the acute angle corners (60°) instead of the obtuse angle corners (120°)."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture15-isometric-projection",
+    "content_unit_id": "s3-b-lecture15-isometric-projection:page:025",
+    "page_number": 25,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture15%20Isometric%20projection-pkghosh.pdf"
+  },
+  {
+    "id": "KU-0119",
+    "knowledge_type": "procedure",
+    "title": "Box Method for Isometric Drawing of Complex Solids",
+    "content": "The box method is the general technique for constructing isometric views of prisms, pyramids, cylinders, cones, and irregular solids by enclosing the object inside an imaginary rectangular prism (box).",
+    "module_id": "M5",
+    "topic_id": "M5-T04",
+    "subtopic_id": "M5-T04-S01",
+    "key_concepts": [
+      "box method",
+      "isometric enclosure",
+      "overall dimensions",
+      "coordinate mapping",
+      "solid construction"
+    ],
+    "procedure_steps": [
+      "Determine the maximum overall length, width, and height of the object from its orthographic views.",
+      "Construct an isometric bounding box of these dimensions with sides along the isometric axes (30°, 30°, vertical).",
+      "Locate the corners, features, and base points of the solid by measuring offsets along the isometric edges of the box.",
+      "For non-isometric edges, plot their endpoints using isometric coordinates and join the endpoints with straight lines.",
+      "Outline visible edges with dark continuous lines and erase or leave construction lines faint."
+    ],
+    "common_mistakes": [
+      "Measuring inclined slant heights directly instead of locating endpoints on box faces."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture15-isometric-projection",
+    "content_unit_id": "s3-b-lecture15-isometric-projection:page:030",
+    "page_number": 30,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture15%20Isometric%20projection-pkghosh.pdf"
+  },
+  {
+    "id": "KU-0120",
+    "knowledge_type": "concept",
+    "title": "Isometric Projection of a Sphere",
+    "content": "The isometric projection of a sphere of diameter D is a circle of diameter equal to the TRUE diameter D. However, the center of the sphere is located at an isometric height of 0.816 × R above the center of its supporting base plane.",
+    "module_id": "M5",
+    "topic_id": "M5-T04",
+    "subtopic_id": "M5-T04-S01",
+    "key_concepts": [
+      "isometric sphere",
+      "true diameter circle",
+      "isometric center elevation 0.816 R",
+      "apparent circle outline"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [
+      "Drawing the sphere with a foreshortened isometric diameter instead of its true diameter."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture15-isometric-projection",
+    "content_unit_id": "s3-b-lecture15-isometric-projection:page:035",
+    "page_number": 35,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture15%20Isometric%20projection-pkghosh.pdf"
+  },
+  {
+    "id": "KU-0121",
+    "knowledge_type": "procedure",
+    "title": "Isometric View of a Cylinder",
+    "content": "To construct the isometric view of a vertical right circular cylinder of base diameter D and height H.",
+    "module_id": "M5",
+    "topic_id": "M5-T04",
+    "subtopic_id": "M5-T04-S01",
+    "key_concepts": [
+      "isometric cylinder",
+      "top ellipse",
+      "bottom ellipse",
+      "tangent generators",
+      "four-centre method"
+    ],
+    "procedure_steps": [
+      "Construct an isometric bounding box of base D × D and height H.",
+      "Draw the top base isometric ellipse in the top rhombus using the four-centre method.",
+      "Draw the bottom base isometric ellipse in the bottom rhombus using the four-centre method.",
+      "Draw two common vertical tangent lines joining the outer extreme edges of the top and bottom ellipses.",
+      "Draw the visible front half of the bottom ellipse and full top ellipse in dark continuous lines."
+    ],
+    "common_mistakes": [
+      "Drawing the entire bottom ellipse as a dark visible line instead of only the lower visible arc."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture15-isometric-projection",
+    "content_unit_id": "s3-b-lecture15-isometric-projection:page:028",
+    "page_number": 28,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture15%20Isometric%20projection-pkghosh.pdf"
+  },
+  {
+    "id": "KU-0122",
+    "knowledge_type": "procedure",
+    "title": "Isometric View of a Cone",
+    "content": "To construct the isometric view of a vertical cone of base diameter D and apex height H.",
+    "module_id": "M5",
+    "topic_id": "M5-T04",
+    "subtopic_id": "M5-T04-S01",
+    "key_concepts": [
+      "isometric cone",
+      "base ellipse",
+      "isometric apex",
+      "tangent lines from apex"
+    ],
+    "procedure_steps": [
+      "Draw an isometric rhombus of side D on the horizontal ground plane.",
+      "Construct the base isometric ellipse in the rhombus using the four-centre method.",
+      "From the center of the base rhombus, erect a vertical axis line of height H to locate apex O.",
+      "From apex O, draw two straight tangent lines to the base ellipse.",
+      "Darken the visible outer tangent generators and the lower front curve of the base ellipse."
+    ],
+    "common_mistakes": [
+      "Joining apex to rhombus corners instead of drawing tangents to the smooth base ellipse."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture15-isometric-projection",
+    "content_unit_id": "s3-b-lecture15-isometric-projection:page:032",
+    "page_number": 32,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture15%20Isometric%20projection-pkghosh.pdf"
+  },
+  {
+    "id": "KU-0123",
+    "knowledge_type": "concept",
+    "title": "Co-ordinate Method / Offset Method for Non-Isometric Lines",
+    "content": "Curves and irregular non-isometric contours (such as parabolas or curved brackets) are constructed in isometric by enclosing them in an orthographic grid, transferring the coordinate offsets (x, y, z) to isometric planes, and joining points with a smooth French curve.",
+    "module_id": "M5",
+    "topic_id": "M5-T04",
+    "subtopic_id": "M5-T04-S01",
+    "key_concepts": [
+      "coordinate method",
+      "offset method",
+      "non-isometric curve",
+      "grid transfer"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture15-isometric-projection",
+    "content_unit_id": "s3-b-lecture15-isometric-projection:page:040",
+    "page_number": 40,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture15%20Isometric%20projection-pkghosh.pdf"
+  },
+  {
+    "id": "KU-0124",
+    "knowledge_type": "concept",
+    "title": "Isometric Views of Composite Solids",
+    "content": "When one solid rests on top of another (e.g. a cylinder on a cube, or a cone on a prism), the lower solid is constructed first in its isometric box, the center or base of the upper solid is located on the top face of the lower box, and the upper solid is built upward from that reference plane.",
+    "module_id": "M5",
+    "topic_id": "M5-T04",
+    "subtopic_id": "M5-T04-S01",
+    "key_concepts": [
+      "composite solid",
+      "combination of solids",
+      "stepped box method",
+      "common axis"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [
+      "Failing to maintain vertical axial alignment between the upper and lower solids."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture15-isometric-projection",
+    "content_unit_id": "s3-b-lecture15-isometric-projection:page:042",
+    "page_number": 42,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture15%20Isometric%20projection-pkghosh.pdf"
+  },
+  {
+    "id": "KU-0125",
+    "knowledge_type": "concept",
+    "title": "Isometric Sections",
+    "content": "An isometric section is drawn by taking full or half sectional cutting planes through an isometric drawing (typically along isometric planes) and hatching the cut surfaces with 60° or 120° lines to expose internal geometric details.",
+    "module_id": "M5",
+    "topic_id": "M5-T04",
+    "subtopic_id": "M5-T04-S01",
+    "key_concepts": [
+      "isometric section",
+      "half section in isometric",
+      "cut isometric surfaces",
+      "isometric hatching"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture15-isometric-projection",
+    "content_unit_id": "s3-b-lecture15-isometric-projection:page:045",
+    "page_number": 45,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture15%20Isometric%20projection-pkghosh.pdf"
+  },
+  {
+    "id": "KU-0126",
+    "knowledge_type": "concept",
+    "title": "Isometric Projection of a Hexagonal Prism",
+    "content": "To construct a hexagonal prism in isometric, the base hexagon is enclosed in an orthographic rectangle, the rectangle is transferred to the isometric base plane, the 6 hexagonal corners are marked along the box edges, and vertical edges of height H are projected upward.",
+    "module_id": "M5",
+    "topic_id": "M5-T04",
+    "subtopic_id": "M5-T04-S01",
+    "key_concepts": [
+      "hexagonal prism isometric",
+      "enclosing box",
+      "corner offset transfer",
+      "vertical prism edges"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [
+      "Assuming isometric hexagon sides are all equal in length."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture15-isometric-projection",
+    "content_unit_id": "s3-b-lecture15-isometric-projection:page:022",
+    "page_number": 22,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture15%20Isometric%20projection-pkghosh.pdf"
+  },
+  {
+    "id": "KU-0127",
+    "knowledge_type": "concept",
+    "title": "Isometric Projection Angles and True Lengths",
+    "content": "Angles in an orthographic view do not appear as true angles in isometric projection (e.g. 90° right angles appear as 60° or 120° in isometric planes). Therefore, angles can never be transferred with a protractor in isometric; they must be constructed using linear coordinate offsets.",
+    "module_id": "M5",
+    "topic_id": "M5-T04",
+    "subtopic_id": "M5-T04-S01",
+    "key_concepts": [
+      "isometric angles distortion",
+      "no protractor transfer",
+      "linear coordinate offsets",
+      "60 and 120 degree angles"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [
+      "Using a protractor to measure or lay out angles directly in an isometric view."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture15-isometric-projection",
+    "content_unit_id": "s3-b-lecture15-isometric-projection:page:014",
+    "page_number": 14,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture15%20Isometric%20projection-pkghosh.pdf"
+  },
+  {
+    "id": "KU-0128",
+    "knowledge_type": "concept",
+    "title": "Summary of Isometric Drawing Principles",
+    "content": "Summary rules of isometric projection: (1) Vertical lines remain vertical. (2) Horizontal parallel lines are drawn at 30° to horizontal. (3) Isometric dimensions are measured only along isometric axes and isometric lines. (4) Hidden lines are usually omitted in isometric drawings unless necessary for clarity.",
+    "module_id": "M5",
+    "topic_id": "M5-T04",
+    "subtopic_id": "M5-T04-S01",
+    "key_concepts": [
+      "isometric summary",
+      "30 degree inclination",
+      "vertical axes",
+      "isometric measurements only",
+      "hidden lines omission"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture15-isometric-projection",
+    "content_unit_id": "s3-b-lecture15-isometric-projection:page:048",
+    "page_number": 48,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture15%20Isometric%20projection-pkghosh.pdf"
   },
   {
     "id": "KU-0001",
@@ -930,7 +1637,13 @@
       "tangent",
       "two lines"
     ],
-    "procedure_steps": [],
+    "procedure_steps": [
+      "Draw a construction line parallel to the first given line at a perpendicular distance equal to the arc radius R.",
+      "Draw a construction line parallel to the second given line at a perpendicular distance equal to the arc radius R.",
+      "Locate the intersection of these two parallel lines as the arc centre O.",
+      "From O, draw perpendiculars to both given lines to determine tangent points T1 and T2.",
+      "With centre O and radius R, draw the required arc connecting T1 and T2."
+    ],
     "common_mistakes": [],
     "visual_reference": "data/processed/ingestion_prototype/pages/s3-b-lecture2-geometrical-construction-page-017.png",
     "source_id": "S3-B",
@@ -954,7 +1667,13 @@
       "intersecting case",
       "non-intersecting case"
     ],
-    "procedure_steps": [],
+    "procedure_steps": [
+      "Draw a construction line parallel to the given straight line at a perpendicular distance equal to the required arc radius R.",
+      "With the centre C of the given arc (radius r) as centre, draw a construction arc of radius (r + R) for external contact or |r - R| for internal contact.",
+      "Locate the intersection point O between the parallel line and the construction arc as the centre of the required tangent arc.",
+      "From O, draw a perpendicular to the given line to obtain tangent point T1, and join O to centre C to locate tangent point T2 on the given arc.",
+      "With centre O and radius R, draw the required tangent arc from T1 to T2."
+    ],
     "common_mistakes": [],
     "visual_reference": "data/processed/ingestion_prototype/pages/s3-b-lecture2-geometrical-construction-page-018.png",
     "source_id": "S3-B",
@@ -1323,5 +2042,1401 @@
     "content_unit_id": "s3-b-lecture2-geometrical-construction:page:030",
     "page_number": 30,
     "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture2%20Geometrical%20construction.pdf"
+  },
+  {
+    "id": "KU-0051",
+    "knowledge_type": "definition",
+    "title": "Definition of Scale",
+    "content": "A scale is defined as the ratio of the linear dimensions of the object as represented in a drawing to the actual dimensions of the same object.",
+    "module_id": "M1",
+    "topic_id": "M1-T04",
+    "subtopic_id": "M1-T04-S01",
+    "key_concepts": [
+      "scale",
+      "ratio",
+      "linear dimensions",
+      "actual dimensions",
+      "drawing dimensions"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [
+      "Confusing drawing dimensions with actual object dimensions."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture3-scales-and-engineering-curves",
+    "content_unit_id": "s3-b-lecture3-scales-and-engineering-curves:page:002",
+    "page_number": 2,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture3%20Scales%20and%20Engineering%20Curves.pdf"
+  },
+  {
+    "id": "KU-0052",
+    "knowledge_type": "concept",
+    "title": "Full Size, Reducing, and Enlarging Scales",
+    "content": "Drawings drawn with the same size as objects are full sized (1:1). Reducing scales represent objects smaller than actual size with ratio 1:Y where Y > 1 (e.g., 1:2, 1:5, 1:10, 1:50, 1:100). Enlarging scales represent small objects larger than actual size with ratio X:1 where X > 1 (e.g., 2:1, 5:1, 10:1, 50:1).",
+    "module_id": "M1",
+    "topic_id": "M1-T04",
+    "subtopic_id": "M1-T04-S01",
+    "key_concepts": [
+      "full size scale",
+      "reducing scale",
+      "enlarging scale",
+      "scale ratio"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [
+      "Expressing reducing scales as 5:1 instead of 1:5."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture3-scales-and-engineering-curves",
+    "content_unit_id": "s3-b-lecture3-scales-and-engineering-curves:page:004",
+    "page_number": 4,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture3%20Scales%20and%20Engineering%20Curves.pdf"
+  },
+  {
+    "id": "KU-0053",
+    "knowledge_type": "definition",
+    "title": "Representative Fraction (R.F.)",
+    "content": "Representative Fraction (R.F.) is the ratio of the length of the drawing to the actual length of the object represented, expressed in identical units: R.F. = Length of drawing / Actual length of object.",
+    "module_id": "M1",
+    "topic_id": "M1-T04",
+    "subtopic_id": "M1-T04-S01",
+    "key_concepts": [
+      "Representative Fraction",
+      "R.F.",
+      "dimensionless ratio",
+      "drawing length",
+      "actual length"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [
+      "Failing to convert drawing length and actual length into the same unit before computing R.F."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture3-scales-and-engineering-curves",
+    "content_unit_id": "s3-b-lecture3-scales-and-engineering-curves:page:007",
+    "page_number": 7,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture3%20Scales%20and%20Engineering%20Curves.pdf"
+  },
+  {
+    "id": "KU-0054",
+    "knowledge_type": "procedure",
+    "title": "Plain Scale Construction",
+    "content": "A plain scale represents two consecutive units (e.g. meters and decimeters, or decimeters and centimeters) or a single unit with fractional subdivisions.",
+    "module_id": "M1",
+    "topic_id": "M1-T04",
+    "subtopic_id": "M1-T04-S01",
+    "key_concepts": [
+      "plain scale",
+      "Length of Scale",
+      "LOS",
+      "main divisions",
+      "subdivisions"
+    ],
+    "procedure_steps": [
+      "Calculate Representative Fraction (R.F.).",
+      "Calculate Length of Scale using LOS = R.F. × Maximum length to be measured.",
+      "Draw a horizontal rectangle of length equal to LOS and width 5 mm.",
+      "Divide the rectangle into the required number of equal main parts representing whole units.",
+      "Place mark '0' at the end of the first division, with main units numbered 1, 2, 3... to the right and fractional subdivisions numbered to the left of 0.",
+      "Subdivide the first unit into fractional parts corresponding to the second unit."
+    ],
+    "common_mistakes": [
+      "Placing '0' at the extreme left edge instead of between the main units and the sub-unit."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture3-scales-and-engineering-curves",
+    "content_unit_id": "s3-b-lecture3-scales-and-engineering-curves:page:008",
+    "page_number": 8,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture3%20Scales%20and%20Engineering%20Curves.pdf"
+  },
+  {
+    "id": "KU-0055",
+    "knowledge_type": "procedure",
+    "title": "Diagonal Scale Construction",
+    "content": "A diagonal scale measures three consecutive units (e.g., meters, decimeters, centimeters) or two units down to two decimal places using the principle of similar triangles.",
+    "module_id": "M1",
+    "topic_id": "M1-T04",
+    "subtopic_id": "M1-T04-S01",
+    "key_concepts": [
+      "diagonal scale",
+      "three units",
+      "second decimal",
+      "similar triangles",
+      "diagonal line"
+    ],
+    "procedure_steps": [
+      "Calculate R.F. and Length of Scale (LOS = R.F. × Max Length).",
+      "Draw a rectangle ABCD of length equal to LOS and height 40 mm to 50 mm.",
+      "Divide base AB into equal parts representing main units and mark 0 at the first division point.",
+      "Subdivide the first main division into 10 equal parts representing the first subunit.",
+      "Divide vertical height AD into 10 equal parts representing the second subunit and draw horizontal lines across the rectangle.",
+      "Join division 0 on the bottom line to division 1 on the top line of the first subunit, creating inclined diagonal parallel lines.",
+      "Read whole units along vertical division lines, first subunits along bottom division lines, and second subunits along the horizontal intersection lines."
+    ],
+    "common_mistakes": [
+      "Drawing vertical grid lines across the first sub-unit instead of inclined diagonal lines."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture3-scales-and-engineering-curves",
+    "content_unit_id": "s3-b-lecture3-scales-and-engineering-curves:page:011",
+    "page_number": 11,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture3%20Scales%20and%20Engineering%20Curves.pdf"
+  },
+  {
+    "id": "KU-0056",
+    "knowledge_type": "definition",
+    "title": "Vernier Scale Definition and Principle",
+    "content": "A Vernier scale consists of a primary scale and a secondary vernier scale that slides along the primary scale, used to measure lengths down to a small fraction (least count). In a forward vernier, n vernier divisions equal (n - 1) primary scale divisions.",
+    "module_id": "M1",
+    "topic_id": "M1-T04",
+    "subtopic_id": "M1-T04-S01",
+    "key_concepts": [
+      "vernier scale",
+      "primary scale",
+      "least count",
+      "forward vernier",
+      "fractional measurement"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [
+      "Confusing forward vernier with backward vernier least count formulas."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture3-scales-and-engineering-curves",
+    "content_unit_id": "s3-b-lecture3-scales-and-engineering-curves:page:015",
+    "page_number": 15,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture3%20Scales%20and%20Engineering%20Curves.pdf"
+  },
+  {
+    "id": "KU-0057",
+    "knowledge_type": "definition",
+    "title": "Comparative Scale Definition",
+    "content": "A comparative scale enables two different units of measurement (e.g. miles and kilometers) to be compared and read directly from a drawing, sharing an identical representative fraction (R.F.).",
+    "module_id": "M1",
+    "topic_id": "M1-T04",
+    "subtopic_id": "M1-T04-S01",
+    "key_concepts": [
+      "comparative scale",
+      "two units",
+      "shared R.F.",
+      "unit conversion scale"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [
+      "Using different R.F. values for the two comparative scales."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture3-scales-and-engineering-curves",
+    "content_unit_id": "s3-b-lecture3-scales-and-engineering-curves:page:006",
+    "page_number": 6,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture3%20Scales%20and%20Engineering%20Curves.pdf"
+  },
+  {
+    "id": "KU-0058",
+    "knowledge_type": "definition",
+    "title": "Conic Section Definition and Eccentricity",
+    "content": "A conic section is the locus of a point moving in a plane such that the ratio of its distance from a fixed point (focus) to its distance from a fixed straight line (directrix) is constant. This ratio is the eccentricity: e = (Distance of point from focus) / (Distance of point from directrix).",
+    "module_id": "M1",
+    "topic_id": "M1-T05",
+    "subtopic_id": "M1-T05-S01",
+    "key_concepts": [
+      "conic section",
+      "focus",
+      "directrix",
+      "eccentricity",
+      "locus"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [
+      "Inverting the ratio as distance from directrix over distance from focus."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture3-scales-and-engineering-curves",
+    "content_unit_id": "s3-b-lecture3-scales-and-engineering-curves:page:023",
+    "page_number": 23,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture3%20Scales%20and%20Engineering%20Curves.pdf"
+  },
+  {
+    "id": "KU-0059",
+    "knowledge_type": "concept",
+    "title": "Classification of Conics by Eccentricity",
+    "content": "Conic curves are classified based on their eccentricity value e: (1) Ellipse: e < 1, (2) Parabola: e = 1, (3) Hyperbola: e > 1.",
+    "module_id": "M1",
+    "topic_id": "M1-T05",
+    "subtopic_id": "M1-T05-S01",
+    "key_concepts": [
+      "eccentricity",
+      "ellipse e < 1",
+      "parabola e = 1",
+      "hyperbola e > 1"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [
+      "Confusing e = 1 with an ellipse instead of a parabola."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture3-scales-and-engineering-curves",
+    "content_unit_id": "s3-b-lecture3-scales-and-engineering-curves:page:024",
+    "page_number": 24,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture3%20Scales%20and%20Engineering%20Curves.pdf"
+  },
+  {
+    "id": "KU-0060",
+    "knowledge_type": "procedure",
+    "title": "Construction of Ellipse by Eccentricity (Focus-Directrix) Method",
+    "content": "To construct an ellipse when the distance of the focus from the directrix and eccentricity e < 1 (e.g. 2/3) are given.",
+    "module_id": "M1",
+    "topic_id": "M1-T05",
+    "subtopic_id": "M1-T05-S02",
+    "key_concepts": [
+      "ellipse construction",
+      "focus-directrix method",
+      "eccentricity method",
+      "ordinate line",
+      "vertex"
+    ],
+    "procedure_steps": [
+      "Draw vertical directrix AB and horizontal axis line perpendicular to AB intersecting at C.",
+      "Mark focus F on the axis at the given distance from directrix C.",
+      "Divide distance CF into (numerator + denominator) equal parts (e.g. 2 + 3 = 5 parts). Mark vertex V such that VF/VC = e (e.g. 2/3).",
+      "At vertex V, erect a perpendicular VE equal to VF. Join line CE and extend it.",
+      "Mark convenient points 1, 2, 3... along the axis to the right of V and erect vertical ordinates intersecting line CE produced at 1', 2', 3'...",
+      "With F as centre and radius equal to 1-1', draw arcs intersecting the vertical line through 1 above and below the axis at points P1 and P1'.",
+      "Repeat with radii 2-2', 3-3'... to locate all points on the curve and join them with a smooth ellipse curve."
+    ],
+    "common_mistakes": [
+      "Centering compass on C instead of F when cutting arcs on ordinates."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture3-scales-and-engineering-curves",
+    "content_unit_id": "s3-b-lecture3-scales-and-engineering-curves:page:026",
+    "page_number": 26,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture3%20Scales%20and%20Engineering%20Curves.pdf"
+  },
+  {
+    "id": "KU-0061",
+    "knowledge_type": "definition",
+    "title": "Parabola Definition and Applications",
+    "content": "A parabola is a conic curve formed by the locus of a point moving such that its distance from focus equals its distance from directrix (eccentricity e = 1). Parabolas are used in reflector design, suspension bridges, and projectile trajectories.",
+    "module_id": "M1",
+    "topic_id": "M1-T05",
+    "subtopic_id": "M1-T05-S01",
+    "key_concepts": [
+      "parabola",
+      "eccentricity e = 1",
+      "focus",
+      "directrix",
+      "reflector",
+      "trajectory"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture3-scales-and-engineering-curves",
+    "content_unit_id": "s3-b-lecture3-scales-and-engineering-curves:page:020",
+    "page_number": 20,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture3%20Scales%20and%20Engineering%20Curves.pdf"
+  },
+  {
+    "id": "KU-0062",
+    "knowledge_type": "procedure",
+    "title": "Construction of Parabola by Rectangle / Oblong Method",
+    "content": "To construct a parabola given its base width and axis height using the rectangle (oblong) method.",
+    "module_id": "M1",
+    "topic_id": "M1-T05",
+    "subtopic_id": "M1-T05-S01",
+    "key_concepts": [
+      "parabola",
+      "rectangle method",
+      "oblong method",
+      "base",
+      "axis height",
+      "vertex"
+    ],
+    "procedure_steps": [
+      "Draw base AB and bisect it at O. At O, erect perpendicular OV equal to the given axis height (V is the vertex).",
+      "Construct rectangle ABCD enclosing the base and height.",
+      "Divide half-base OA and vertical side AD into the same number of equal parts (e.g. 4 parts), numbered 1, 2, 3 from A and A1, A2, A3 from A toward D.",
+      "Draw vertical lines parallel to axis OV through points 1, 2, 3 on base OA.",
+      "Join vertex V to division points A1, A2, A3 on side AD.",
+      "Locate intersection points P1, P2, P3 between corresponding vertical lines and radiating lines from V.",
+      "Repeat construction for the right half and join points with a smooth symmetrical parabolic curve."
+    ],
+    "common_mistakes": [
+      "Using different numbers of divisions on the base and vertical sides."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture3-scales-and-engineering-curves",
+    "content_unit_id": "s3-b-lecture3-scales-and-engineering-curves:page:021",
+    "page_number": 21,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture3%20Scales%20and%20Engineering%20Curves.pdf"
+  },
+  {
+    "id": "KU-0063",
+    "knowledge_type": "definition",
+    "title": "Hyperbola Definition and Properties",
+    "content": "A hyperbola is the locus of a point moving in a plane such that the ratio of its distance from focus to directrix is constant and greater than unity (eccentricity e > 1). The difference of distances from any point on a hyperbola to two fixed foci is constant.",
+    "module_id": "M1",
+    "topic_id": "M1-T05",
+    "subtopic_id": "M1-T05-S03",
+    "key_concepts": [
+      "hyperbola",
+      "eccentricity e > 1",
+      "foci difference constant",
+      "transverse axis",
+      "asymptotes"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [
+      "Confusing sum of focal distances (ellipse) with difference of focal distances (hyperbola)."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture3-scales-and-engineering-curves",
+    "content_unit_id": "s3-b-lecture3-scales-and-engineering-curves:page:022",
+    "page_number": 22,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture3%20Scales%20and%20Engineering%20Curves.pdf"
+  },
+  {
+    "id": "KU-0064",
+    "knowledge_type": "definition",
+    "title": "Involute Definition",
+    "content": "An involute is a curve traced out by the end of a piece of taut string unwound from the perimeter of a given plane geometric figure (such as a circle, triangle, square, or polygon). Involute curves are standard profiles for gear teeth.",
+    "module_id": "M1",
+    "topic_id": "M1-T06",
+    "subtopic_id": "M1-T06-S01",
+    "key_concepts": [
+      "involute",
+      "taut string",
+      "perimeter unwinding",
+      "gear tooth profile",
+      "base circle"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [
+      "Allowing the string to slacken during theoretical unwinding."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture3-scales-and-engineering-curves",
+    "content_unit_id": "s3-b-lecture3-scales-and-engineering-curves:page:019",
+    "page_number": 19,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture3%20Scales%20and%20Engineering%20Curves.pdf"
+  },
+  {
+    "id": "KU-0065",
+    "knowledge_type": "procedure",
+    "title": "Construction of Involute of a Circle",
+    "content": "To draw the involute of a circle of given diameter D (circumference = πD).",
+    "module_id": "M1",
+    "topic_id": "M1-T06",
+    "subtopic_id": "M1-T06-S01",
+    "key_concepts": [
+      "involute of circle",
+      "circumference pi*D",
+      "tangent lines",
+      "equal divisions"
+    ],
+    "procedure_steps": [
+      "Draw the circle of diameter D with centre C and divide its circumference into 12 equal parts (numbered 1, 2, 3... 12).",
+      "At point 12 (bottom of circle), draw a horizontal tangent line PQ of length equal to circumference πD.",
+      "Divide line PQ into 12 equal parts (numbered 1', 2', 3'... 12').",
+      "At points 1, 2, 3... on the circle, draw tangents in the unwinding direction.",
+      "Along tangent at point 1, mark length P1 = 1-1'. Along tangent at 2, mark P2 = 2-2', and so on up to P12 = 12-12'.",
+      "Join the plotted points P1, P2... P12 with a smooth continuous curve to complete the involute."
+    ],
+    "common_mistakes": [
+      "Drawing radial lines instead of perpendicular tangents at each division point on the circle."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture3-scales-and-engineering-curves",
+    "content_unit_id": "s3-b-lecture3-scales-and-engineering-curves:page:019",
+    "page_number": 19,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture3%20Scales%20and%20Engineering%20Curves.pdf"
+  },
+  {
+    "id": "KU-0066",
+    "knowledge_type": "definition",
+    "title": "Cycloidal Curves Definition",
+    "content": "A cycloid is the locus of a point on the circumference of a generating circle rolling along a straight line (directing line) without slipping. If the circle rolls on the outside of another circle, an Epicycloid is formed. If it rolls on the inside of another circle, a Hypocycloid is formed.",
+    "module_id": "M1",
+    "topic_id": "M1-T07",
+    "subtopic_id": "M1-T07-S01",
+    "key_concepts": [
+      "cycloid",
+      "generating circle",
+      "directing line",
+      "pure rolling",
+      "epicycloid",
+      "hypocycloid"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [
+      "Assuming slipping occurs during cycloidal curve generation."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture3-scales-and-engineering-curves",
+    "content_unit_id": "s3-b-lecture3-scales-and-engineering-curves:page:019",
+    "page_number": 19,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture3%20Scales%20and%20Engineering%20Curves.pdf"
+  },
+  {
+    "id": "KU-0067",
+    "knowledge_type": "procedure",
+    "title": "Construction of a Cycloid",
+    "content": "To construct a cycloid generated by a circle of diameter D rolling along a straight baseline for one complete revolution (baseline length = πD).",
+    "module_id": "M1",
+    "topic_id": "M1-T07",
+    "subtopic_id": "M1-T07-S01",
+    "key_concepts": [
+      "cycloid construction",
+      "generating circle",
+      "baseline pi*D",
+      "centre line",
+      "rolling locus"
+    ],
+    "procedure_steps": [
+      "Draw the generating circle of diameter D with initial centre C and initial contact point P at the bottom.",
+      "Draw a horizontal baseline PQ of length equal to πD tangential to the bottom of the circle.",
+      "Divide the circle into 12 equal parts (numbered 1 to 12) and divide baseline PQ into 12 equal parts (1' to 12').",
+      "Draw a horizontal centre line through C parallel to PQ and project division points from PQ onto the centre line to locate successive centres C1, C2... C12.",
+      "Draw horizontal lines through division points 1, 2, 3... of the circle.",
+      "With centre C1 and radius equal to generating circle radius R, cut an arc on the horizontal line through 1 to get point P1.",
+      "Repeat with centres C2, C3... on corresponding horizontal lines to obtain points P2, P3... P12.",
+      "Join P, P1, P2... P12 with a smooth curve to complete the cycloid."
+    ],
+    "common_mistakes": [
+      "Using variable radii instead of the fixed generating circle radius R from successive centres."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture3-scales-and-engineering-curves",
+    "content_unit_id": "s3-b-lecture3-scales-and-engineering-curves:page:019",
+    "page_number": 19,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture3%20Scales%20and%20Engineering%20Curves.pdf"
+  },
+  {
+    "id": "KU-0068",
+    "knowledge_type": "procedure",
+    "title": "Construction of Ellipse by Concentric Circles Method",
+    "content": "To construct an ellipse given its major axis AB and minor axis CD using concentric circles.",
+    "module_id": "M1",
+    "topic_id": "M1-T05",
+    "subtopic_id": "M1-T05-S02",
+    "key_concepts": [
+      "ellipse concentric circles",
+      "major circle",
+      "minor circle",
+      "parametric construction"
+    ],
+    "procedure_steps": [
+      "With common centre O, draw two concentric circles with diameters equal to major axis AB and minor axis CD.",
+      "Divide both circles into 12 equal sectors by drawing radial lines at 30° intervals.",
+      "From the intersection of each radial line with the larger (major) circle, draw vertical lines parallel to minor axis CD.",
+      "From the intersection of each radial line with the smaller (minor) circle, draw horizontal lines parallel to major axis AB.",
+      "The intersections of corresponding vertical and horizontal lines yield points on the ellipse.",
+      "Join all intersection points with a smooth symmetrical ellipse curve."
+    ],
+    "common_mistakes": [
+      "Drawing horizontal lines from the major circle and vertical lines from the minor circle."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture3-scales-and-engineering-curves",
+    "content_unit_id": "s3-b-lecture3-scales-and-engineering-curves:page:025",
+    "page_number": 25,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture3%20Scales%20and%20Engineering%20Curves.pdf"
+  },
+  {
+    "id": "KU-0069",
+    "knowledge_type": "concept",
+    "title": "Tangent and Normal to a Conic Curve",
+    "content": "The normal to any conic curve at point P passes through the center of curvature, and the tangent is perpendicular to the normal at P. For a focus-directrix conic, join point P to focus F, draw a line through F perpendicular to PF intersecting directrix at T; line TP is the required tangent, and line NP perpendicular to TP at P is the normal.",
+    "module_id": "M1",
+    "topic_id": "M1-T05",
+    "subtopic_id": "M1-T05-S01",
+    "key_concepts": [
+      "tangent to conic",
+      "normal to conic",
+      "focus directrix tangent",
+      "perpendicular at focus"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [
+      "Drawing tangent by eye estimation instead of geometric construction via the focus."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture3-scales-and-engineering-curves",
+    "content_unit_id": "s3-b-lecture3-scales-and-engineering-curves:page:027",
+    "page_number": 27,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture3%20Scales%20and%20Engineering%20Curves.pdf"
+  },
+  {
+    "id": "KU-0070",
+    "knowledge_type": "definition",
+    "title": "Helix Definition",
+    "content": "A helix is a 3D space curve generated by a point moving around the surface of a cylinder or cone with uniform angular velocity and simultaneous uniform axial advance. The axial advance per revolution is called the Pitch.",
+    "module_id": "M1",
+    "topic_id": "M1-T08",
+    "subtopic_id": "M1-T08-S01",
+    "key_concepts": [
+      "helix",
+      "cylindrical helix",
+      "pitch",
+      "lead",
+      "screw thread",
+      "uniform advance"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture3-scales-and-engineering-curves",
+    "content_unit_id": "s3-b-lecture3-scales-and-engineering-curves:page:020",
+    "page_number": 20,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture3%20Scales%20and%20Engineering%20Curves.pdf"
+  },
+  {
+    "id": "KU-0071",
+    "knowledge_type": "definition",
+    "title": "Principal Reference Planes of Projection (HP and VP)",
+    "content": "Orthographic projection uses two principal planes: the Horizontal Plane (HP) and the Vertical Plane (VP), intersecting at reference line XY. The Profile Plane (PP) is perpendicular to both HP and VP.",
+    "module_id": "M2",
+    "topic_id": "M2-T01",
+    "subtopic_id": "M2-T01-S01",
+    "key_concepts": [
+      "Horizontal Plane",
+      "Vertical Plane",
+      "HP",
+      "VP",
+      "reference line XY",
+      "Profile Plane",
+      "PP"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [
+      "Confusing HP with VP orientation."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture6-projection-of-points-and-lines",
+    "content_unit_id": "s3-b-lecture6-projection-of-points-and-lines:page:003",
+    "page_number": 3,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture6%20Proj%20of%20pts%20and%20Lines.pdf"
+  },
+  {
+    "id": "KU-0072",
+    "knowledge_type": "concept",
+    "title": "Orthographic Lettering Notation Conventions",
+    "content": "In engineering drawing standards: Top views of points are denoted by lowercase letters (a, b, p). Front views are denoted by lowercase letters with primes (a', b', p'). Side views on profile planes are denoted with double primes (a'', b'', p'').",
+    "module_id": "M2",
+    "topic_id": "M2-T01",
+    "subtopic_id": "M2-T01-S01",
+    "key_concepts": [
+      "notation convention",
+      "top view lowercase a",
+      "front view primed a'",
+      "side view double prime a''"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [
+      "Using uppercase or primed letters for top views."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture6-projection-of-points-and-lines",
+    "content_unit_id": "s3-b-lecture6-projection-of-points-and-lines:page:005",
+    "page_number": 5,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture6%20Proj%20of%20pts%20and%20Lines.pdf"
+  },
+  {
+    "id": "KU-0073",
+    "knowledge_type": "concept",
+    "title": "Point Projections in the Four Quadrants",
+    "content": "Four quadrants formed by HP and VP: (1) 1st Quadrant: Above HP, In front of VP -> Front view a' above XY, Top view a below XY. (2) 2nd Quadrant: Above HP, Behind VP -> Both a' and a above XY. (3) 3rd Quadrant: Below HP, Behind VP -> Front view a' below XY, Top view a above XY. (4) 4th Quadrant: Below HP, In front of VP -> Both a' and a below XY.",
+    "module_id": "M2",
+    "topic_id": "M2-T01",
+    "subtopic_id": "M2-T01-S01",
+    "key_concepts": [
+      "four quadrants",
+      "1st quadrant",
+      "2nd quadrant",
+      "3rd quadrant",
+      "4th quadrant",
+      "HP clockwise rotation"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [
+      "Placing 3rd quadrant top view below XY instead of above XY."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture6-projection-of-points-and-lines",
+    "content_unit_id": "s3-b-lecture6-projection-of-points-and-lines:page:008",
+    "page_number": 8,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture6%20Proj%20of%20pts%20and%20Lines.pdf"
+  },
+  {
+    "id": "KU-0074",
+    "knowledge_type": "procedure",
+    "title": "Projection of a Point in First Quadrant",
+    "content": "To draw orthographic projections of a point P situated distance h above HP and distance d in front of VP in the first quadrant.",
+    "module_id": "M2",
+    "topic_id": "M2-T01",
+    "subtopic_id": "M2-T01-S01",
+    "key_concepts": [
+      "point projection",
+      "first quadrant",
+      "vertical projector",
+      "height above HP",
+      "distance in front of VP"
+    ],
+    "procedure_steps": [
+      "Draw the horizontal reference line XY.",
+      "Draw a vertical projector perpendicular to XY.",
+      "Measure distance h above XY on the projector and mark front view p'.",
+      "Measure distance d below XY on the same vertical projector and mark top view p."
+    ],
+    "common_mistakes": [
+      "Drawing front view and top view on separate staggered projectors."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture6-projection-of-points-and-lines",
+    "content_unit_id": "s3-b-lecture6-projection-of-points-and-lines:page:011",
+    "page_number": 11,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture6%20Proj%20of%20pts%20and%20Lines.pdf"
+  },
+  {
+    "id": "KU-0075",
+    "knowledge_type": "concept",
+    "title": "Straight Line Parallel to Both HP and VP",
+    "content": "When a straight line AB is parallel to both HP and VP: (1) Front view a'b' is parallel to XY and shows True Length. (2) Top view ab is parallel to XY and shows True Length.",
+    "module_id": "M2",
+    "topic_id": "M2-T02",
+    "subtopic_id": "M2-T02-S01",
+    "key_concepts": [
+      "line parallel to HP and VP",
+      "true length in both views",
+      "parallel to XY"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture6-projection-of-points-and-lines",
+    "content_unit_id": "s3-b-lecture6-projection-of-points-and-lines:page:018",
+    "page_number": 18,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture6%20Proj%20of%20pts%20and%20Lines.pdf"
+  },
+  {
+    "id": "KU-0076",
+    "knowledge_type": "concept",
+    "title": "Straight Line Perpendicular to HP and Parallel to VP",
+    "content": "When a straight line is perpendicular to HP: (1) Top view is a single point. (2) Front view is a vertical line perpendicular to XY showing the True Length of the line.",
+    "module_id": "M2",
+    "topic_id": "M2-T02",
+    "subtopic_id": "M2-T02-S01",
+    "key_concepts": [
+      "line perpendicular to HP",
+      "point view in top view",
+      "true length in front view"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [
+      "Drawing top view as a line instead of a point."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture6-projection-of-points-and-lines",
+    "content_unit_id": "s3-b-lecture6-projection-of-points-and-lines:page:019",
+    "page_number": 19,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture6%20Proj%20of%20pts%20and%20Lines.pdf"
+  },
+  {
+    "id": "KU-0077",
+    "knowledge_type": "concept",
+    "title": "Straight Line Perpendicular to VP and Parallel to HP",
+    "content": "When a straight line is perpendicular to VP: (1) Front view is a single point. (2) Top view is a vertical line perpendicular to XY showing the True Length of the line.",
+    "module_id": "M2",
+    "topic_id": "M2-T02",
+    "subtopic_id": "M2-T02-S01",
+    "key_concepts": [
+      "line perpendicular to VP",
+      "point view in front view",
+      "true length in top view"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [
+      "Drawing front view as a line instead of a single point."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture6-projection-of-points-and-lines",
+    "content_unit_id": "s3-b-lecture6-projection-of-points-and-lines:page:020",
+    "page_number": 20,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture6%20Proj%20of%20pts%20and%20Lines.pdf"
+  },
+  {
+    "id": "KU-0078",
+    "knowledge_type": "concept",
+    "title": "Straight Line Inclined to HP and Parallel to VP",
+    "content": "When line AB of true length L is inclined at angle θ to HP and parallel to VP: (1) Front view a'b' is inclined at true angle θ to XY and shows True Length L. (2) Top view ab is parallel to XY and is foreshortened to apparent length L cos θ.",
+    "module_id": "M2",
+    "topic_id": "M2-T02",
+    "subtopic_id": "M2-T02-S01",
+    "key_concepts": [
+      "line inclined to HP",
+      "true length in front view",
+      "true inclination theta",
+      "foreshortened top view"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [
+      "Measuring true length from the top view."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture6-projection-of-points-and-lines",
+    "content_unit_id": "s3-b-lecture6-projection-of-points-and-lines:page:021",
+    "page_number": 21,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture6%20Proj%20of%20pts%20and%20Lines.pdf"
+  },
+  {
+    "id": "KU-0079",
+    "knowledge_type": "concept",
+    "title": "Straight Line Inclined to VP and Parallel to HP",
+    "content": "When line AB of true length L is inclined at angle Φ to VP and parallel to HP: (1) Top view ab is inclined at true angle Φ to XY and shows True Length L. (2) Front view a'b' is parallel to XY and foreshortened to apparent length L cos Φ.",
+    "module_id": "M2",
+    "topic_id": "M2-T02",
+    "subtopic_id": "M2-T02-S01",
+    "key_concepts": [
+      "line inclined to VP",
+      "true length in top view",
+      "true inclination phi",
+      "foreshortened front view"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [
+      "Measuring true angle Φ in the front view instead of the top view."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture6-projection-of-points-and-lines",
+    "content_unit_id": "s3-b-lecture6-projection-of-points-and-lines:page:023",
+    "page_number": 23,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture6%20Proj%20of%20pts%20and%20Lines.pdf"
+  },
+  {
+    "id": "KU-0080",
+    "knowledge_type": "definition",
+    "title": "Apparent Angles of Inclination (Alpha and Beta)",
+    "content": "When a line is inclined to both HP (at true angle θ) and VP (at true angle Φ), its projections make Apparent Angles with the reference line XY: α is the apparent inclination of the front view to XY, and β is the apparent inclination of the top view to XY. Always α > θ and β > Φ.",
+    "module_id": "M2",
+    "topic_id": "M2-T03",
+    "subtopic_id": "M2-T03-S01",
+    "key_concepts": [
+      "apparent angle alpha",
+      "apparent angle beta",
+      "true angle theta",
+      "true angle phi",
+      "oblique line"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [
+      "Assuming apparent angles equal true angles for oblique lines."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture6-projection-of-points-and-lines",
+    "content_unit_id": "s3-b-lecture6-projection-of-points-and-lines:page:026",
+    "page_number": 26,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture6%20Proj%20of%20pts%20and%20Lines.pdf"
+  },
+  {
+    "id": "KU-0081",
+    "knowledge_type": "procedure",
+    "title": "Rotating Line Method for True Length and True Inclinations",
+    "content": "To determine the True Length (TL) and true inclinations (θ, Φ) of an oblique line from its given front view a'b' and top view ab.",
+    "module_id": "M2",
+    "topic_id": "M2-T03",
+    "subtopic_id": "M2-T03-S01",
+    "key_concepts": [
+      "rotating line method",
+      "true length",
+      "true inclination theta",
+      "true inclination phi",
+      "locus line"
+    ],
+    "procedure_steps": [
+      "Draw locus lines through end points a', b' in front view and a, b in top view parallel to XY.",
+      "With a as centre and top view length ab as radius, rotate the line until parallel to XY at point b1.",
+      "Project b1 vertically up to intersect the locus line of b' at point b1'. Join a'b1' to obtain True Length (TL) and true inclination θ to HP.",
+      "With a' as centre and front view length a'b' as radius, rotate the front view until parallel to XY at point b2'.",
+      "Project b2' vertically down to intersect the locus line of b at point b2. Join ab2 to obtain True Length (TL) and true inclination Φ to VP."
+    ],
+    "common_mistakes": [
+      "Rotating to arbitrary angles instead of rotating strictly parallel to reference line XY."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture6-projection-of-points-and-lines",
+    "content_unit_id": "s3-b-lecture6-projection-of-points-and-lines:page:028",
+    "page_number": 28,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture6%20Proj%20of%20pts%20and%20Lines.pdf"
+  },
+  {
+    "id": "KU-0082",
+    "knowledge_type": "definition",
+    "title": "Traces of a Straight Line (HT and VT)",
+    "content": "The point of intersection of a line (or its extension) with the Horizontal Plane is its Horizontal Trace (HT). The point of intersection with the Vertical Plane is its Vertical Trace (VT). Since HT lies in HP, its front view h' lies on XY. Since VT lies in VP, its top view v lies on XY.",
+    "module_id": "M2",
+    "topic_id": "M2-T04",
+    "subtopic_id": "M2-T04-S01",
+    "key_concepts": [
+      "Horizontal Trace",
+      "Vertical Trace",
+      "HT",
+      "VT",
+      "intersection point",
+      "trace projections on XY"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [
+      "Placing h' away from XY or v away from XY."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture6-projection-of-points-and-lines",
+    "content_unit_id": "s3-b-lecture6-projection-of-points-and-lines:page:035",
+    "page_number": 35,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture6%20Proj%20of%20pts%20and%20Lines.pdf"
+  },
+  {
+    "id": "KU-0083",
+    "knowledge_type": "procedure",
+    "title": "Determination of Traces of a Line",
+    "content": "To locate the Horizontal Trace (HT) and Vertical Trace (VT) of a given line from its front view a'b' and top view ab.",
+    "module_id": "M2",
+    "topic_id": "M2-T04",
+    "subtopic_id": "M2-T04-S01",
+    "key_concepts": [
+      "trace determination",
+      "extend front view to XY",
+      "extend top view to XY",
+      "vertical projectors for traces"
+    ],
+    "procedure_steps": [
+      "Extend the front view a'b' to intersect the reference line XY at point h'.",
+      "From h', draw a vertical projector perpendicular to XY to intersect the extended top view line ab at point h (this point h is the Horizontal Trace HT).",
+      "Extend the top view ab to intersect the reference line XY at point v.",
+      "From v, draw a vertical projector perpendicular to XY to intersect the extended front view line a'b' at point v' (this point v' is the Vertical Trace VT)."
+    ],
+    "common_mistakes": [
+      "Confusing the point where the front view hits XY (h') with the top view intersection (v)."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture6-projection-of-points-and-lines",
+    "content_unit_id": "s3-b-lecture6-projection-of-points-and-lines:page:037",
+    "page_number": 37,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture6%20Proj%20of%20pts%20and%20Lines.pdf"
+  },
+  {
+    "id": "KU-0084",
+    "knowledge_type": "concept",
+    "title": "Locus of End Points of a Straight Line",
+    "content": "When a straight line of fixed true length moves in space while maintaining its end point A at fixed coordinates: the locus of the top view end point b is a line parallel to XY representing constant distance from VP, and the locus of front view end point b' is a line parallel to XY representing constant height above HP.",
+    "module_id": "M2",
+    "topic_id": "M2-T03",
+    "subtopic_id": "M2-T03-S01",
+    "key_concepts": [
+      "locus of point",
+      "locus line parallel to XY",
+      "constant height",
+      "constant distance"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture6-projection-of-points-and-lines",
+    "content_unit_id": "s3-b-lecture6-projection-of-points-and-lines:page:030",
+    "page_number": 30,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture6%20Proj%20of%20pts%20and%20Lines.pdf"
+  },
+  {
+    "id": "KU-0085",
+    "knowledge_type": "procedure",
+    "title": "Trapezoid Method for True Length",
+    "content": "The trapezoid method finds the true length of line AB by constructing a right trapezoid using the apparent front view length and the distances of end points A and B in front of VP (or apparent top view length and heights above HP).",
+    "module_id": "M2",
+    "topic_id": "M2-T03",
+    "subtopic_id": "M2-T03-S01",
+    "key_concepts": [
+      "trapezoid method",
+      "true length",
+      "coordinate offsets",
+      "right trapezoid"
+    ],
+    "procedure_steps": [
+      "Erect perpendicular offsets at the ends of the front view equal to the top view distances from XY (distances in front of VP).",
+      "Join the ends of these perpendicular offsets to form the hypotenuse/slant edge of the trapezoid.",
+      "The length of the slant edge gives the True Length (TL) of the line."
+    ],
+    "common_mistakes": [
+      "Mixing front view and top view offsets on the same base."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture6-projection-of-points-and-lines",
+    "content_unit_id": "s3-b-lecture6-projection-of-points-and-lines:page:032",
+    "page_number": 32,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture6%20Proj%20of%20pts%20and%20Lines.pdf"
+  },
+  {
+    "id": "KU-0086",
+    "knowledge_type": "concept",
+    "title": "Profile Projection of a Straight Line",
+    "content": "A line's projection on the profile plane PP (side view a''b'') is obtained by projecting horizontally from the front view and using 45° miter line transfer from the top view. For a profile line (perpendicular to XY), the true length is displayed directly in the profile view.",
+    "module_id": "M2",
+    "topic_id": "M2-T02",
+    "subtopic_id": "M2-T02-S01",
+    "key_concepts": [
+      "profile projection",
+      "side view a''b''",
+      "miter line 45 deg",
+      "profile plane PP"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture6-projection-of-points-and-lines",
+    "content_unit_id": "s3-b-lecture6-projection-of-points-and-lines:page:012",
+    "page_number": 12,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture6%20Proj%20of%20pts%20and%20Lines.pdf"
+  },
+  {
+    "id": "KU-0087",
+    "knowledge_type": "concept",
+    "title": "First-Angle vs Third-Angle Projection Systems",
+    "content": "In First-Angle projection (standard in India/ISO): object is in 1st quadrant, Front View is above XY, Top View is below XY, Left Side View is on the right of FV. In Third-Angle projection (standard in USA): object is in 3rd quadrant, Top View is above XY, Front View is below XY, Left Side View is on the left of FV.",
+    "module_id": "M2",
+    "topic_id": "M2-T01",
+    "subtopic_id": "M2-T01-S01",
+    "key_concepts": [
+      "First-Angle projection",
+      "Third-Angle projection",
+      "ISO standard",
+      "quadrant comparison"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [
+      "Placing top view above front view in First-Angle projection."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture6-projection-of-points-and-lines",
+    "content_unit_id": "s3-b-lecture6-projection-of-points-and-lines:page:015",
+    "page_number": 15,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture6%20Proj%20of%20pts%20and%20Lines.pdf"
+  },
+  {
+    "id": "KU-0088",
+    "knowledge_type": "concept",
+    "title": "Point Lying in Both Reference Planes",
+    "content": "When a point lies on the intersection of HP and VP (on the reference line XY): both its front view p' and its top view p lie coinciding directly on the reference line XY.",
+    "module_id": "M2",
+    "topic_id": "M2-T01",
+    "subtopic_id": "M2-T01-S01",
+    "key_concepts": [
+      "point on XY",
+      "coinciding views",
+      "reference line intersection"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture6-projection-of-points-and-lines",
+    "content_unit_id": "s3-b-lecture6-projection-of-points-and-lines:page:006",
+    "page_number": 6,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture6%20Proj%20of%20pts%20and%20Lines.pdf"
+  },
+  {
+    "id": "KU-0089",
+    "knowledge_type": "concept",
+    "title": "Line Contained in Both HP and VP",
+    "content": "When a straight line lies along the reference line XY: both its front view a'b' and its top view ab lie coinciding along XY, displaying its True Length on XY.",
+    "module_id": "M2",
+    "topic_id": "M2-T02",
+    "subtopic_id": "M2-T02-S01",
+    "key_concepts": [
+      "line on XY",
+      "coinciding line views",
+      "true length on reference line"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture6-projection-of-points-and-lines",
+    "content_unit_id": "s3-b-lecture6-projection-of-points-and-lines:page:018",
+    "page_number": 18,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture6%20Proj%20of%20pts%20and%20Lines.pdf"
+  },
+  {
+    "id": "KU-0090",
+    "knowledge_type": "concept",
+    "title": "Summary of Line Projections and Views",
+    "content": "General rule of line projections: If a line is parallel to a plane, its projection on that plane is parallel to the line and equal to True Length. If perpendicular to a plane, its projection on that plane is a point. If inclined, its projection is foreshortened.",
+    "module_id": "M2",
+    "topic_id": "M2-T02",
+    "subtopic_id": "M2-T02-S01",
+    "key_concepts": [
+      "projection rules",
+      "parallel true length",
+      "perpendicular point view",
+      "inclined foreshortened"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture6-projection-of-points-and-lines",
+    "content_unit_id": "s3-b-lecture6-projection-of-points-and-lines:page:024",
+    "page_number": 24,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture6%20Proj%20of%20pts%20and%20Lines.pdf"
+  },
+  {
+    "id": "KU-0091",
+    "knowledge_type": "definition",
+    "title": "Plane Lamina Definition and Orientations",
+    "content": "A plane is a two-dimensional geometric entity having length and breadth with negligible thickness. A plane lamina can be positioned: (1) Parallel to one reference plane and perpendicular to the other, (2) Perpendicular to one plane and inclined to the other, (3) Inclined to both HP and VP (oblique plane).",
+    "module_id": "M3",
+    "topic_id": "M3-T01",
+    "subtopic_id": "M3-T01-S01",
+    "key_concepts": [
+      "plane lamina",
+      "2D entity",
+      "parallel plane",
+      "perpendicular plane",
+      "oblique plane"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [
+      "Assuming a plane lamina has 3D thickness."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture8-projection-of-planes",
+    "content_unit_id": "s3-b-lecture8-projection-of-planes:page:002",
+    "page_number": 2,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture8%20Projection%20of%20Planes.pdf"
+  },
+  {
+    "id": "KU-0092",
+    "knowledge_type": "concept",
+    "title": "Plane Lamina Parallel to HP and Perpendicular to VP",
+    "content": "When a plane lamina is parallel to HP and perpendicular to VP: (1) Top view shows the True Shape and true dimensions of the lamina. (2) Front view is projected as a horizontal straight line parallel to XY at a distance equal to its height above HP.",
+    "module_id": "M3",
+    "topic_id": "M3-T01",
+    "subtopic_id": "M3-T01-S01",
+    "key_concepts": [
+      "plane parallel to HP",
+      "true shape in top view",
+      "line view in front view",
+      "perpendicular to VP"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [
+      "Drawing a line view in top view when parallel to HP."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture8-projection-of-planes",
+    "content_unit_id": "s3-b-lecture8-projection-of-planes:page:003",
+    "page_number": 3,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture8%20Projection%20of%20Planes.pdf"
+  },
+  {
+    "id": "KU-0093",
+    "knowledge_type": "concept",
+    "title": "Plane Lamina Parallel to VP and Perpendicular to HP",
+    "content": "When a plane lamina is parallel to VP and perpendicular to HP: (1) Front view shows the True Shape and dimensions of the lamina. (2) Top view is projected as a horizontal straight line parallel to XY at a distance equal to its distance in front of VP.",
+    "module_id": "M3",
+    "topic_id": "M3-T01",
+    "subtopic_id": "M3-T01-S01",
+    "key_concepts": [
+      "plane parallel to VP",
+      "true shape in front view",
+      "line view in top view",
+      "perpendicular to HP"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [
+      "Foreshortening the front view when the plane is parallel to VP."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture8-projection-of-planes",
+    "content_unit_id": "s3-b-lecture8-projection-of-planes:page:004",
+    "page_number": 4,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture8%20Projection%20of%20Planes.pdf"
+  },
+  {
+    "id": "KU-0094",
+    "knowledge_type": "concept",
+    "title": "Plane Perpendicular to Both HP and VP (Profile Plane Position)",
+    "content": "When a plane lamina is perpendicular to both HP and VP: (1) Front view is a vertical line perpendicular to XY. (2) Top view is a vertical line perpendicular to XY. (3) Profile view (side view on PP) displays the True Shape of the lamina.",
+    "module_id": "M3",
+    "topic_id": "M3-T01",
+    "subtopic_id": "M3-T01-S01",
+    "key_concepts": [
+      "plane perpendicular to HP and VP",
+      "vertical line views",
+      "true shape in profile view",
+      "Profile Plane"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [
+      "Expecting true shape in front view or top view."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture8-projection-of-planes",
+    "content_unit_id": "s3-b-lecture8-projection-of-planes:page:005",
+    "page_number": 5,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture8%20Projection%20of%20Planes.pdf"
+  },
+  {
+    "id": "KU-0095",
+    "knowledge_type": "procedure",
+    "title": "Projection of Plane Inclined to VP and Perpendicular to HP",
+    "content": "To draw projections of a circular or polygonal plane inclined at angle Φ to VP and perpendicular to HP in two stages.",
+    "module_id": "M3",
+    "topic_id": "M3-T02",
+    "subtopic_id": "M3-T02-S01",
+    "key_concepts": [
+      "plane inclined to VP",
+      "two stages",
+      "change of position",
+      "true shape front view",
+      "foreshortened front view"
+    ],
+    "procedure_steps": [
+      "Stage 1 (Simple Position): Assume plane is parallel to VP. Draw its true shape in front view and straight line view in top view on or below XY.",
+      "Stage 2 (Inclined Position): Tilt the top view straight line at angle Φ to XY.",
+      "Project vertical lines up from the tilted top view and horizontal lines across from Stage 1 front view.",
+      "Join the corresponding intersection points to obtain the final foreshortened front view (ellipse for circle, compressed polygon for lamina)."
+    ],
+    "common_mistakes": [
+      "Tilting the front view instead of the top view when inclined to VP."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture8-projection-of-planes",
+    "content_unit_id": "s3-b-lecture8-projection-of-planes:page:010",
+    "page_number": 10,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture8%20Projection%20of%20Planes.pdf"
+  },
+  {
+    "id": "KU-0096",
+    "knowledge_type": "procedure",
+    "title": "Projection of Plane Inclined to HP and Perpendicular to VP",
+    "content": "To draw projections of a regular plane lamina inclined at angle θ to HP and perpendicular to VP using change of position.",
+    "module_id": "M3",
+    "topic_id": "M3-T02",
+    "subtopic_id": "M3-T02-S01",
+    "key_concepts": [
+      "plane inclined to HP",
+      "two stages",
+      "true shape top view",
+      "tilted front view line",
+      "foreshortened top view"
+    ],
+    "procedure_steps": [
+      "Stage 1: Assume plane is parallel to HP. Draw its true shape in the top view and line view in the front view parallel to XY.",
+      "Stage 2: Tilt the front view line at angle θ to the XY reference line, keeping one edge/corner resting on HP.",
+      "Project vertical projectors down from the tilted front view points and horizontal projectors from Stage 1 top view.",
+      "Connect the intersection points to obtain the final foreshortened top view."
+    ],
+    "common_mistakes": [
+      "Changing the length of the front view line during rotation."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture8-projection-of-planes",
+    "content_unit_id": "s3-b-lecture8-projection-of-planes:page:013",
+    "page_number": 13,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture8%20Projection%20of%20Planes.pdf"
+  },
+  {
+    "id": "KU-0097",
+    "knowledge_type": "procedure",
+    "title": "Projection of Pentagonal Lamina Resting on an Edge on HP",
+    "content": "To project a regular pentagon resting on one edge on HP with surface inclined at angle θ to HP and the resting edge perpendicular/inclined to VP.",
+    "module_id": "M3",
+    "topic_id": "M3-T02",
+    "subtopic_id": "M3-T02-S01",
+    "key_concepts": [
+      "pentagonal plane",
+      "resting on edge",
+      "inclined to HP",
+      "two stages"
+    ],
+    "procedure_steps": [
+      "Stage 1: Place pentagon with surface on HP such that the resting edge is perpendicular to VP. Draw true shape top view and front view on XY.",
+      "Stage 2: Tilt the front view line at angle θ to XY keeping the resting edge on XY.",
+      "Project downwards from tilted front view and horizontally from Stage 1 top view to construct the foreshortened pentagonal top view."
+    ],
+    "common_mistakes": [
+      "Orienting the resting edge parallel to VP in Stage 1 when it should be perpendicular."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture8-projection-of-planes",
+    "content_unit_id": "s3-b-lecture8-projection-of-planes:page:014",
+    "page_number": 14,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture8%20Projection%20of%20Planes.pdf"
+  },
+  {
+    "id": "KU-0098",
+    "knowledge_type": "procedure",
+    "title": "Projection of Circular Lamina Inclined to Reference Planes",
+    "content": "When a circular lamina of diameter D is inclined at angle θ to HP and perpendicular to VP, its top view projects as an ellipse of major axis D and minor axis D cos θ.",
+    "module_id": "M3",
+    "topic_id": "M3-T02",
+    "subtopic_id": "M3-T02-S01",
+    "key_concepts": [
+      "circular lamina",
+      "ellipse in top view",
+      "major axis true diameter",
+      "minor axis foreshortened"
+    ],
+    "procedure_steps": [
+      "Stage 1: Draw true circle in top view, divide into 8 or 12 points, and project front view line on XY.",
+      "Stage 2: Tilt front view line to angle θ with XY.",
+      "Project points down from front view and across from initial circle to plot the ellipse in the top view."
+    ],
+    "common_mistakes": [
+      "Foreshortening the major axis of the ellipse (the major axis always equals true diameter D)."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture8-projection-of-planes",
+    "content_unit_id": "s3-b-lecture8-projection-of-planes:page:011",
+    "page_number": 11,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture8%20Projection%20of%20Planes.pdf"
+  },
+  {
+    "id": "KU-0099",
+    "knowledge_type": "concept",
+    "title": "True Shape Determination for Inclined Planes",
+    "content": "The True Shape of an inclined plane lamina is only visible when viewed perpendicular to the surface of the lamina (on a plane parallel to the lamina surface). Any view at an oblique angle produces an apparent compressed foreshortened shape.",
+    "module_id": "M3",
+    "topic_id": "M3-T01",
+    "subtopic_id": "M3-T01-S01",
+    "key_concepts": [
+      "true shape of plane",
+      "normal line of sight",
+      "foreshortened view",
+      "perpendicular projection"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture8-projection-of-planes",
+    "content_unit_id": "s3-b-lecture8-projection-of-planes:page:006",
+    "page_number": 6,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture8%20Projection%20of%20Planes.pdf"
+  },
+  {
+    "id": "KU-0100",
+    "knowledge_type": "concept",
+    "title": "Change of Position vs Auxiliary Plane Method for Planes",
+    "content": "Projections of inclined planes can be solved by either: (1) Change of Position Method: object is rotated successively while reference planes remain fixed. (2) Auxiliary Plane Method: object remains fixed while auxiliary projection planes (AIP/AVP) are set up parallel/perpendicular to the inclined features.",
+    "module_id": "M3",
+    "topic_id": "M3-T02",
+    "subtopic_id": "M3-T02-S01",
+    "key_concepts": [
+      "change of position",
+      "auxiliary plane method",
+      "AIP",
+      "AVP",
+      "equivalent projection methods"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture8-projection-of-planes",
+    "content_unit_id": "s3-b-lecture8-projection-of-planes:page:015",
+    "page_number": 15,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture8%20Projection%20of%20Planes.pdf"
+  },
+  {
+    "id": "KU-0101",
+    "knowledge_type": "concept",
+    "title": "Plane Lamina Resting on a Corner on HP",
+    "content": "When a regular lamina rests on a corner on HP, the initial simple position must orient the diagonal through that corner parallel or perpendicular to the reference line, ensuring that the resting corner remains on XY during subsequent stage tilting.",
+    "module_id": "M3",
+    "topic_id": "M3-T02",
+    "subtopic_id": "M3-T02-S01",
+    "key_concepts": [
+      "resting on corner",
+      "diagonal alignment",
+      "simple position orientation"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [
+      "Aligning an edge along the tilt line when the problem specifies resting on a corner."
+    ],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture8-projection-of-planes",
+    "content_unit_id": "s3-b-lecture8-projection-of-planes:page:015",
+    "page_number": 15,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture8%20Projection%20of%20Planes.pdf"
+  },
+  {
+    "id": "KU-0102",
+    "knowledge_type": "concept",
+    "title": "Summary of Plane Lamina Projections",
+    "content": "Fundamental rules for plane projections: (1) A plane parallel to a reference plane appears in true shape on that plane and as a straight line on the perpendicular plane. (2) A plane inclined to a reference plane appears foreshortened on that plane and as an inclined line on the perpendicular plane.",
+    "module_id": "M3",
+    "topic_id": "M3-T01",
+    "subtopic_id": "M3-T01-S01",
+    "key_concepts": [
+      "plane projection rules",
+      "true shape",
+      "line view",
+      "foreshortened view"
+    ],
+    "procedure_steps": [],
+    "common_mistakes": [],
+    "visual_reference": null,
+    "source_id": "S3-B",
+    "document_id": "s3-b-lecture8-projection-of-planes",
+    "content_unit_id": "s3-b-lecture8-projection-of-planes:page:006",
+    "page_number": 6,
+    "source_url": "https://www.iitg.ac.in/rkbc/ME111/Lecture8%20Projection%20of%20Planes.pdf"
   }
 ]
