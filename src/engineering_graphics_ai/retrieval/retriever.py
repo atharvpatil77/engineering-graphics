@@ -72,7 +72,11 @@ class KnowledgeRetriever:
         if manifest.get("embedding_dimension") != int(self.embeddings.shape[1]):
             raise ValueError("Manifest embedding dimension does not match embeddings.")
         if manifest.get("knowledge_corpus_hash") != knowledge_corpus_hash(knowledge_root):
-            raise ValueError("Embedding index does not match the current knowledge corpus.")
+            raise ValueError(
+                "Embedding index is stale — the knowledge corpus has changed since "
+                "the index was built.  Rebuild it with:\n"
+                "    python -m engineering_graphics_ai.embeddings.build_index"
+            )
         self.manifest = manifest
 
     def search(

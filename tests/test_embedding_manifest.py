@@ -72,3 +72,78 @@ def test_retriever_rejects_embedding_metadata_count_mismatch(tmp_path) -> None:
             embeddings_root / "embeddings.npy", embeddings_root / "metadata.json", embeddings_root / "manifest.json",
             FakeEmbedder(), knowledge_root,
         )
+
+
+def test_stale_corpus_hash_raises_actionable_error(tmp_path) -> None:
+    """When the corpus changes after the index is built, the error message tells the user
+    exactly what command to run to fix the stale index."""
+    knowledge_root = tmp_path / "knowledge"
+    embeddings_root = tmp_path / "embeddings"
+    write_corpus(knowledge_root)
+    build_index(knowledge_root, embeddings_root, FakeEmbedder())
+
+    # Add a new unit to the corpus after the index was built.
+    extra_unit = KnowledgeUnit(
+        id="KU-9996",
+        knowledge_type="definition",
+        title="Extra unit added after index build",
+        content="Extra content that was not in the corpus when the index was built.",
+        module_id="M1",
+        topic_id="M1-T01",
+        source_id="S3-B",
+        document_id="test-document",
+        content_unit_id="test-document:page:002",
+        page_number=2,
+    )
+    corpus_file = knowledge_root / "test" / "knowledge_units.jsonl"
+    with corpus_file.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(extra_unit.model_dump(mode="json")) + "\n")
+
+    with pytest.raises(ValueError, match="Embedding index is stale"):
+        KnowledgeRetriever(
+            embeddings_root / "embeddings.npy",
+            embeddings_root / "metadata.json",
+            embeddings_root / "manifest.json",
+            FakeEmbedder(),
+            knowledge_root,
+        )
+
+
+def test_stale_error_message_contains_rebuild_command(tmp_path) -> None:
+    """The stale-index ValueError includes the exact rebuild command for copy-paste."""
+    knowledge_root = tmp_path / "knowledge"
+    embeddings_root = tmp_path / "embeddings"
+    write_corpus(knowledge_root)
+    build_index(knowledge_root, embeddings_root, FakeEmbedder())
+
+    # Mutate corpus.
+    extra_unit = KnowledgeUnit(
+        id="KU-9995",
+        knowledge_type="concept",
+        title="Another extra unit",
+        content="Additional content.",
+        module_id="M1",
+        topic_id="M1-T01",
+        source_id="S3-B",
+        document_id="test-document",
+        content_unit_id="test-document:page:003",
+        page_number=3,
+    )
+    corpus_file = knowledge_root / "test" / "knowledge_units.jsonl"
+    with corpus_file.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(extra_unit.model_dump(mode="json")) + "\n")
+
+    try:
+        KnowledgeRetriever(
+            embeddings_root / "embeddings.npy",
+            embeddings_root / "metadata.json",
+            embeddings_root / "manifest.json",
+            FakeEmbedder(),
+            knowledge_root,
+        )
+    except ValueError as exc:
+        message = str(exc)
+        assert "stale" in message
+        assert "build_index" in message
+    else:
+        pytest.fail("Expected ValueError was not raised.")
