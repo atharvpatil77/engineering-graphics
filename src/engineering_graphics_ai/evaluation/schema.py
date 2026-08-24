@@ -2,9 +2,17 @@
 
 from __future__ import annotations
 
+import re
 from datetime import datetime
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
+
+from engineering_graphics_ai.taxonomy import (
+    Difficulty,
+    QuestionType,
+    get_module,
+    get_topic,
+)
 
 
 class RubricScores(BaseModel):
@@ -27,6 +35,84 @@ class RubricScores(BaseModel):
     terminology: int = Field(ge=1, le=5)
     exam_quality: int = Field(ge=1, le=5)
     reviewer_notes: str | None = None
+
+
+class GoldEvaluationQuestion(BaseModel):
+    """A manually curated, verified reference question for RAG evaluation.
+
+    Each gold question maps to one or more specific KnowledgeUnit IDs in the
+    corpus and provides a grounded reference answer against which model
+    generations can be quantitatively evaluated.
+    """
+
+    question_id: str = Field(
+        pattern=r"^GOLD-\d{3}$",
+        description="Stable identifier for the gold evaluation question (e.g. GOLD-001).",
+    )
+    question: str = Field(
+        min_length=1,
+        description="The test question text.",
+    )
+    question_type: QuestionType = Field(
+        description="Taxonomy classification for the question.",
+    )
+    difficulty: Difficulty = Field(
+        description="Target difficulty level (easy, medium, hard).",
+    )
+    module_id: str = Field(
+        pattern=r"^M[1-5]$",
+        description="Course module ID (e.g. M1, M4).",
+    )
+    topic_id: str | None = Field(
+        default=None,
+        pattern=r"^M[1-5]-T\d{2}$",
+        description="Topic ID within the module (e.g. M1-T01).",
+    )
+    expected_knowledge_unit_ids: list[str] = Field(
+        min_length=1,
+        description="Ordered list of KnowledgeUnit IDs (KU-XXXX) that ground this question.",
+    )
+    reference_answer: str = Field(
+        min_length=1,
+        description="Grounded reference answer derived strictly from the corresponding KnowledgeUnits.",
+    )
+    evaluation_notes: str | None = Field(
+        default=None,
+        description="Rubric notes or key criteria to check during answer evaluation.",
+    )
+
+    @field_validator("question_type", mode="before")
+    @classmethod
+    def normalize_question_type(cls, value: str | QuestionType) -> str | QuestionType:
+        return value.replace("-", "_") if isinstance(value, str) else value
+
+    @field_validator("module_id")
+    @classmethod
+    def module_id_exists(cls, value: str) -> str:
+        if get_module(value) is None:
+            raise ValueError(f"Unknown module ID: {value}")
+        return value
+
+    @field_validator("topic_id")
+    @classmethod
+    def topic_id_exists(cls, value: str | None) -> str | None:
+        if value is not None and get_topic(value) is None:
+            raise ValueError(f"Unknown topic ID: {value}")
+        return value
+
+    @field_validator("expected_knowledge_unit_ids")
+    @classmethod
+    def validate_knowledge_unit_ids(cls, values: list[str]) -> list[str]:
+        if not values:
+            raise ValueError("expected_knowledge_unit_ids must not be empty.")
+        for ku_id in values:
+            if not re.match(r"^KU-\d{4}$", ku_id):
+                raise ValueError(f"Invalid KnowledgeUnit ID format: {ku_id}")
+        return values
+
+
+# Backward-compatible alias
+GoldQuestion = GoldEvaluationQuestion
 
 
 class ExperimentRecord(BaseModel):
