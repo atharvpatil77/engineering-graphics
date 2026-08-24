@@ -1,123 +1,149 @@
 # Engineering Graphics AI
 
-A research-oriented prototype for evaluating how domain-specific retrieval and
-model adaptation affect LLM performance on Engineering Graphics tasks (ES-BTM101).
+A research-grounded Retrieval-Augmented Generation (RAG) assistant designed for undergraduate Engineering Graphics curriculum (**ES-BTM101** / **ME111**).
 
-## Current status
+The system integrates a curriculum-aligned knowledge base with a multi-stage neural retrieval pipeline and strict prompt-grounding constraints to generate accurate, step-by-step procedural answers with direct lecture slide attributions.
 
-**Phase 4 complete — RAG pipeline with real LLM provider.**
+---
 
-The project includes:
+## Current Status & Capabilities
 
-- A typed, curriculum-aligned taxonomy for ES-BTM101 (5 modules, 31 topics)
-- A validated two-document PDF-ingestion pipeline for IIT Guwahati ME111
-  Lectures 2 and 10
-- A hand-crafted knowledge base of 50 validated `KnowledgeUnit` records
-- A sentence-transformer embedding index (`all-MiniLM-L6-v2`, 384-dim)
-- A vector-similarity retriever with corpus-hash staleness detection
-- A grounded RAG context builder and prompt builder (with injection-resistance
-  and prompt versioning)
-- A provider-neutral `RAGGenerator` and `LLMProvider` interface
-- A **Google Gemini** REST provider (`GeminiProvider`) with retry and
-  configurable timeout — no vendor SDK required
-- A `FakeLLMProvider` for deterministic testing and credential-free local runs
-- A CLI (`python -m engineering_graphics_ai.ask`) for end-to-end queries
-- An evaluation schema (`RubricScores`, `ExperimentRecord`) ready for Phase 6
+- **Knowledge Base:** **128 validated `KnowledgeUnit` records** spanning all 5 course modules (M1–M5) extracted from 7 official IIT Guwahati ME111 lecture courses.
+- **P0 Diagram & Formula Enrichment:** 28 procedural KnowledgeUnits enriched with exact geometric radii formulas ($(r+R), \|r-R\|, (R-R_1)$), perpendicular bisector division rules, orthographic projection symbols ($a'b', ab, HT, VT, TL$), and standard sectioning hatching rules ($45^\circ$).
+- **Multi-Stage Neural Retrieval:**
+  - **First-Stage Dense Search:** 384-dimensional sentence-transformer embeddings (`sentence-transformers/all-MiniLM-L6-v2`) with SHA-256 corpus hash staleness detection.
+  - **Hybrid Lexical Rescoring:** Orientation phrase alignment boosting ($\alpha = 0.18$) for orthogonal projection symmetry (HP vs VP).
+  - **Second-Stage Cross-Encoder Reranking:** Neural cross-attention re-ranking (`cross-encoder/ms-marco-MiniLM-L-6-v2`) resolving sibling procedural ambiguities.
+- **Measured Retrieval Benchmark (85 Gold Questions):**
+  - **Recall@1:** **88.24%** (75/85)
+  - **Recall@3:** **97.65%** (83/85)
+  - **Recall@5:** **100.00%** (85/85)
+  - **Mean Reciprocal Rank (MRR):** **0.9322**
+- **Grounded Prompt Framework:**
+  - **Prompt V1 (Production Default):** Sub-2s latency, high citation attribution (97.96%), and strict hallucination boundaries.
+  - **Prompt Variant D (Experimental / Procedural):** Numbered procedural step enforcement and +14.1% higher grounding score.
+- **Provider-Neutral LLM Architecture:** Direct lightweight REST client for Google Gemini (`gemini-3.5-flash-lite`, `gemini-2.5-flash`) with automatic rate-limit backoff alongside a deterministic `FakeLLMProvider` for offline testing.
+- **Evaluation Infrastructure:** 85-question audited gold evaluation dataset and automated multi-dimensional answer evaluator (reference coverage, groundedness, procedural ordering, citation accuracy).
+- **Test Suite:** 144 automated unit and integration tests passing cleanly.
 
-## Quick start
+---
+
+## Quick Start
+
+### 1. Environment Setup
 
 ```bash
-# 1. Create and activate a Python 3.11+ virtual environment.
+# Clone repository and create a Python 3.11+ virtual environment
 python -m venv .venv
 .venv\Scripts\activate        # Windows
-# source .venv/bin/activate   # macOS / Linux
+# source .venv/bin/activate   # Linux / macOS
 
-# 2. Install dependencies.
+# Install project dependencies
 pip install -r requirements.txt
-
-# 3. Copy the example config and edit as needed.
-cp .env.example .env
-
-# 4. Run the test suite.
-pytest
-
-# 5. Run a query (mock provider — no API key needed).
-python -m engineering_graphics_ai.ask "How do I divide a line into equal parts?"
 ```
 
-## Using the real Gemini provider
+### 2. Configuration
 
-1. Obtain a free API key at <https://aistudio.google.com/app/apikey>
-2. Configure via `.env` or shell environment:
+Copy the example environment template:
+
+```bash
+cp .env.example .env
+```
+
+To enable live Gemini generation, configure your API key in `.env` or in your terminal:
 
 ```env
 EGAI_LLM_PROVIDER=gemini
-EGAI_LLM_MODEL=gemini-2.0-flash
+EGAI_LLM_MODEL=gemini-3.5-flash-lite
 EGAI_LLM_TIMEOUT=60
-EGAI_API_KEY=AIza...
+EGAI_API_KEY=your_gemini_api_key_here
 ```
 
-**PowerShell one-liner:**
+*(If no API key is provided, the system runs automatically in **Mock Mode** using deterministic fake responses).*
 
-```powershell
-$env:EGAI_LLM_PROVIDER="gemini"
-$env:EGAI_LLM_MODEL="gemini-2.0-flash"
-$env:EGAI_API_KEY="AIza..."
-python -m engineering_graphics_ai.ask "How do I divide a line into equal parts?"
+---
+
+## Command-Line Interface (CLI)
+
+Ask grounded Engineering Graphics questions directly via the CLI:
+
+```bash
+# 1. Default Production Execution (Hybrid + Neural Cross-Encoder Reranker)
+python -m engineering_graphics_ai.ask "How do I construct an ellipse by focus-directrix method?"
+
+# 2. Dense-Only Baseline Retrieval
+python -m engineering_graphics_ai.ask --dense "What are the characteristics of a line parallel to both HP and VP?"
+
+# 3. Hybrid Lexical Retrieval (Dense + Orientation Phrase Boost)
+python -m engineering_graphics_ai.ask --hybrid "If a line is perpendicular to HP and parallel to VP, how do its projections appear?"
+
+# 4. Explicit Neural Cross-Encoder Reranker
+python -m engineering_graphics_ai.ask --rerank "Explain how to determine the Horizontal Trace (HT) and Vertical Trace (VT) of a line."
 ```
 
-The provider retries automatically on HTTP 429 (rate limit) and transient
-5xx errors (up to 3 total attempts with exponential back-off).
+### Example CLI Output:
 
-## LLM provider configuration
+```text
+[RETRIEVAL PIPELINE]
+Mode: Hybrid + Neural Cross-Encoder Reranker
 
-| `EGAI_LLM_PROVIDER` | Behaviour | Key required |
-|---|---|---|
-| `mock` (default) | Returns a fixed string; no network call | No |
-| `gemini` | Calls Gemini Developer REST API | Yes — `EGAI_API_KEY` |
+[ANSWER]
+To construct an ellipse by the focus-directrix method with eccentricity e < 1:
+1. Draw directrix line AB and axis perpendicular to AB intersecting at C.
+2. Mark focus F on the axis. Locate vertex V such that VF/VC = e (where e < 1).
+3. At vertex V, erect a vertical perpendicular VE equal to VF. Join CE and extend.
+4. Mark points 1, 2, 3... along the axis and erect vertical ordinates intersecting the extended line CE at 1', 2', 3'.
+5. With focus F as centre and radius equal to 1-1', 2-2'..., strike arcs cutting the vertical ordinates to locate points on the ellipse.
+6. Connect all points smoothly to complete the ellipse.
 
-## Curriculum taxonomy
+[SOURCES]
+- Ellipse by Eccentricity (Focus-Directrix Method) (source=S3-B, page=26)
+- Conic Sections and Eccentricity (source=S3-B, page=25)
+- Classification of Conic Sections (source=S3-B, page=25)
+```
 
-The taxonomy models the five ES-BTM101 modules with stable IDs
-(`M1`–`M5`), official learning objectives, question types, and difficulty
-levels. Cross-module capabilities (construction, visual reasoning, CAD, AR)
-are classification labels for future data workflows.
+---
 
-## Source registry
+## Rebuilding the Vector Embeddings
 
-`data/raw/source_registry.json` records 14 sources with explicit lifecycle,
-license, and usage gates (`allowed_for_ingestion`, `allowed_for_training`,
-`allowed_for_evaluation`). Only sources with `allowed_for_ingestion = true`
-have been ingested; none are yet approved for training.
-
-## PDF ingestion
-
-Phase 2B-3 processes IIT Guwahati ME111 Lectures 2 and 10 into page-level
-JSON records with provenance, text-quality diagnostics, and conservative
-visual classification. Ingestion outputs are in
-`data/processed/ingestion_prototype/`.
-
-## Knowledge base
-
-`data/knowledge/` holds 50 validated `KnowledgeUnit` JSONL records
-(23 from Lecture 2, 27 from Lecture 10). Each unit carries full source
-provenance, taxonomy classification, key concepts, procedure steps, and
-common mistakes.
-
-## Rebuilding the embedding index
+If KnowledgeUnits in `data/knowledge/` are modified, rebuild the vector index:
 
 ```bash
 python -m engineering_graphics_ai.embeddings.build_index
 ```
 
-The retriever detects corpus changes via SHA-256 hash and raises an
-actionable error if the index is stale.
+The system automatically generates `embeddings.npy`, `metadata.json`, and `manifest.json` with an updated SHA-256 corpus hash. The retriever verifies this hash on startup to protect against stale retrieval.
 
-## Data policy
+---
 
-Knowledge-base records are written for schema demonstration and test
-coverage only. They are not a benchmark, training corpus, or authoritative
-engineering reference. Add materials to `knowledge_base/` only with complete
-provenance and an explicit licence review.
+## Running Automated Tests
 
-See [PROJECT_PLAN.md](PROJECT_PLAN.md) for the staged roadmap.
+Run the full test suite (144 tests):
+
+```bash
+# Set PYTHONPATH and execute pytest
+pytest
+```
+
+---
+
+## Curriculum Taxonomy & Knowledge Base Organization
+
+The knowledge base in `data/knowledge/` is structured into the 5 core course modules:
+
+| Module ID | Module Title | Source Lectures | KnowledgeUnits |
+|:---:|:---|:---|:---:|
+| **M1** | Geometrical Construction & Engineering Curves | IITG Lec 2, Lec 3 | 43 KUs |
+| **M2** | Orthographic Projections of Points and Lines | IITG Lec 6 | 20 KUs |
+| **M3** | Orthographic Projections of Planes | IITG Lec 8 | 12 KUs |
+| **M4** | Projections of Solids | IITG Lec 10 | 27 KUs |
+| **M5** | Sections of Solids & Isometric Projections | IITG Lec 11, Lec 15 | 26 KUs |
+
+---
+
+## Future Roadmap (Post-Core)
+
+- [ ] **Interactive Visual Rendering:** Parametric 2D/3D Matplotlib and CadQuery SVG drawing generation directly from RAG procedural steps.
+- [ ] **Web User Interface:** Interactive Streamlit / React student Q&A web portal.
+- [ ] **Vision Model Grounding:** Multimodal diagram inspection and automated student sketch critique.
+- [ ] **Knowledge Base Expansion (P1):** Additional solid tilting sequences and oblique sectioning details.

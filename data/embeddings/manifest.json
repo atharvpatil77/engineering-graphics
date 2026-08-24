@@ -4,6 +4,6 @@
   "embedding_dimension": 384,
   "knowledge_unit_count": 128,
   "normalization_policy": "l2_normalized_sentence_transformer_embeddings",
-  "build_timestamp": "2026-08-24T13:48:42.223294+00:00",
-  "knowledge_corpus_hash": "69063dfaa1f49ed77b8fbd9ad3007d57f8e24c881d1885de4f3fadfb8e3996ea"
+  "build_timestamp": "2026-08-24T20:07:44.180451+00:00",
+  "knowledge_corpus_hash": "ec080dae7f24db1a558ad95cc5b93094de6b06a2ea354bf0d1cfead2d3624580"
 }

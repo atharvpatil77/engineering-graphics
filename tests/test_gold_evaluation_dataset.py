@@ -59,10 +59,10 @@ def test_gold_dataset_file_exists() -> None:
     assert GOLD_DATASET_FILE.is_file()
 
 
-def test_gold_dataset_contains_approximately_thirty_questions() -> None:
+def test_gold_dataset_contains_expanded_benchmark() -> None:
     questions = load_gold_questions()
-    assert 25 <= len(questions) <= 35
-    assert len(questions) == 30
+    assert 75 <= len(questions) <= 100
+    assert len(questions) == 85
 
 
 def test_gold_question_ids_are_unique() -> None:

@@ -63,7 +63,7 @@ def _make_sample_gold_question(
 
 def test_load_gold_questions_from_default_file() -> None:
     questions = load_gold_questions()
-    assert len(questions) == 30
+    assert len(questions) >= 30
     assert all(isinstance(q, GoldEvaluationQuestion) for q in questions)
 
 
