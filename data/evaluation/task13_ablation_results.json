@@ -1,0 +1,1577 @@
+{
+  "A_baseline": {
+    "config_name": "A_baseline",
+    "precision_signals": false,
+    "precision_config": {},
+    "recall_at_1": 0.8878,
+    "recall_at_3": 0.9796,
+    "recall_at_5": 0.9898,
+    "mrr": 0.9323,
+    "failure_count": 11,
+    "failures": [
+      {
+        "question_id": "GOLD-009",
+        "question": "Describe how to construct a regular polygon of a given side length AB using the semicircle method.",
+        "expected": [
+          "KU-0012"
+        ],
+        "top1": [
+          "KU-0014"
+        ],
+        "top3": [
+          "KU-0014",
+          "KU-0012",
+          "KU-0015"
+        ],
+        "top5": [
+          "KU-0014",
+          "KU-0012",
+          "KU-0015",
+          "KU-0018",
+          "KU-0017"
+        ],
+        "rank_of_expected": 2
+      },
+      {
+        "question_id": "GOLD-013",
+        "question": "Explain the procedure to inscribe a regular polygon of n sides inside a given circle.",
+        "expected": [
+          "KU-0016"
+        ],
+        "top1": [
+          "KU-0015"
+        ],
+        "top3": [
+          "KU-0015",
+          "KU-0016",
+          "KU-0017"
+        ],
+        "top5": [
+          "KU-0015",
+          "KU-0016",
+          "KU-0017",
+          "KU-0018",
+          "KU-0014"
+        ],
+        "rank_of_expected": 2
+      },
+      {
+        "question_id": "GOLD-047",
+        "question": "Explain the positions of front and top views relative to reference line XY for points in each of the four quadrants.",
+        "expected": [
+          "KU-0073"
+        ],
+        "top1": [
+          "KU-0080"
+        ],
+        "top3": [
+          "KU-0080",
+          "KU-0073",
+          "KU-0088"
+        ],
+        "top5": [
+          "KU-0080",
+          "KU-0073",
+          "KU-0088",
+          "KU-0094",
+          "KU-0089"
+        ],
+        "rank_of_expected": 2
+      },
+      {
+        "question_id": "GOLD-049",
+        "question": "What are the characteristics of the front view and top view of a straight line that is parallel to both HP and VP?",
+        "expected": [
+          "KU-0075"
+        ],
+        "top1": [
+          "KU-0079"
+        ],
+        "top3": [
+          "KU-0079",
+          "KU-0078",
+          "KU-0077"
+        ],
+        "top5": [
+          "KU-0079",
+          "KU-0078",
+          "KU-0077",
+          "KU-0076",
+          "KU-0075"
+        ],
+        "rank_of_expected": 5
+      },
+      {
+        "question_id": "GOLD-056",
+        "question": "Explain how to determine the Horizontal Trace (HT) and Vertical Trace (VT) from given front and top views of a line.",
+        "expected": [
+          "KU-0083"
+        ],
+        "top1": [
+          "KU-0082"
+        ],
+        "top3": [
+          "KU-0082",
+          "KU-0083",
+          "KU-0094"
+        ],
+        "top5": [
+          "KU-0082",
+          "KU-0083",
+          "KU-0094",
+          "KU-0081",
+          "KU-0075"
+        ],
+        "rank_of_expected": 2
+      },
+      {
+        "question_id": "GOLD-060",
+        "question": "Describe the front and top views of a plane lamina that is parallel to HP and perpendicular to VP.",
+        "expected": [
+          "KU-0092"
+        ],
+        "top1": [
+          "KU-0093"
+        ],
+        "top3": [
+          "KU-0093",
+          "KU-0092",
+          "KU-0094"
+        ],
+        "top5": [
+          "KU-0093",
+          "KU-0092",
+          "KU-0094",
+          "KU-0095",
+          "KU-0096"
+        ],
+        "rank_of_expected": 2
+      },
+      {
+        "question_id": "GOLD-061",
+        "question": "Describe the projections of a plane lamina that is parallel to VP and perpendicular to HP.",
+        "expected": [
+          "KU-0093"
+        ],
+        "top1": [
+          "KU-0095"
+        ],
+        "top3": [
+          "KU-0095",
+          "KU-0096",
+          "KU-0093"
+        ],
+        "top5": [
+          "KU-0095",
+          "KU-0096",
+          "KU-0093",
+          "KU-0092",
+          "KU-0094"
+        ],
+        "rank_of_expected": 3
+      },
+      {
+        "question_id": "GOLD-068",
+        "question": "What is the difference between a right regular prism and an oblique prism?",
+        "expected": [
+          "KU-0026"
+        ],
+        "top1": [
+          "KU-0129"
+        ],
+        "top3": [
+          "KU-0129",
+          "KU-0026",
+          "KU-0108"
+        ],
+        "top5": [
+          "KU-0129",
+          "KU-0026",
+          "KU-0108",
+          "KU-0037",
+          "KU-0039"
+        ],
+        "rank_of_expected": 2
+      },
+      {
+        "question_id": "GOLD-069",
+        "question": "Compare a right circular cylinder with a right circular cone in terms of geometry and generating elements.",
+        "expected": [
+          "KU-0028"
+        ],
+        "top1": [
+          "KU-0130"
+        ],
+        "top3": [
+          "KU-0130",
+          "KU-0107",
+          "KU-0131"
+        ],
+        "top5": [
+          "KU-0130",
+          "KU-0107",
+          "KU-0131",
+          "KU-0106",
+          "KU-0121"
+        ],
+        "rank_of_expected": null
+      },
+      {
+        "question_id": "GOLD-081",
+        "question": "Define Isometric Axes, Isometric Lines, and Non-Isometric Lines.",
+        "expected": [
+          "KU-0116"
+        ],
+        "top1": [
+          "KU-0123"
+        ],
+        "top3": [
+          "KU-0123",
+          "KU-0128",
+          "KU-0116"
+        ],
+        "top5": [
+          "KU-0123",
+          "KU-0128",
+          "KU-0116",
+          "KU-0125",
+          "KU-0118"
+        ],
+        "rank_of_expected": 3
+      },
+      {
+        "question_id": "GOLD-082",
+        "question": "Describe the construction of an Isometric Scale using 30° and 45° construction lines.",
+        "expected": [
+          "KU-0117"
+        ],
+        "top1": [
+          "KU-0116"
+        ],
+        "top3": [
+          "KU-0116",
+          "KU-0117",
+          "KU-0125"
+        ],
+        "top5": [
+          "KU-0116",
+          "KU-0117",
+          "KU-0125",
+          "KU-0128",
+          "KU-0055"
+        ],
+        "rank_of_expected": 2
+      }
+    ],
+    "elapsed_seconds": 170.96
+  },
+  "B_orientation_only": {
+    "config_name": "B_orientation_only",
+    "precision_signals": true,
+    "precision_config": {
+      "enable_orientation": true,
+      "enable_intent": false,
+      "enable_object_relation": false,
+      "enable_specificity": false
+    },
+    "recall_at_1": 0.898,
+    "recall_at_3": 0.9796,
+    "recall_at_5": 0.9898,
+    "mrr": 0.9374,
+    "failure_count": 10,
+    "failures": [
+      {
+        "question_id": "GOLD-009",
+        "question": "Describe how to construct a regular polygon of a given side length AB using the semicircle method.",
+        "expected": [
+          "KU-0012"
+        ],
+        "top1": [
+          "KU-0014"
+        ],
+        "top3": [
+          "KU-0014",
+          "KU-0012",
+          "KU-0015"
+        ],
+        "top5": [
+          "KU-0014",
+          "KU-0012",
+          "KU-0015",
+          "KU-0018",
+          "KU-0017"
+        ],
+        "rank_of_expected": 2
+      },
+      {
+        "question_id": "GOLD-013",
+        "question": "Explain the procedure to inscribe a regular polygon of n sides inside a given circle.",
+        "expected": [
+          "KU-0016"
+        ],
+        "top1": [
+          "KU-0015"
+        ],
+        "top3": [
+          "KU-0015",
+          "KU-0016",
+          "KU-0017"
+        ],
+        "top5": [
+          "KU-0015",
+          "KU-0016",
+          "KU-0017",
+          "KU-0018",
+          "KU-0014"
+        ],
+        "rank_of_expected": 2
+      },
+      {
+        "question_id": "GOLD-047",
+        "question": "Explain the positions of front and top views relative to reference line XY for points in each of the four quadrants.",
+        "expected": [
+          "KU-0073"
+        ],
+        "top1": [
+          "KU-0080"
+        ],
+        "top3": [
+          "KU-0080",
+          "KU-0073",
+          "KU-0088"
+        ],
+        "top5": [
+          "KU-0080",
+          "KU-0073",
+          "KU-0088",
+          "KU-0094",
+          "KU-0089"
+        ],
+        "rank_of_expected": 2
+      },
+      {
+        "question_id": "GOLD-049",
+        "question": "What are the characteristics of the front view and top view of a straight line that is parallel to both HP and VP?",
+        "expected": [
+          "KU-0075"
+        ],
+        "top1": [
+          "KU-0079"
+        ],
+        "top3": [
+          "KU-0079",
+          "KU-0078",
+          "KU-0077"
+        ],
+        "top5": [
+          "KU-0079",
+          "KU-0078",
+          "KU-0077",
+          "KU-0076",
+          "KU-0075"
+        ],
+        "rank_of_expected": 5
+      },
+      {
+        "question_id": "GOLD-056",
+        "question": "Explain how to determine the Horizontal Trace (HT) and Vertical Trace (VT) from given front and top views of a line.",
+        "expected": [
+          "KU-0083"
+        ],
+        "top1": [
+          "KU-0082"
+        ],
+        "top3": [
+          "KU-0082",
+          "KU-0083",
+          "KU-0094"
+        ],
+        "top5": [
+          "KU-0082",
+          "KU-0083",
+          "KU-0094",
+          "KU-0081",
+          "KU-0075"
+        ],
+        "rank_of_expected": 2
+      },
+      {
+        "question_id": "GOLD-061",
+        "question": "Describe the projections of a plane lamina that is parallel to VP and perpendicular to HP.",
+        "expected": [
+          "KU-0093"
+        ],
+        "top1": [
+          "KU-0095"
+        ],
+        "top3": [
+          "KU-0095",
+          "KU-0096",
+          "KU-0093"
+        ],
+        "top5": [
+          "KU-0095",
+          "KU-0096",
+          "KU-0093",
+          "KU-0092",
+          "KU-0094"
+        ],
+        "rank_of_expected": 3
+      },
+      {
+        "question_id": "GOLD-068",
+        "question": "What is the difference between a right regular prism and an oblique prism?",
+        "expected": [
+          "KU-0026"
+        ],
+        "top1": [
+          "KU-0129"
+        ],
+        "top3": [
+          "KU-0129",
+          "KU-0026",
+          "KU-0108"
+        ],
+        "top5": [
+          "KU-0129",
+          "KU-0026",
+          "KU-0108",
+          "KU-0037",
+          "KU-0039"
+        ],
+        "rank_of_expected": 2
+      },
+      {
+        "question_id": "GOLD-069",
+        "question": "Compare a right circular cylinder with a right circular cone in terms of geometry and generating elements.",
+        "expected": [
+          "KU-0028"
+        ],
+        "top1": [
+          "KU-0130"
+        ],
+        "top3": [
+          "KU-0130",
+          "KU-0107",
+          "KU-0131"
+        ],
+        "top5": [
+          "KU-0130",
+          "KU-0107",
+          "KU-0131",
+          "KU-0106",
+          "KU-0121"
+        ],
+        "rank_of_expected": null
+      },
+      {
+        "question_id": "GOLD-081",
+        "question": "Define Isometric Axes, Isometric Lines, and Non-Isometric Lines.",
+        "expected": [
+          "KU-0116"
+        ],
+        "top1": [
+          "KU-0123"
+        ],
+        "top3": [
+          "KU-0123",
+          "KU-0128",
+          "KU-0116"
+        ],
+        "top5": [
+          "KU-0123",
+          "KU-0128",
+          "KU-0116",
+          "KU-0125",
+          "KU-0118"
+        ],
+        "rank_of_expected": 3
+      },
+      {
+        "question_id": "GOLD-082",
+        "question": "Describe the construction of an Isometric Scale using 30° and 45° construction lines.",
+        "expected": [
+          "KU-0117"
+        ],
+        "top1": [
+          "KU-0116"
+        ],
+        "top3": [
+          "KU-0116",
+          "KU-0117",
+          "KU-0125"
+        ],
+        "top5": [
+          "KU-0116",
+          "KU-0117",
+          "KU-0125",
+          "KU-0128",
+          "KU-0055"
+        ],
+        "rank_of_expected": 2
+      }
+    ],
+    "elapsed_seconds": 161.51
+  },
+  "C_intent_only": {
+    "config_name": "C_intent_only",
+    "precision_signals": true,
+    "precision_config": {
+      "enable_orientation": false,
+      "enable_intent": true,
+      "enable_object_relation": false,
+      "enable_specificity": false
+    },
+    "recall_at_1": 0.8878,
+    "recall_at_3": 0.9796,
+    "recall_at_5": 0.9898,
+    "mrr": 0.9323,
+    "failure_count": 11,
+    "failures": [
+      {
+        "question_id": "GOLD-009",
+        "question": "Describe how to construct a regular polygon of a given side length AB using the semicircle method.",
+        "expected": [
+          "KU-0012"
+        ],
+        "top1": [
+          "KU-0014"
+        ],
+        "top3": [
+          "KU-0014",
+          "KU-0012",
+          "KU-0015"
+        ],
+        "top5": [
+          "KU-0014",
+          "KU-0012",
+          "KU-0015",
+          "KU-0018",
+          "KU-0017"
+        ],
+        "rank_of_expected": 2
+      },
+      {
+        "question_id": "GOLD-013",
+        "question": "Explain the procedure to inscribe a regular polygon of n sides inside a given circle.",
+        "expected": [
+          "KU-0016"
+        ],
+        "top1": [
+          "KU-0015"
+        ],
+        "top3": [
+          "KU-0015",
+          "KU-0016",
+          "KU-0017"
+        ],
+        "top5": [
+          "KU-0015",
+          "KU-0016",
+          "KU-0017",
+          "KU-0018",
+          "KU-0014"
+        ],
+        "rank_of_expected": 2
+      },
+      {
+        "question_id": "GOLD-047",
+        "question": "Explain the positions of front and top views relative to reference line XY for points in each of the four quadrants.",
+        "expected": [
+          "KU-0073"
+        ],
+        "top1": [
+          "KU-0080"
+        ],
+        "top3": [
+          "KU-0080",
+          "KU-0073",
+          "KU-0088"
+        ],
+        "top5": [
+          "KU-0080",
+          "KU-0073",
+          "KU-0088",
+          "KU-0094",
+          "KU-0089"
+        ],
+        "rank_of_expected": 2
+      },
+      {
+        "question_id": "GOLD-049",
+        "question": "What are the characteristics of the front view and top view of a straight line that is parallel to both HP and VP?",
+        "expected": [
+          "KU-0075"
+        ],
+        "top1": [
+          "KU-0079"
+        ],
+        "top3": [
+          "KU-0079",
+          "KU-0078",
+          "KU-0077"
+        ],
+        "top5": [
+          "KU-0079",
+          "KU-0078",
+          "KU-0077",
+          "KU-0076",
+          "KU-0075"
+        ],
+        "rank_of_expected": 5
+      },
+      {
+        "question_id": "GOLD-056",
+        "question": "Explain how to determine the Horizontal Trace (HT) and Vertical Trace (VT) from given front and top views of a line.",
+        "expected": [
+          "KU-0083"
+        ],
+        "top1": [
+          "KU-0082"
+        ],
+        "top3": [
+          "KU-0082",
+          "KU-0083",
+          "KU-0094"
+        ],
+        "top5": [
+          "KU-0082",
+          "KU-0083",
+          "KU-0094",
+          "KU-0081",
+          "KU-0075"
+        ],
+        "rank_of_expected": 2
+      },
+      {
+        "question_id": "GOLD-060",
+        "question": "Describe the front and top views of a plane lamina that is parallel to HP and perpendicular to VP.",
+        "expected": [
+          "KU-0092"
+        ],
+        "top1": [
+          "KU-0093"
+        ],
+        "top3": [
+          "KU-0093",
+          "KU-0092",
+          "KU-0094"
+        ],
+        "top5": [
+          "KU-0093",
+          "KU-0092",
+          "KU-0094",
+          "KU-0095",
+          "KU-0096"
+        ],
+        "rank_of_expected": 2
+      },
+      {
+        "question_id": "GOLD-061",
+        "question": "Describe the projections of a plane lamina that is parallel to VP and perpendicular to HP.",
+        "expected": [
+          "KU-0093"
+        ],
+        "top1": [
+          "KU-0095"
+        ],
+        "top3": [
+          "KU-0095",
+          "KU-0096",
+          "KU-0093"
+        ],
+        "top5": [
+          "KU-0095",
+          "KU-0096",
+          "KU-0093",
+          "KU-0092",
+          "KU-0094"
+        ],
+        "rank_of_expected": 3
+      },
+      {
+        "question_id": "GOLD-068",
+        "question": "What is the difference between a right regular prism and an oblique prism?",
+        "expected": [
+          "KU-0026"
+        ],
+        "top1": [
+          "KU-0129"
+        ],
+        "top3": [
+          "KU-0129",
+          "KU-0026",
+          "KU-0108"
+        ],
+        "top5": [
+          "KU-0129",
+          "KU-0026",
+          "KU-0108",
+          "KU-0037",
+          "KU-0039"
+        ],
+        "rank_of_expected": 2
+      },
+      {
+        "question_id": "GOLD-069",
+        "question": "Compare a right circular cylinder with a right circular cone in terms of geometry and generating elements.",
+        "expected": [
+          "KU-0028"
+        ],
+        "top1": [
+          "KU-0130"
+        ],
+        "top3": [
+          "KU-0130",
+          "KU-0107",
+          "KU-0131"
+        ],
+        "top5": [
+          "KU-0130",
+          "KU-0107",
+          "KU-0131",
+          "KU-0106",
+          "KU-0121"
+        ],
+        "rank_of_expected": null
+      },
+      {
+        "question_id": "GOLD-081",
+        "question": "Define Isometric Axes, Isometric Lines, and Non-Isometric Lines.",
+        "expected": [
+          "KU-0116"
+        ],
+        "top1": [
+          "KU-0123"
+        ],
+        "top3": [
+          "KU-0123",
+          "KU-0128",
+          "KU-0116"
+        ],
+        "top5": [
+          "KU-0123",
+          "KU-0128",
+          "KU-0116",
+          "KU-0125",
+          "KU-0003"
+        ],
+        "rank_of_expected": 3
+      },
+      {
+        "question_id": "GOLD-082",
+        "question": "Describe the construction of an Isometric Scale using 30° and 45° construction lines.",
+        "expected": [
+          "KU-0117"
+        ],
+        "top1": [
+          "KU-0116"
+        ],
+        "top3": [
+          "KU-0116",
+          "KU-0117",
+          "KU-0125"
+        ],
+        "top5": [
+          "KU-0116",
+          "KU-0117",
+          "KU-0125",
+          "KU-0128",
+          "KU-0055"
+        ],
+        "rank_of_expected": 2
+      }
+    ],
+    "elapsed_seconds": 159.33
+  },
+  "D_object_relation_only": {
+    "config_name": "D_object_relation_only",
+    "precision_signals": true,
+    "precision_config": {
+      "enable_orientation": false,
+      "enable_intent": false,
+      "enable_object_relation": true,
+      "enable_specificity": false
+    },
+    "recall_at_1": 0.8878,
+    "recall_at_3": 0.9796,
+    "recall_at_5": 0.9898,
+    "mrr": 0.9323,
+    "failure_count": 11,
+    "failures": [
+      {
+        "question_id": "GOLD-009",
+        "question": "Describe how to construct a regular polygon of a given side length AB using the semicircle method.",
+        "expected": [
+          "KU-0012"
+        ],
+        "top1": [
+          "KU-0014"
+        ],
+        "top3": [
+          "KU-0014",
+          "KU-0012",
+          "KU-0015"
+        ],
+        "top5": [
+          "KU-0014",
+          "KU-0012",
+          "KU-0015",
+          "KU-0018",
+          "KU-0017"
+        ],
+        "rank_of_expected": 2
+      },
+      {
+        "question_id": "GOLD-013",
+        "question": "Explain the procedure to inscribe a regular polygon of n sides inside a given circle.",
+        "expected": [
+          "KU-0016"
+        ],
+        "top1": [
+          "KU-0015"
+        ],
+        "top3": [
+          "KU-0015",
+          "KU-0016",
+          "KU-0017"
+        ],
+        "top5": [
+          "KU-0015",
+          "KU-0016",
+          "KU-0017",
+          "KU-0018",
+          "KU-0014"
+        ],
+        "rank_of_expected": 2
+      },
+      {
+        "question_id": "GOLD-047",
+        "question": "Explain the positions of front and top views relative to reference line XY for points in each of the four quadrants.",
+        "expected": [
+          "KU-0073"
+        ],
+        "top1": [
+          "KU-0080"
+        ],
+        "top3": [
+          "KU-0080",
+          "KU-0073",
+          "KU-0088"
+        ],
+        "top5": [
+          "KU-0080",
+          "KU-0073",
+          "KU-0088",
+          "KU-0094",
+          "KU-0089"
+        ],
+        "rank_of_expected": 2
+      },
+      {
+        "question_id": "GOLD-049",
+        "question": "What are the characteristics of the front view and top view of a straight line that is parallel to both HP and VP?",
+        "expected": [
+          "KU-0075"
+        ],
+        "top1": [
+          "KU-0079"
+        ],
+        "top3": [
+          "KU-0079",
+          "KU-0078",
+          "KU-0077"
+        ],
+        "top5": [
+          "KU-0079",
+          "KU-0078",
+          "KU-0077",
+          "KU-0076",
+          "KU-0075"
+        ],
+        "rank_of_expected": 5
+      },
+      {
+        "question_id": "GOLD-056",
+        "question": "Explain how to determine the Horizontal Trace (HT) and Vertical Trace (VT) from given front and top views of a line.",
+        "expected": [
+          "KU-0083"
+        ],
+        "top1": [
+          "KU-0082"
+        ],
+        "top3": [
+          "KU-0082",
+          "KU-0083",
+          "KU-0094"
+        ],
+        "top5": [
+          "KU-0082",
+          "KU-0083",
+          "KU-0094",
+          "KU-0081",
+          "KU-0075"
+        ],
+        "rank_of_expected": 2
+      },
+      {
+        "question_id": "GOLD-060",
+        "question": "Describe the front and top views of a plane lamina that is parallel to HP and perpendicular to VP.",
+        "expected": [
+          "KU-0092"
+        ],
+        "top1": [
+          "KU-0093"
+        ],
+        "top3": [
+          "KU-0093",
+          "KU-0092",
+          "KU-0094"
+        ],
+        "top5": [
+          "KU-0093",
+          "KU-0092",
+          "KU-0094",
+          "KU-0095",
+          "KU-0096"
+        ],
+        "rank_of_expected": 2
+      },
+      {
+        "question_id": "GOLD-061",
+        "question": "Describe the projections of a plane lamina that is parallel to VP and perpendicular to HP.",
+        "expected": [
+          "KU-0093"
+        ],
+        "top1": [
+          "KU-0095"
+        ],
+        "top3": [
+          "KU-0095",
+          "KU-0096",
+          "KU-0093"
+        ],
+        "top5": [
+          "KU-0095",
+          "KU-0096",
+          "KU-0093",
+          "KU-0092",
+          "KU-0094"
+        ],
+        "rank_of_expected": 3
+      },
+      {
+        "question_id": "GOLD-068",
+        "question": "What is the difference between a right regular prism and an oblique prism?",
+        "expected": [
+          "KU-0026"
+        ],
+        "top1": [
+          "KU-0129"
+        ],
+        "top3": [
+          "KU-0129",
+          "KU-0026",
+          "KU-0108"
+        ],
+        "top5": [
+          "KU-0129",
+          "KU-0026",
+          "KU-0108",
+          "KU-0037",
+          "KU-0039"
+        ],
+        "rank_of_expected": 2
+      },
+      {
+        "question_id": "GOLD-069",
+        "question": "Compare a right circular cylinder with a right circular cone in terms of geometry and generating elements.",
+        "expected": [
+          "KU-0028"
+        ],
+        "top1": [
+          "KU-0130"
+        ],
+        "top3": [
+          "KU-0130",
+          "KU-0107",
+          "KU-0131"
+        ],
+        "top5": [
+          "KU-0130",
+          "KU-0107",
+          "KU-0131",
+          "KU-0106",
+          "KU-0121"
+        ],
+        "rank_of_expected": null
+      },
+      {
+        "question_id": "GOLD-081",
+        "question": "Define Isometric Axes, Isometric Lines, and Non-Isometric Lines.",
+        "expected": [
+          "KU-0116"
+        ],
+        "top1": [
+          "KU-0123"
+        ],
+        "top3": [
+          "KU-0123",
+          "KU-0128",
+          "KU-0116"
+        ],
+        "top5": [
+          "KU-0123",
+          "KU-0128",
+          "KU-0116",
+          "KU-0125",
+          "KU-0118"
+        ],
+        "rank_of_expected": 3
+      },
+      {
+        "question_id": "GOLD-082",
+        "question": "Describe the construction of an Isometric Scale using 30° and 45° construction lines.",
+        "expected": [
+          "KU-0117"
+        ],
+        "top1": [
+          "KU-0116"
+        ],
+        "top3": [
+          "KU-0116",
+          "KU-0117",
+          "KU-0125"
+        ],
+        "top5": [
+          "KU-0116",
+          "KU-0117",
+          "KU-0125",
+          "KU-0128",
+          "KU-0055"
+        ],
+        "rank_of_expected": 2
+      }
+    ],
+    "elapsed_seconds": 146.53
+  },
+  "E_specificity_only": {
+    "config_name": "E_specificity_only",
+    "precision_signals": true,
+    "precision_config": {
+      "enable_orientation": false,
+      "enable_intent": false,
+      "enable_object_relation": false,
+      "enable_specificity": true
+    },
+    "recall_at_1": 0.8878,
+    "recall_at_3": 0.9796,
+    "recall_at_5": 0.9898,
+    "mrr": 0.9323,
+    "failure_count": 11,
+    "failures": [
+      {
+        "question_id": "GOLD-009",
+        "question": "Describe how to construct a regular polygon of a given side length AB using the semicircle method.",
+        "expected": [
+          "KU-0012"
+        ],
+        "top1": [
+          "KU-0014"
+        ],
+        "top3": [
+          "KU-0014",
+          "KU-0012",
+          "KU-0015"
+        ],
+        "top5": [
+          "KU-0014",
+          "KU-0012",
+          "KU-0015",
+          "KU-0018",
+          "KU-0017"
+        ],
+        "rank_of_expected": 2
+      },
+      {
+        "question_id": "GOLD-013",
+        "question": "Explain the procedure to inscribe a regular polygon of n sides inside a given circle.",
+        "expected": [
+          "KU-0016"
+        ],
+        "top1": [
+          "KU-0015"
+        ],
+        "top3": [
+          "KU-0015",
+          "KU-0016",
+          "KU-0017"
+        ],
+        "top5": [
+          "KU-0015",
+          "KU-0016",
+          "KU-0017",
+          "KU-0018",
+          "KU-0014"
+        ],
+        "rank_of_expected": 2
+      },
+      {
+        "question_id": "GOLD-047",
+        "question": "Explain the positions of front and top views relative to reference line XY for points in each of the four quadrants.",
+        "expected": [
+          "KU-0073"
+        ],
+        "top1": [
+          "KU-0080"
+        ],
+        "top3": [
+          "KU-0080",
+          "KU-0073",
+          "KU-0088"
+        ],
+        "top5": [
+          "KU-0080",
+          "KU-0073",
+          "KU-0088",
+          "KU-0094",
+          "KU-0089"
+        ],
+        "rank_of_expected": 2
+      },
+      {
+        "question_id": "GOLD-049",
+        "question": "What are the characteristics of the front view and top view of a straight line that is parallel to both HP and VP?",
+        "expected": [
+          "KU-0075"
+        ],
+        "top1": [
+          "KU-0079"
+        ],
+        "top3": [
+          "KU-0079",
+          "KU-0078",
+          "KU-0077"
+        ],
+        "top5": [
+          "KU-0079",
+          "KU-0078",
+          "KU-0077",
+          "KU-0076",
+          "KU-0075"
+        ],
+        "rank_of_expected": 5
+      },
+      {
+        "question_id": "GOLD-056",
+        "question": "Explain how to determine the Horizontal Trace (HT) and Vertical Trace (VT) from given front and top views of a line.",
+        "expected": [
+          "KU-0083"
+        ],
+        "top1": [
+          "KU-0082"
+        ],
+        "top3": [
+          "KU-0082",
+          "KU-0083",
+          "KU-0094"
+        ],
+        "top5": [
+          "KU-0082",
+          "KU-0083",
+          "KU-0094",
+          "KU-0081",
+          "KU-0075"
+        ],
+        "rank_of_expected": 2
+      },
+      {
+        "question_id": "GOLD-060",
+        "question": "Describe the front and top views of a plane lamina that is parallel to HP and perpendicular to VP.",
+        "expected": [
+          "KU-0092"
+        ],
+        "top1": [
+          "KU-0093"
+        ],
+        "top3": [
+          "KU-0093",
+          "KU-0092",
+          "KU-0094"
+        ],
+        "top5": [
+          "KU-0093",
+          "KU-0092",
+          "KU-0094",
+          "KU-0095",
+          "KU-0096"
+        ],
+        "rank_of_expected": 2
+      },
+      {
+        "question_id": "GOLD-061",
+        "question": "Describe the projections of a plane lamina that is parallel to VP and perpendicular to HP.",
+        "expected": [
+          "KU-0093"
+        ],
+        "top1": [
+          "KU-0095"
+        ],
+        "top3": [
+          "KU-0095",
+          "KU-0096",
+          "KU-0093"
+        ],
+        "top5": [
+          "KU-0095",
+          "KU-0096",
+          "KU-0093",
+          "KU-0092",
+          "KU-0094"
+        ],
+        "rank_of_expected": 3
+      },
+      {
+        "question_id": "GOLD-068",
+        "question": "What is the difference between a right regular prism and an oblique prism?",
+        "expected": [
+          "KU-0026"
+        ],
+        "top1": [
+          "KU-0129"
+        ],
+        "top3": [
+          "KU-0129",
+          "KU-0026",
+          "KU-0108"
+        ],
+        "top5": [
+          "KU-0129",
+          "KU-0026",
+          "KU-0108",
+          "KU-0037",
+          "KU-0039"
+        ],
+        "rank_of_expected": 2
+      },
+      {
+        "question_id": "GOLD-069",
+        "question": "Compare a right circular cylinder with a right circular cone in terms of geometry and generating elements.",
+        "expected": [
+          "KU-0028"
+        ],
+        "top1": [
+          "KU-0130"
+        ],
+        "top3": [
+          "KU-0130",
+          "KU-0107",
+          "KU-0131"
+        ],
+        "top5": [
+          "KU-0130",
+          "KU-0107",
+          "KU-0131",
+          "KU-0106",
+          "KU-0121"
+        ],
+        "rank_of_expected": null
+      },
+      {
+        "question_id": "GOLD-081",
+        "question": "Define Isometric Axes, Isometric Lines, and Non-Isometric Lines.",
+        "expected": [
+          "KU-0116"
+        ],
+        "top1": [
+          "KU-0123"
+        ],
+        "top3": [
+          "KU-0123",
+          "KU-0128",
+          "KU-0116"
+        ],
+        "top5": [
+          "KU-0123",
+          "KU-0128",
+          "KU-0116",
+          "KU-0125",
+          "KU-0118"
+        ],
+        "rank_of_expected": 3
+      },
+      {
+        "question_id": "GOLD-082",
+        "question": "Describe the construction of an Isometric Scale using 30° and 45° construction lines.",
+        "expected": [
+          "KU-0117"
+        ],
+        "top1": [
+          "KU-0116"
+        ],
+        "top3": [
+          "KU-0116",
+          "KU-0117",
+          "KU-0125"
+        ],
+        "top5": [
+          "KU-0116",
+          "KU-0117",
+          "KU-0125",
+          "KU-0128",
+          "KU-0055"
+        ],
+        "rank_of_expected": 2
+      }
+    ],
+    "elapsed_seconds": 128.69
+  },
+  "F_combined": {
+    "config_name": "F_combined",
+    "precision_signals": true,
+    "precision_config": {
+      "enable_orientation": true,
+      "enable_intent": true,
+      "enable_object_relation": true,
+      "enable_specificity": true
+    },
+    "recall_at_1": 0.898,
+    "recall_at_3": 0.9796,
+    "recall_at_5": 0.9898,
+    "mrr": 0.9374,
+    "failure_count": 10,
+    "failures": [
+      {
+        "question_id": "GOLD-009",
+        "question": "Describe how to construct a regular polygon of a given side length AB using the semicircle method.",
+        "expected": [
+          "KU-0012"
+        ],
+        "top1": [
+          "KU-0014"
+        ],
+        "top3": [
+          "KU-0014",
+          "KU-0012",
+          "KU-0015"
+        ],
+        "top5": [
+          "KU-0014",
+          "KU-0012",
+          "KU-0015",
+          "KU-0018",
+          "KU-0017"
+        ],
+        "rank_of_expected": 2
+      },
+      {
+        "question_id": "GOLD-013",
+        "question": "Explain the procedure to inscribe a regular polygon of n sides inside a given circle.",
+        "expected": [
+          "KU-0016"
+        ],
+        "top1": [
+          "KU-0015"
+        ],
+        "top3": [
+          "KU-0015",
+          "KU-0016",
+          "KU-0017"
+        ],
+        "top5": [
+          "KU-0015",
+          "KU-0016",
+          "KU-0017",
+          "KU-0018",
+          "KU-0014"
+        ],
+        "rank_of_expected": 2
+      },
+      {
+        "question_id": "GOLD-047",
+        "question": "Explain the positions of front and top views relative to reference line XY for points in each of the four quadrants.",
+        "expected": [
+          "KU-0073"
+        ],
+        "top1": [
+          "KU-0080"
+        ],
+        "top3": [
+          "KU-0080",
+          "KU-0073",
+          "KU-0088"
+        ],
+        "top5": [
+          "KU-0080",
+          "KU-0073",
+          "KU-0088",
+          "KU-0094",
+          "KU-0089"
+        ],
+        "rank_of_expected": 2
+      },
+      {
+        "question_id": "GOLD-049",
+        "question": "What are the characteristics of the front view and top view of a straight line that is parallel to both HP and VP?",
+        "expected": [
+          "KU-0075"
+        ],
+        "top1": [
+          "KU-0079"
+        ],
+        "top3": [
+          "KU-0079",
+          "KU-0078",
+          "KU-0077"
+        ],
+        "top5": [
+          "KU-0079",
+          "KU-0078",
+          "KU-0077",
+          "KU-0076",
+          "KU-0075"
+        ],
+        "rank_of_expected": 5
+      },
+      {
+        "question_id": "GOLD-056",
+        "question": "Explain how to determine the Horizontal Trace (HT) and Vertical Trace (VT) from given front and top views of a line.",
+        "expected": [
+          "KU-0083"
+        ],
+        "top1": [
+          "KU-0082"
+        ],
+        "top3": [
+          "KU-0082",
+          "KU-0083",
+          "KU-0094"
+        ],
+        "top5": [
+          "KU-0082",
+          "KU-0083",
+          "KU-0094",
+          "KU-0081",
+          "KU-0075"
+        ],
+        "rank_of_expected": 2
+      },
+      {
+        "question_id": "GOLD-061",
+        "question": "Describe the projections of a plane lamina that is parallel to VP and perpendicular to HP.",
+        "expected": [
+          "KU-0093"
+        ],
+        "top1": [
+          "KU-0095"
+        ],
+        "top3": [
+          "KU-0095",
+          "KU-0096",
+          "KU-0093"
+        ],
+        "top5": [
+          "KU-0095",
+          "KU-0096",
+          "KU-0093",
+          "KU-0092",
+          "KU-0094"
+        ],
+        "rank_of_expected": 3
+      },
+      {
+        "question_id": "GOLD-068",
+        "question": "What is the difference between a right regular prism and an oblique prism?",
+        "expected": [
+          "KU-0026"
+        ],
+        "top1": [
+          "KU-0129"
+        ],
+        "top3": [
+          "KU-0129",
+          "KU-0026",
+          "KU-0108"
+        ],
+        "top5": [
+          "KU-0129",
+          "KU-0026",
+          "KU-0108",
+          "KU-0037",
+          "KU-0039"
+        ],
+        "rank_of_expected": 2
+      },
+      {
+        "question_id": "GOLD-069",
+        "question": "Compare a right circular cylinder with a right circular cone in terms of geometry and generating elements.",
+        "expected": [
+          "KU-0028"
+        ],
+        "top1": [
+          "KU-0130"
+        ],
+        "top3": [
+          "KU-0130",
+          "KU-0107",
+          "KU-0131"
+        ],
+        "top5": [
+          "KU-0130",
+          "KU-0107",
+          "KU-0131",
+          "KU-0106",
+          "KU-0121"
+        ],
+        "rank_of_expected": null
+      },
+      {
+        "question_id": "GOLD-081",
+        "question": "Define Isometric Axes, Isometric Lines, and Non-Isometric Lines.",
+        "expected": [
+          "KU-0116"
+        ],
+        "top1": [
+          "KU-0123"
+        ],
+        "top3": [
+          "KU-0123",
+          "KU-0128",
+          "KU-0116"
+        ],
+        "top5": [
+          "KU-0123",
+          "KU-0128",
+          "KU-0116",
+          "KU-0125",
+          "KU-0003"
+        ],
+        "rank_of_expected": 3
+      },
+      {
+        "question_id": "GOLD-082",
+        "question": "Describe the construction of an Isometric Scale using 30° and 45° construction lines.",
+        "expected": [
+          "KU-0117"
+        ],
+        "top1": [
+          "KU-0116"
+        ],
+        "top3": [
+          "KU-0116",
+          "KU-0117",
+          "KU-0125"
+        ],
+        "top5": [
+          "KU-0116",
+          "KU-0117",
+          "KU-0125",
+          "KU-0128",
+          "KU-0055"
+        ],
+        "rank_of_expected": 2
+      }
+    ],
+    "elapsed_seconds": 190.58
+  }
+}

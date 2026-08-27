@@ -1,0 +1,283 @@
+{
+  "timestamp": "2026-08-26T22:00:00Z",
+  "baseline_128ku": {
+    "dense": {
+      "recall@1": 0.90588,
+      "recall@3": 0.97647,
+      "recall@5": 0.98824,
+      "mrr": 0.94412
+    },
+    "dense_plus_reranker": {
+      "recall@1": 0.91765,
+      "recall@3": 0.97647,
+      "recall@5": 0.98824,
+      "mrr": 0.95
+    }
+  },
+  "audited_85_metrics": {
+    "dense": {
+      "recall@1": 0.81176,
+      "recall@3": 0.96471,
+      "recall@5": 0.97647,
+      "mrr": 0.88137
+    },
+    "dense_plus_reranker": {
+      "recall@1": 0.87059,
+      "recall@3": 0.97647,
+      "recall@5": 0.98824,
+      "mrr": 0.92196
+    },
+    "hybrid": {
+      "recall@1": 0.82353,
+      "recall@3": 0.97647,
+      "recall@5": 0.97647,
+      "mrr": 0.88824
+    },
+    "hybrid_plus_reranker": {
+      "recall@1": 0.87059,
+      "recall@3": 0.97647,
+      "recall@5": 0.98824,
+      "mrr": 0.92196
+    }
+  },
+  "bhatt_13_metrics": {
+    "dense": {
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    "dense_plus_reranker": {
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    "hybrid": {
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    "hybrid_plus_reranker": {
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    }
+  },
+  "master_98_metrics": {
+    "dense": {
+      "recall@1": 0.83673,
+      "recall@3": 0.96939,
+      "recall@5": 0.97959,
+      "mrr": 0.89711
+    },
+    "dense_plus_reranker": {
+      "recall@1": 0.88776,
+      "recall@3": 0.97959,
+      "recall@5": 0.9898,
+      "mrr": 0.93231
+    },
+    "hybrid": {
+      "recall@1": 0.84694,
+      "recall@3": 0.97959,
+      "recall@5": 0.97959,
+      "mrr": 0.90306
+    },
+    "hybrid_plus_reranker": {
+      "recall@1": 0.88776,
+      "recall@3": 0.97959,
+      "recall@5": 0.9898,
+      "mrr": 0.93231
+    }
+  },
+  "calibration_experiments": [
+    {
+      "configuration": "Hybrid (alpha=0.12, depth=10) + CrossEncoder",
+      "recall@1": 0.88776,
+      "recall@3": 0.97959,
+      "recall@5": 0.9898,
+      "mrr": 0.93231
+    },
+    {
+      "configuration": "Hybrid (alpha=0.12, depth=15) + CrossEncoder",
+      "recall@1": 0.88776,
+      "recall@3": 0.97959,
+      "recall@5": 0.9898,
+      "mrr": 0.93231
+    },
+    {
+      "configuration": "Hybrid (alpha=0.12, depth=20) + CrossEncoder",
+      "recall@1": 0.88776,
+      "recall@3": 0.97959,
+      "recall@5": 0.9898,
+      "mrr": 0.93231
+    },
+    {
+      "configuration": "Hybrid (alpha=0.18, depth=10) + CrossEncoder",
+      "recall@1": 0.88776,
+      "recall@3": 0.97959,
+      "recall@5": 0.9898,
+      "mrr": 0.93231
+    },
+    {
+      "configuration": "Hybrid (alpha=0.18, depth=15) + CrossEncoder",
+      "recall@1": 0.88776,
+      "recall@3": 0.97959,
+      "recall@5": 0.9898,
+      "mrr": 0.93231
+    },
+    {
+      "configuration": "Hybrid (alpha=0.18, depth=20) + CrossEncoder",
+      "recall@1": 0.88776,
+      "recall@3": 0.97959,
+      "recall@5": 0.9898,
+      "mrr": 0.93231
+    },
+    {
+      "configuration": "Hybrid (alpha=0.24, depth=10) + CrossEncoder",
+      "recall@1": 0.88776,
+      "recall@3": 0.97959,
+      "recall@5": 0.9898,
+      "mrr": 0.93231
+    },
+    {
+      "configuration": "Hybrid (alpha=0.24, depth=15) + CrossEncoder",
+      "recall@1": 0.88776,
+      "recall@3": 0.97959,
+      "recall@5": 0.9898,
+      "mrr": 0.93231
+    },
+    {
+      "configuration": "Hybrid (alpha=0.24, depth=20) + CrossEncoder",
+      "recall@1": 0.88776,
+      "recall@3": 0.97959,
+      "recall@5": 0.9898,
+      "mrr": 0.93231
+    }
+  ],
+  "failures_classification_98": [
+    {
+      "question_id": "GOLD-009",
+      "question": "Describe how to construct a regular polygon of a given side length AB using the semicircle method.",
+      "expected_ids": [
+        "KU-0012"
+      ],
+      "retrieved_top1": "KU-0014",
+      "rank_of_expected": 2,
+      "failure_category": "Sibling Procedure Confusion",
+      "explanation": "Closely related geometric construction variants (semicircle polygon vs general arc polygon, inscribed circle vs tangent circle)."
+    },
+    {
+      "question_id": "GOLD-013",
+      "question": "Explain the procedure to inscribe a regular polygon of n sides inside a given circle.",
+      "expected_ids": [
+        "KU-0016"
+      ],
+      "retrieved_top1": "KU-0015",
+      "rank_of_expected": 2,
+      "failure_category": "Sibling Procedure Confusion",
+      "explanation": "Closely related geometric construction variants (semicircle polygon vs general arc polygon, inscribed circle vs tangent circle)."
+    },
+    {
+      "question_id": "GOLD-047",
+      "question": "Explain the positions of front and top views relative to reference line XY for points in each of the four quadrants.",
+      "expected_ids": [
+        "KU-0073"
+      ],
+      "retrieved_top1": "KU-0080",
+      "rank_of_expected": 2,
+      "failure_category": "True Retrieval Ambiguity / Lexical Overlap",
+      "explanation": "Multiple KUs share dense lexical overlap across technical definitions."
+    },
+    {
+      "question_id": "GOLD-049",
+      "question": "What are the characteristics of the front view and top view of a straight line that is parallel to both HP and VP?",
+      "expected_ids": [
+        "KU-0075"
+      ],
+      "retrieved_top1": "KU-0079",
+      "rank_of_expected": 5,
+      "failure_category": "HP/VP Symmetric Orientation Collision",
+      "explanation": "Dense embedding vector overlaps with symmetric coordinate inversions (parallel to HP vs parallel to VP)."
+    },
+    {
+      "question_id": "GOLD-056",
+      "question": "Explain how to determine the Horizontal Trace (HT) and Vertical Trace (VT) from given front and top views of a line.",
+      "expected_ids": [
+        "KU-0083"
+      ],
+      "retrieved_top1": "KU-0082",
+      "rank_of_expected": 2,
+      "failure_category": "True Retrieval Ambiguity / Lexical Overlap",
+      "explanation": "Multiple KUs share dense lexical overlap across technical definitions."
+    },
+    {
+      "question_id": "GOLD-060",
+      "question": "Describe the front and top views of a plane lamina that is parallel to HP and perpendicular to VP.",
+      "expected_ids": [
+        "KU-0092"
+      ],
+      "retrieved_top1": "KU-0093",
+      "rank_of_expected": 2,
+      "failure_category": "HP/VP Symmetric Orientation Collision",
+      "explanation": "Dense embedding vector overlaps with symmetric coordinate inversions (parallel to HP vs parallel to VP)."
+    },
+    {
+      "question_id": "GOLD-061",
+      "question": "Describe the projections of a plane lamina that is parallel to VP and perpendicular to HP.",
+      "expected_ids": [
+        "KU-0093"
+      ],
+      "retrieved_top1": "KU-0095",
+      "rank_of_expected": 3,
+      "failure_category": "HP/VP Symmetric Orientation Collision",
+      "explanation": "Dense embedding vector overlaps with symmetric coordinate inversions (parallel to HP vs parallel to VP)."
+    },
+    {
+      "question_id": "GOLD-068",
+      "question": "What is the difference between a right regular prism and an oblique prism?",
+      "expected_ids": [
+        "KU-0026"
+      ],
+      "retrieved_top1": "KU-0129",
+      "rank_of_expected": 2,
+      "failure_category": "New-KU Semantic Density Competition (Definition vs Rich Development KU)",
+      "explanation": "Query asks for general solid definition/comparison; new Bhatt development KUs (KU-0129/KU-0130) rank higher due to rich geometry terminology."
+    },
+    {
+      "question_id": "GOLD-069",
+      "question": "Compare a right circular cylinder with a right circular cone in terms of geometry and generating elements.",
+      "expected_ids": [
+        "KU-0028"
+      ],
+      "retrieved_top1": "KU-0130",
+      "rank_of_expected": null,
+      "failure_category": "New-KU Semantic Density Competition (Definition vs Rich Development KU)",
+      "explanation": "Query asks for general solid definition/comparison; new Bhatt development KUs (KU-0129/KU-0130) rank higher due to rich geometry terminology."
+    },
+    {
+      "question_id": "GOLD-081",
+      "question": "Define Isometric Axes, Isometric Lines, and Non-Isometric Lines.",
+      "expected_ids": [
+        "KU-0116"
+      ],
+      "retrieved_top1": "KU-0123",
+      "rank_of_expected": 3,
+      "failure_category": "Overview vs Specific Scale Confusion",
+      "explanation": "Isometric scale construction (KU-0117) vs Isometric scale derivation (KU-0116)."
+    },
+    {
+      "question_id": "GOLD-082",
+      "question": "Describe the construction of an Isometric Scale using 30\u00b0 and 45\u00b0 construction lines.",
+      "expected_ids": [
+        "KU-0117"
+      ],
+      "retrieved_top1": "KU-0116",
+      "rank_of_expected": 2,
+      "failure_category": "Overview vs Specific Scale Confusion",
+      "explanation": "Isometric scale construction (KU-0117) vs Isometric scale derivation (KU-0116)."
+    }
+  ]
+}

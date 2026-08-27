@@ -1,0 +1,34 @@
+{
+  "total_questions_audited": 85,
+  "corrections_applied_count": 2,
+  "corrections": [
+    {
+      "question_id": "GOLD-042",
+      "question": "Explain how to construct the involute of a circle.",
+      "previous_expected_ids": [
+        "KU-0065"
+      ],
+      "new_expected_ids": [
+        "KU-0065",
+        "KU-0133"
+      ],
+      "reason": "KU-0133 is the source-grounded procedural construction of the involute of a circle from N.D. Bhatt, matching KU-0065 topic-for-topic.",
+      "evidence": "Both KU-0065 and KU-0133 describe constructing the circle involute via 12-part division and unwound circumference tangents.",
+      "decision": "EQUIVALENT_ACCEPTED"
+    },
+    {
+      "question_id": "GOLD-057",
+      "question": "How is the trapezoid method used to find the true length of a straight line?",
+      "previous_expected_ids": [
+        "KU-0085"
+      ],
+      "new_expected_ids": [
+        "KU-0085",
+        "KU-0137"
+      ],
+      "reason": "KU-0137 is the detailed procedural trapezoid method for true length from N.D. Bhatt, exactly fulfilling the question target.",
+      "evidence": "Both KU-0085 and KU-0137 describe constructing coordinate trapezoids on top and front view baselines to obtain true length.",
+      "decision": "EQUIVALENT_ACCEPTED"
+    }
+  ]
+}

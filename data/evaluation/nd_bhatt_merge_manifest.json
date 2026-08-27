@@ -1,0 +1,174 @@
+{
+  "merge_timestamp": "2026-08-26T21:10:00Z",
+  "baseline_ku_count": 128,
+  "new_kus_added_count": 13,
+  "enriched_kus_count": 8,
+  "total_final_ku_count": 141,
+  "new_kus": [
+    {
+      "id": "KU-0129",
+      "title": "Development of Prisms \u2014 Parallel-Line Method",
+      "module_id": "M5",
+      "topic_id": "M5-T02",
+      "source_citation": "ND_BHATT (NDB-CH15-SEC02-P366) p.366"
+    },
+    {
+      "id": "KU-0130",
+      "title": "Development of Cylinders \u2014 Parallel-Line Method",
+      "module_id": "M5",
+      "topic_id": "M5-T02",
+      "source_citation": "ND_BHATT (NDB-CH15-SEC02-P370) p.370"
+    },
+    {
+      "id": "KU-0131",
+      "title": "Development of Cones \u2014 Radial-Line Method",
+      "module_id": "M5",
+      "topic_id": "M5-T02",
+      "source_citation": "ND_BHATT (NDB-CH15-SEC02-P374) p.374"
+    },
+    {
+      "id": "KU-0132",
+      "title": "Development of Pyramids \u2014 Radial-Line Method",
+      "module_id": "M5",
+      "topic_id": "M5-T02",
+      "source_citation": "ND_BHATT (NDB-CH15-SEC02-P378) p.378"
+    },
+    {
+      "id": "KU-0133",
+      "title": "Involute of a Circle Construction",
+      "module_id": "M1",
+      "topic_id": "M1-T06",
+      "source_citation": "ND_BHATT (NDB-CH06-SEC03-P130) p.130"
+    },
+    {
+      "id": "KU-0134",
+      "title": "Involutes of Regular Polygons (Triangle, Square, Pentagon, Hexagon)",
+      "module_id": "M1",
+      "topic_id": "M1-T06",
+      "source_citation": "ND_BHATT (NDB-CH06-SEC03-P132) p.132"
+    },
+    {
+      "id": "KU-0135",
+      "title": "Epicycloid and Hypocycloid Construction",
+      "module_id": "M1",
+      "topic_id": "M1-T07",
+      "source_citation": "ND_BHATT (NDB-CH06-SEC02-P125) p.125"
+    },
+    {
+      "id": "KU-0136",
+      "title": "Helix on Cylindrical Surface and Pitch Definition",
+      "module_id": "M1",
+      "topic_id": "M1-T08",
+      "source_citation": "ND_BHATT (NDB-CH06-SEC04-P138) p.138"
+    },
+    {
+      "id": "KU-0137",
+      "title": "True Length and Inclinations of Line by Trapezoid Method",
+      "module_id": "M2",
+      "topic_id": "M2-T03",
+      "source_citation": "ND_BHATT (NDB-CH10-SEC08-P211) p.211"
+    },
+    {
+      "id": "KU-0138",
+      "title": "Double Auxiliary Plane Method for True Shape of Oblique Plane",
+      "module_id": "M3",
+      "topic_id": "M3-T02",
+      "source_citation": "ND_BHATT (NDB-CH11-SEC03-P261) p.261"
+    },
+    {
+      "id": "KU-0139",
+      "title": "Projections of Freely Suspended Solids",
+      "module_id": "M4",
+      "topic_id": "M4-T06",
+      "source_citation": "ND_BHATT (NDB-CH13-SEC03-P303) p.303"
+    },
+    {
+      "id": "KU-0140",
+      "title": "Surface Intersection of Interpenetrating Solids by Cutting-Plane Method",
+      "module_id": "M5",
+      "topic_id": "M5-T05",
+      "source_citation": "ND_BHATT (NDB-CH16-SEC02-P395) p.395"
+    },
+    {
+      "id": "KU-0141",
+      "title": "Procedure for Finding Missing Lines and Missing Views in Orthographic Projections",
+      "module_id": "M5",
+      "topic_id": "M5-T03",
+      "source_citation": "ND_BHATT (NDB-CH20-SEC02-P525) p.525"
+    }
+  ],
+  "enriched_kus": [
+    {
+      "ku_id": "KU-0108",
+      "title": "Section of a Regular Prism by Inclined Cutting Plane",
+      "file": "knowledge\\lecture11\\knowledge_units.jsonl",
+      "previous_content_summary": "Procedure for drawing the sectional top view and true shape of section of a regular prism cut by an inclined cutting plane intersecting its lateral vertical edges....",
+      "new_content_summary": "Procedure for drawing the sectional top view and true shape of section of a regular prism cut by an inclined cutting plane intersecting its lateral vertical edges. Cutting Plane Angle Criteria: Relative to cone base generator angle \u03b2 (where generator...",
+      "bhatt_source": "N.D. Bhatt Chapter 6, Section 6-1 (pp. 101-102) and Chapter 14, Section 14-4 (pp. 331-334, Problems 14-24 to 14-26)",
+      "reason_for_enrichment": "Provides explicit mathematical angle criteria under both base-angle and axis-angle conventions."
+    },
+    {
+      "ku_id": "KU-0116",
+      "title": "Isometric Axes, Lines, and Planes",
+      "file": "knowledge\\lecture15\\knowledge_units.jsonl",
+      "previous_content_summary": "Geometric construction and mathematical derivation of the Isometric Scale: true scale drawn at 45 degrees, isometric scale drawn at 30 degrees, with ratio Isometric Length / True Length = cos 45 / cos...",
+      "new_content_summary": "Geometric construction and mathematical derivation of the Isometric Scale: true scale drawn at 45 degrees, isometric scale drawn at 30 degrees, with ratio Isometric Length / True Length = cos 45 / cos 30 = sqrt(2/3) approx 0.8165 (82%). Trigonometric...",
+      "bhatt_source": "N.D. Bhatt Chapter 17, Section 17-2 to 17-3, pp. 418-420, FIG. 17-3",
+      "reason_for_enrichment": "Adds exact mathematical derivation for isometric scale."
+    },
+    {
+      "ku_id": "KU-0125",
+      "title": "Isometric Sections",
+      "file": "knowledge\\lecture15\\knowledge_units.jsonl",
+      "previous_content_summary": "An isometric section is drawn by taking full or half sectional cutting planes through an isometric drawing (typically along isometric planes) and hatching the cut surfaces with 60\u00b0 or 120\u00b0 lines to ex...",
+      "new_content_summary": "An isometric section is drawn by taking full or half sectional cutting planes through an isometric drawing (typically along isometric planes) and hatching the cut surfaces with 60\u00b0 or 120\u00b0 lines to expose internal geometric details. Classification of...",
+      "bhatt_source": "N.D. Bhatt Chapter 15, Section 15-1, pp. 352-353",
+      "reason_for_enrichment": "Restructures surface development overview into comprehensive 4-method taxonomy."
+    },
+    {
+      "ku_id": "KU-0001",
+      "title": "Point",
+      "file": "knowledge\\lecture2\\knowledge_units.jsonl",
+      "previous_content_summary": "A point is a theoretical location that has neither width, height, nor depth. It describes an exact location in space and is represented in technical drawing as a small cross made of dashes....",
+      "new_content_summary": "A point is a theoretical location that has neither width, height, nor depth. It describes an exact location in space and is represented in technical drawing as a small cross made of dashes. BIS SP:46 (2003) Table 3-1 standardizes line thickness group...",
+      "bhatt_source": "N.D. Bhatt Chapter 1, Section 1-10 (pp. 13-14) and Chapter 3, Section 3-1-1, Table 3-1 (pp. 35-36)",
+      "reason_for_enrichment": "Adds BIS SP:46 thickness ratio standard and practical pencil grade recommendations."
+    },
+    {
+      "ku_id": "KU-0052",
+      "title": "Full Size, Reducing, and Enlarging Scales",
+      "file": "knowledge\\lecture3\\knowledge_units.jsonl",
+      "previous_content_summary": "Drawings drawn with the same size as objects are full sized (1:1). Reducing scales represent objects smaller than actual size with ratio 1:Y where Y > 1 (e.g., 1:2, 1:5, 1:10, 1:50, 1:100). Enlarging ...",
+      "new_content_summary": "Drawings drawn with the same size as objects are full sized (1:1). Reducing scales represent objects smaller than actual size with ratio 1:Y where Y > 1 (e.g., 1:2, 1:5, 1:10, 1:50, 1:100). Enlarging scales represent small objects larger than actual ...",
+      "bhatt_source": "N.D. Bhatt Chapter 4, Section 4-4(2), pp. 55-57, FIG. 4-4",
+      "reason_for_enrichment": "Provides exact mathematical proof for diagonal sub-division."
+    },
+    {
+      "ku_id": "KU-0061",
+      "title": "Parabola Definition and Applications",
+      "file": "knowledge\\lecture3\\knowledge_units.jsonl",
+      "previous_content_summary": "A parabola is a conic curve formed by the locus of a point moving such that its distance from focus equals its distance from directrix (eccentricity e = 1). Parabolas are used in reflector design, sus...",
+      "new_content_summary": "A parabola is a conic curve formed by the locus of a point moving such that its distance from focus equals its distance from directrix (eccentricity e = 1). Parabolas are used in reflector design, suspension bridges, and projectile trajectories. Iden...",
+      "bhatt_source": "N.D. Bhatt Chapter 8, Section 8-8 to 8-10, pp. 173-177, FIG. 8-10 and FIG. 8-11",
+      "reason_for_enrichment": "Specifies exact title block projection symbol proportions."
+    },
+    {
+      "ku_id": "KU-0081",
+      "title": "Rotating Line Method for True Length and True Inclinations",
+      "file": "knowledge\\lecture6\\knowledge_units.jsonl",
+      "previous_content_summary": "Determination of True Length (TL) and true inclinations (theta to HP, phi to VP) of an inclined line AB using the Rotating Line Method, by rotating apparent views to horizontal locus lines and project...",
+      "new_content_summary": "Determination of True Length (TL) and true inclinations (theta to HP, phi to VP) of an inclined line AB using the Rotating Line Method, by rotating apparent views to horizontal locus lines and projecting to opposite views. Projection Invariants & Rot...",
+      "bhatt_source": "N.D. Bhatt Chapter 10, Section 10-6 to 10-8, pp. 206-212, FIG. 10-15 and FIG. 10-18",
+      "reason_for_enrichment": "Clarifies projection invariants preventing HP/VP orientation confusion."
+    },
+    {
+      "ku_id": "KU-0094",
+      "title": "Plane Perpendicular to Both HP and VP (Profile Plane Position)",
+      "file": "knowledge\\lecture8\\knowledge_units.jsonl",
+      "previous_content_summary": "When a plane lamina is perpendicular to both HP and VP: (1) Front view is a vertical line perpendicular to XY. (2) Top view is a vertical line perpendicular to XY. (3) Profile view (side view on PP) d...",
+      "new_content_summary": "When a plane lamina is perpendicular to both HP and VP: (1) Front view is a vertical line perpendicular to XY. (2) Top view is a vertical line perpendicular to XY. (3) Profile view (side view on PP) displays the True Shape of the lamina. Traces of Ob...",
+      "bhatt_source": "N.D. Bhatt Chapter 12, Section 12-2 to 12-5, pp. 258-261, Art. 12-3",
+      "reason_for_enrichment": "Adds explicit trace rules for planes in Module 3."
+    }
+  ]
+}

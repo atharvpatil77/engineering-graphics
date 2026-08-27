@@ -1,0 +1,35 @@
+{
+  "validation_passed": true,
+  "total_knowledge_units": 141,
+  "expected_count": 141,
+  "files_checked_count": 8,
+  "files_checked": [
+    "data\\knowledge\\lecture10\\knowledge_units.jsonl",
+    "data\\knowledge\\lecture11\\knowledge_units.jsonl",
+    "data\\knowledge\\lecture15\\knowledge_units.jsonl",
+    "data\\knowledge\\lecture2\\knowledge_units.jsonl",
+    "data\\knowledge\\lecture3\\knowledge_units.jsonl",
+    "data\\knowledge\\lecture6\\knowledge_units.jsonl",
+    "data\\knowledge\\lecture8\\knowledge_units.jsonl",
+    "data\\knowledge\\nd_bhatt\\knowledge_units.jsonl"
+  ],
+  "error_count": 0,
+  "errors": [],
+  "distribution_by_module": {
+    "M4": 28,
+    "M5": 32,
+    "M1": 47,
+    "M2": 21,
+    "M3": 13
+  },
+  "distribution_by_type": {
+    "definition": 26,
+    "concept": 48,
+    "procedure": 62,
+    "problem": 5
+  },
+  "distribution_by_source": {
+    "S3-B": 128,
+    "ND_BHATT": 13
+  }
+}
