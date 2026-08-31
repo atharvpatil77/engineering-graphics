@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Workstation — Engineering Graphics AI</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+</head>
+<body style="height: 100vh; overflow: hidden; display: flex; flex-direction: column;">
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="/" class="brand-link">
+        <div class="brand-mark">
+          <span>EG</span>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">ENGINEERING GRAPHICS AI</span>
+          <span class="brand-tag">STATUS: ONLINE // EG-AI CORE</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="/" class="nav-link">Home</a></li>
+        <li><a href="/chat" class="nav-link active">AI Workstation</a></li>
+        <li><a href="/architecture" class="nav-link">System Architecture</a></li>
+      </ul>
+
+      <div class="nav-status-badge">
+        <div class="status-dot"></div>
+        <span>RETRIEVAL ACTIVE</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Workstation Chat Layout -->
+  <main class="chat-layout">
+    <div class="chat-container">
+      
+      <!-- Technical HUD Topbar -->
+      <div class="chat-hud">
+        <div class="hud-left">
+          <div class="hud-item">SUBSYSTEM: <span>EG-AI CORE v1.0</span></div>
+          <div class="hud-item">KNOWLEDGE CORPUS: <span>141 KUs LOADED</span></div>
+          <div class="hud-item">PRECISION: <span>HP/VP ORIENTATION ACTIVE</span></div>
+        </div>
+        <div class="hud-actions">
+          <button id="clear-chat-btn" class="hud-btn" title="Reset session">[ CLEAR CONVERSATION ]</button>
+        </div>
+      </div>
+
+      <!-- Messages Scroll Area -->
+      <div id="messages-container" class="messages-scroll">
+        
+        <!-- Welcome Screen (Shown initially) -->
+        <div id="chat-welcome" class="chat-welcome">
+          <div class="welcome-icon-frame">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00f0ff" stroke-width="2">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+              <line x1="12" y1="22.08" x2="12" y2="12"/>
+            </svg>
+          </div>
+          <h2 class="welcome-title">ENGINEERING GRAPHICS AI</h2>
+          <p class="welcome-subtitle">How can I help you with technical drawing &amp; geometric construction?</p>
+
+          <div class="prompt-chips-grid">
+            <button class="prompt-chip" data-prompt="What is an isometric scale and how is its ratio derived?">
+              <span>What is an isometric scale?</span>
+              <span style="color: var(--cyan);">→</span>
+            </button>
+            <button class="prompt-chip" data-prompt="Explain the projection of a straight line inclined to both HP and VP.">
+              <span>Explain projection of a line</span>
+              <span style="color: var(--cyan);">→</span>
+            </button>
+            <button class="prompt-chip" data-prompt="What is a cycloid and how is it constructed?">
+              <span>What is a cycloid?</span>
+              <span style="color: var(--cyan);">→</span>
+            </button>
+            <button class="prompt-chip" data-prompt="Describe how to construct a regular polygon of a given side length AB using the semicircle method.">
+              <span>Explain the semicircle method</span>
+              <span style="color: var(--cyan);">→</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Chat Input Area -->
+      <div class="chat-input-wrapper">
+        <form id="chat-form" class="input-cad-frame">
+          <textarea 
+            id="chat-input" 
+            class="chat-textarea" 
+            placeholder="Ask an Engineering Graphics question... (e.g. projection of planes, cycloid construction, diagonal scales)"
+            rows="1"
+            required
+          ></textarea>
+          <button id="send-btn" type="submit" class="send-btn">
+            <span>SEND</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          </button>
+        </form>
+
+        <div class="input-footer-legend">
+          <span>ENTER ↵ TO SEND &nbsp;•&nbsp; SHIFT + ENTER FOR NEW LINE</span>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="/static/js/app.js"></script>
+  <!-- KaTeX math rendering (loaded after app.js so renderMathInElement is available to app.js) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    crossorigin="anonymous"
+    onload="window._katexReady = true; if (window._katexQueue) { window._katexQueue.forEach(el => renderMathInElement(el, window._katexOpts)); window._katexQueue = []; }">
+  </script>
+</body>
+</html>
