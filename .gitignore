@@ -19,3 +19,16 @@ knowledge_base/*
 experiments/**/runs/
 
 .pytest_tmp/
+# Generated evaluation artifacts
+data/evaluation/*_cache.json
+data/evaluation/task*_*.json
+data/evaluation/task*_*.md
+data/evaluation/raw_*.json
+data/evaluation/retrieval_eval_*.json
+data/evaluation/nd_bhatt_retrieval_eval_comparison.json
+# Generated audit/processing artifacts
+data/processed/nd_bhatt_audit/
+# Local source files not required in deployment
+data/sources/
+# Baseline backups
+data/backup_baseline_128ku/

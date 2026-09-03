@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Engineering Graphics AI (EG-AI) — Precision Technical Drawing Intelligence</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="/" class="brand-link">
+        <div class="brand-mark">
+          <span>EG</span>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">ENGINEERING GRAPHICS AI</span>
+          <span class="brand-tag">SYSTEM // CAD-ASSIST CORE</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="/" class="nav-link active">Home</a></li>
+        <li><a href="/chat" class="nav-link">AI Workstation</a></li>
+        <li><a href="/architecture" class="nav-link">System Architecture</a></li>
+      </ul>
+
+      <div class="nav-status-badge">
+        <div class="status-dot"></div>
+        <span>KNOWLEDGE SYSTEM ONLINE</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main class="container">
+    <section class="hero-section">
+      <div class="hero-content">
+        <div class="hero-meta">PRECISION DRAFTING &amp; GEOMETRIC INTELLIGENCE</div>
+        <h1 class="hero-title">
+          ENGINEERING<br>
+          <span>GRAPHICS AI</span>
+        </h1>
+        <p class="hero-subtitle">Your intelligent assistant for Engineering Graphics.</p>
+        <p class="hero-description">
+          Ask questions about projections, sections, development, isometric drawing, engineering curves and construction methods. Powered by a verified 141-KU knowledge corpus and precision spatial orientation algorithms.
+        </p>
+
+        <div class="hero-actions">
+          <a href="/chat" class="btn btn-primary">
+            <span>[ START EXPLORING ]</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="/architecture" class="btn btn-secondary">
+            <span>[ SYSTEM ARCHITECTURE ]</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero Original SVG Technical CAD Visual -->
+      <div class="hero-visual-wrapper">
+        <div class="hero-svg-frame cad-bracket-box">
+          <svg class="hero-svg" viewBox="0 0 500 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <!-- Glowing Gradients -->
+              <linearGradient id="cyanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.8"/>
+                <stop offset="100%" stop-color="#0284c7" stop-opacity="0.2"/>
+              </linearGradient>
+              <linearGradient id="vpGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.12"/>
+                <stop offset="100%" stop-color="#0284c7" stop-opacity="0.02"/>
+              </linearGradient>
+              <linearGradient id="hpGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0284c7" stop-opacity="0.15"/>
+                <stop offset="100%" stop-color="#00f0ff" stop-opacity="0.04"/>
+              </linearGradient>
+              <!-- Arrow Marker -->
+              <marker id="dimArrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                <path d="M0,0 L6,3 L0,6 Z" fill="#00f0ff" />
+              </marker>
+              <marker id="dimArrowStart" markerWidth="6" markerHeight="6" refX="1" refY="3" orient="auto">
+                <path d="M6,0 L0,3 L6,6 Z" fill="#00f0ff" />
+              </marker>
+            </defs>
+
+            <!-- Coordinate Axes (XYZ) -->
+            <line x1="60" y1="220" x2="440" y2="220" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="8 4" opacity="0.6"/>
+            <line x1="250" y1="50" x2="250" y2="390" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="8 4" opacity="0.6"/>
+
+            <!-- Reference Ground Line (XY) -->
+            <line x1="40" y1="220" x2="460" y2="220" stroke="#00f0ff" stroke-width="2" />
+            <text x="45" y="212" fill="#00f0ff" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="bold">X</text>
+            <text x="445" y="212" fill="#00f0ff" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="bold">Y</text>
+
+            <!-- Vertical Plane (VP) Frame -->
+            <polygon points="90,60 410,60 410,220 90,220" fill="url(#vpGrad)" stroke="rgba(0, 240, 255, 0.3)" stroke-width="1"/>
+            <text x="105" y="85" fill="rgba(0, 240, 255, 0.8)" font-family="'JetBrains Mono', monospace" font-size="11" letter-spacing="1">VERTICAL PLANE (V.P.) [FRONT VIEW]</text>
+
+            <!-- Horizontal Plane (HP) Frame -->
+            <polygon points="90,220 410,220 370,370 50,370" fill="url(#hpGrad)" stroke="rgba(0, 240, 255, 0.3)" stroke-width="1"/>
+            <text x="75" y="355" fill="rgba(0, 240, 255, 0.8)" font-family="'JetBrains Mono', monospace" font-size="11" letter-spacing="1">HORIZONTAL PLANE (H.P.) [TOP VIEW]</text>
+
+            <!-- Isometric 3D Solid (Prism / Cube Projection) -->
+            <!-- Front View Projection in VP -->
+            <rect x="180" y="90" width="140" height="90" fill="rgba(0, 240, 255, 0.08)" stroke="#00f0ff" stroke-width="1.8"/>
+            <text x="185" y="106" fill="#00f0ff" font-family="'JetBrains Mono', monospace" font-size="10">a' b' (FRONT)</text>
+
+            <!-- True Length Line Inclination (θ = 30°) in VP -->
+            <line x1="180" y1="180" x2="320" y2="100" stroke="#f59e0b" stroke-width="2"/>
+            <text x="260" y="130" fill="#f59e0b" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="bold">T.L. = 80mm [θ=30°]</text>
+
+            <!-- Projectors (Vertical dashed lines connecting VP and HP) -->
+            <line x1="180" y1="180" x2="180" y2="250" stroke="rgba(0, 240, 255, 0.5)" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="320" y1="180" x2="320" y2="330" stroke="rgba(0, 240, 255, 0.5)" stroke-width="1" stroke-dasharray="3 3"/>
+
+            <!-- Top View Projection in HP -->
+            <polygon points="180,250 320,250 300,330 160,330" fill="rgba(2, 132, 199, 0.15)" stroke="#00f0ff" stroke-width="1.8"/>
+            <text x="175" y="270" fill="#00f0ff" font-family="'JetBrains Mono', monospace" font-size="10">a b (TOP VIEW)</text>
+
+            <!-- Geometric Construction Arc (Involute / Tangency Arc) -->
+            <path d="M 180,250 A 70,70 0 0,1 320,250" fill="none" stroke="rgba(0, 240, 255, 0.4)" stroke-width="1" stroke-dasharray="4 2"/>
+
+            <!-- Technical Dimension Lines -->
+            <line x1="340" y1="90" x2="340" y2="180" stroke="#00f0ff" stroke-width="1" marker-start="url(#dimArrowStart)" marker-end="url(#dimArrow)"/>
+            <text x="348" y="140" fill="#00f0ff" font-family="'JetBrains Mono', monospace" font-size="9">h = 50</text>
+
+            <!-- Floating Technical Labels / Badges -->
+            <g transform="translate(330, 290)">
+              <rect width="130" height="22" rx="2" fill="rgba(6, 9, 17, 0.9)" stroke="#00f0ff" stroke-width="1"/>
+              <text x="8" y="15" fill="#00f0ff" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="bold">ISOMETRIC 30° // BIS</text>
+            </g>
+
+            <g transform="translate(100, 195)">
+              <rect width="110" height="20" rx="2" fill="rgba(6, 9, 17, 0.9)" stroke="#0284c7" stroke-width="1"/>
+              <text x="8" y="14" fill="#0284c7" font-family="'JetBrains Mono', monospace" font-size="9">1ST ANGLE PROJ</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats & Capabilities Strip -->
+    <section class="stats-strip cad-bracket-box">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span class="stat-label">Knowledge Corpus</span>
+          <span class="stat-value">141 KnowledgeUnits</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Retrieval Architecture</span>
+          <span class="stat-value">Hybrid + CrossEncoder</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Precision Inversion Filter</span>
+          <span class="stat-value">HP / VP Plane Locked</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Drafting Standards</span>
+          <span class="stat-value">BIS SP-46 / ISO</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Topic Cards Section -->
+    <section class="topics-section">
+      <div class="section-header">
+        <div>
+          <div class="section-tag">// KNOWLEDGE DOMAINS</div>
+          <h2 class="section-title">Explore Engineering Graphics</h2>
+        </div>
+        <a href="/chat" class="btn btn-secondary btn-sm">[ LAUNCH WORKSTATION ]</a>
+      </div>
+
+      <div class="topics-grid">
+        <!-- 01 Projections -->
+        <div class="topic-card" data-prompt="Explain the projection of a straight line inclined to both HP and VP.">
+          <div class="topic-header">
+            <span class="topic-num">01 — PROJECTIONS</span>
+            <div class="topic-icon-mark"></div>
+          </div>
+          <h3 class="topic-title">Orthographic Projections</h3>
+          <div class="topic-subtitle">Points • Lines • Planes • Solids</div>
+          <p class="topic-desc">
+            1st &amp; 3rd angle projection, true length determination, plane lamina inclinations (θ, φ), apparent angles, traces (HT/VT), and polyhedra positions.
+          </p>
+          <a href="/chat?q=Explain%20the%20projection%20of%20a%20straight%20line%20inclined%20to%20both%20HP%20and%20VP." class="topic-action-btn">
+            <span>Explore Projections</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <!-- 02 Isometric -->
+        <div class="topic-card" data-prompt="What is an isometric scale and how is its ratio derived?">
+          <div class="topic-header">
+            <span class="topic-num">02 — ISOMETRIC</span>
+            <div class="topic-icon-mark"></div>
+          </div>
+          <h3 class="topic-title">Isometric Drawing</h3>
+          <div class="topic-subtitle">Isometric Projection • Isometric Scale</div>
+          <p class="topic-desc">
+            Isometric axes (120° apart), construction of isometric scale (0.816 ratio), isometric projection of spheres, cylinders, truncated pyramids, and composite solids.
+          </p>
+          <a href="/chat?q=What%20is%20an%20isometric%20scale%20and%20how%20is%20its%20ratio%20derived%3F" class="topic-action-btn">
+            <span>Explore Isometric</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <!-- 03 Engineering Curves -->
+        <div class="topic-card" data-prompt="What is a cycloid and how is it constructed?">
+          <div class="topic-header">
+            <span class="topic-num">03 — CURVES</span>
+            <div class="topic-icon-mark"></div>
+          </div>
+          <h3 class="topic-title">Engineering Curves</h3>
+          <div class="topic-subtitle">Cycloid • Involute • Parabola • Ellipse</div>
+          <p class="topic-desc">
+            Conic sections (eccentricity e &lt; 1, e = 1, e &gt; 1), cycloids, epicycloids, hypocycloids, involutes of polygons &amp; circles, and drawing tangents &amp; normals.
+          </p>
+          <a href="/chat?q=What%20is%20a%20cycloid%20and%20how%20is%20it%20constructed%3F" class="topic-action-btn">
+            <span>Explore Curves</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <!-- 04 Sections -->
+        <div class="topic-card" data-prompt="Explain the auxiliary plane procedure for determining the true shape of a section.">
+          <div class="topic-header">
+            <span class="topic-num">04 — SECTIONS</span>
+            <div class="topic-icon-mark"></div>
+          </div>
+          <h3 class="topic-title">Sections of Solids</h3>
+          <div class="topic-subtitle">Sections of Solids • Sectional Views</div>
+          <p class="topic-desc">
+            Cutting planes (AIP, AVP), sectional front and top views, true shape determination via auxiliary projection planes, and BIS 45° hatching conventions.
+          </p>
+          <a href="/chat?q=Explain%20the%20auxiliary%20plane%20procedure%20for%20determining%20the%20true%20shape%20of%20a%20section." class="topic-action-btn">
+            <span>Explore Sections</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <!-- 05 Development -->
+        <div class="topic-card" data-prompt="Explain the radial-line development method for a right circular cone.">
+          <div class="topic-header">
+            <span class="topic-num">05 — DEVELOPMENT</span>
+            <div class="topic-icon-mark"></div>
+          </div>
+          <h3 class="topic-title">Development of Surfaces</h3>
+          <div class="topic-subtitle">Parallel-Line • Radial-Line • Triangulation</div>
+          <p class="topic-desc">
+            Unfolding lateral surfaces of prisms, cylinders, pyramids, cones, truncated solids, and sheet-metal transition pieces with precision stretch-out lengths.
+          </p>
+          <a href="/chat?q=Explain%20the%20radial-line%20development%20method%20for%20a%20right%20circular%20cone." class="topic-action-btn">
+            <span>Explore Development</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <!-- 06 Construction -->
+        <div class="topic-card" data-prompt="Describe how to construct a regular polygon of a given side length AB using the semicircle method.">
+          <div class="topic-header">
+            <span class="topic-num">06 — CONSTRUCTION</span>
+            <div class="topic-icon-mark"></div>
+          </div>
+          <h3 class="topic-title">Geometric Procedures</h3>
+          <div class="topic-subtitle">Step-by-Step Construction Methods</div>
+          <p class="topic-desc">
+            Dividing lines into proportional parts, circle/arc tangencies, inscribing regular polygons inside circles, semicircle polygon method, and diagonal scales.
+          </p>
+          <a href="/chat?q=Describe%20how%20to%20construct%20a%20regular%20polygon%20of%20a%20given%20side%20length%20AB%20using%20the%20semicircle%20method." class="topic-action-btn">
+            <span>Explore Construction</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>ENGINEERING GRAPHICS AI (EG-AI) • RESEARCH EDITION</div>
+      <div>
+        <a href="/architecture">System Architecture</a> &nbsp;•&nbsp;
+        <a href="/chat">AI Workstation</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

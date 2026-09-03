@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System Architecture — Engineering Graphics AI</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="/" class="brand-link">
+        <div class="brand-mark">
+          <span>EG</span>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">ENGINEERING GRAPHICS AI</span>
+          <span class="brand-tag">SYSTEM ARCHITECTURE // RAG PIPELINE</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="/" class="nav-link">Home</a></li>
+        <li><a href="/chat" class="nav-link">AI Workstation</a></li>
+        <li><a href="/architecture" class="nav-link active">System Architecture</a></li>
+      </ul>
+
+      <div class="nav-status-badge">
+        <div class="status-dot"></div>
+        <span>ARCH v1.0 VERIFIED</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="arch-hero">
+      <div class="section-tag">// RAG PIPELINE SPECIFICATION</div>
+      <h1 class="section-title">End-to-End System Architecture</h1>
+      <p style="color: var(--text-secondary); max-width: 600px; margin: 12px auto 0; font-size: 0.95rem;">
+        A high-precision, 9-stage grounded retrieval and generation architecture designed specifically for technical drawing and spatial geometry.
+      </p>
+    </section>
+
+    <!-- Engineering Block Diagram -->
+    <div class="arch-pipeline">
+
+      <!-- Stage 01 -->
+      <div class="pipeline-node cad-bracket-box">
+        <div class="node-header">
+          <span class="node-step">STAGE 01 // INPUT</span>
+          <span class="hud-item">UNTRUSTED ISOLATION</span>
+        </div>
+        <h3 class="node-title">User Question</h3>
+        <p class="node-desc">
+          Natural language engineering question entered by student or faculty (e.g. projections, conics, scales, sections, or developments).
+        </p>
+      </div>
+
+      <div class="pipeline-connector"></div>
+
+      <!-- Stage 02 -->
+      <div class="pipeline-node cad-bracket-box">
+        <div class="node-header">
+          <span class="node-step">STAGE 02 // PREPROCESSING</span>
+          <span class="hud-item">TAXONOMY &amp; INTENT</span>
+        </div>
+        <h3 class="node-title">Query Processing</h3>
+        <p class="node-desc">
+          Domain verification, intent classification (definition, procedural construction, calculation), and extraction of explicit plane spatial relationships (HP vs VP).
+        </p>
+      </div>
+
+      <div class="pipeline-connector"></div>
+
+      <!-- Stage 03 -->
+      <div class="pipeline-node cad-bracket-box">
+        <div class="node-header">
+          <span class="node-step">STAGE 03 // FIRST-STAGE RETRIEVAL</span>
+          <span class="hud-item">COSINE SIMILARITY</span>
+        </div>
+        <h3 class="node-title">Dense Vector Retrieval</h3>
+        <p class="node-desc">
+          384-dimensional dense semantic embedding search using Sentence-Transformers (<code style="color: var(--cyan);">all-MiniLM-L6-v2</code>) yielding Top-15 candidate KnowledgeUnits.
+        </p>
+      </div>
+
+      <div class="pipeline-connector"></div>
+
+      <!-- Stage 04 -->
+      <div class="pipeline-node cad-bracket-box">
+        <div class="node-header">
+          <span class="node-step">STAGE 04 // HYBRID RESCORING</span>
+          <span class="hud-item">LEXICAL PROVENANCE</span>
+        </div>
+        <h3 class="node-title">Hybrid Retrieval</h3>
+        <p class="node-desc">
+          Combines dense vector similarity with exact technical phrase boost and title-word overlap weighting (<code style="color: var(--cyan);">alpha = 0.18</code>) to preserve terminology.
+        </p>
+      </div>
+
+      <div class="pipeline-connector"></div>
+
+      <!-- Stage 05 -->
+      <div class="pipeline-node cad-bracket-box">
+        <div class="node-header">
+          <span class="node-step">STAGE 05 // NEURAL RERANKING</span>
+          <span class="hud-item">CROSS-ATTENTION</span>
+        </div>
+        <h3 class="node-title">Cross-Encoder Reranking</h3>
+        <p class="node-desc">
+          Deep neural cross-attention reranker (<code style="color: var(--cyan);">ms-marco-MiniLM-L-6-v2</code>) scores question-passage pairs jointly to eliminate false positive nearest neighbors.
+        </p>
+      </div>
+
+      <div class="pipeline-connector"></div>
+
+      <!-- Stage 06 -->
+      <div class="pipeline-node cad-bracket-box">
+        <div class="node-header">
+          <span class="node-step">STAGE 06 // SPATIAL CONSTRAINTS</span>
+          <span class="hud-item">INVERSION LOCK</span>
+        </div>
+        <h3 class="node-title">Precision Signals (HP / VP Disambiguation)</h3>
+        <p class="node-desc">
+          Deterministic spatial relation validator detects plane orientation (parallel vs perpendicular) to prevent symmetric projection inversions (e.g. ∥ HP, ⊥ VP vs ∥ VP, ⊥ HP).
+        </p>
+      </div>
+
+      <div class="pipeline-connector"></div>
+
+      <!-- Stage 07 -->
+      <div class="pipeline-node cad-bracket-box">
+        <div class="node-header">
+          <span class="node-step">STAGE 07 // CONTEXT ASSEMBLY</span>
+          <span class="hud-item">141 KNOWLEDGE UNITS</span>
+        </div>
+        <h3 class="node-title">Relevant Engineering Knowledge Context</h3>
+        <p class="node-desc">
+          Top-5 verified KnowledgeUnits formatted into structured Markdown context with key concepts, procedural steps, common mistakes, and BIS SP-46 provenance.
+        </p>
+      </div>
+
+      <div class="pipeline-connector"></div>
+
+      <!-- Stage 08 -->
+      <div class="pipeline-node cad-bracket-box">
+        <div class="node-header">
+          <span class="node-step">STAGE 08 // GROUNDED SYNTHESIS</span>
+          <span class="hud-item">HALLUCINATION GUARD</span>
+        </div>
+        <h3 class="node-title">LLM Generation</h3>
+        <p class="node-desc">
+          Configured generative AI model (Gemini) generates response under strict prompt constraints: answers only from supplied context, preserving sequence order without inventing facts.
+        </p>
+      </div>
+
+      <div class="pipeline-connector"></div>
+
+      <!-- Stage 09 -->
+      <div class="pipeline-node cad-bracket-box" style="border-color: var(--cyan); box-shadow: 0 0 30px rgba(0, 240, 255, 0.2);">
+        <div class="node-header">
+          <span class="node-step" style="color: #10b981;">STAGE 09 // OUTPUT</span>
+          <span class="hud-item" style="color: #10b981;">VERIFIED ANSWER</span>
+        </div>
+        <h3 class="node-title" style="color: var(--cyan);">Engineering Graphics Answer</h3>
+        <p class="node-desc">
+          Polished technical answer rendered with structured step-by-step CAD procedures, geometric definitions, mathematical equations, and source citations.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Back to Chat CTA -->
+    <div style="text-align: center; margin-bottom: 80px;">
+      <a href="/chat" class="btn btn-primary" style="padding: 14px 32px; font-size: 0.9rem;">
+        <span>[ OPEN AI WORKSTATION ]</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>ENGINEERING GRAPHICS AI (EG-AI) • RESEARCH EDITION</div>
+      <div>
+        <a href="/">Home</a> &nbsp;•&nbsp;
+        <a href="/chat">AI Workstation</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
