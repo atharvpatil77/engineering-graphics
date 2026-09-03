@@ -12,3 +12,8 @@ dependencies = ["pydantic>=2.8,<3.0", "pydantic-settings>=2.4,<3.0", "python-dot
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
+
+[tool.setuptools]
+package-dir = {"": "src"}
+[tool.setuptools.packages.find]
+where = ["src"]
