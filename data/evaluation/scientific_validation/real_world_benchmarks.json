@@ -1,0 +1,1705 @@
+{
+  "git_commit": "bdf9817",
+  "timestamp_utc": "2026-12-27T08:39:57Z",
+  "total_benchmark_runtime_s": 147.51,
+  "peak_python_traced_mb": 410.22,
+  "rag_98_benchmark": {
+    "corpus_units": 141,
+    "gold_questions": 98,
+    "lexical": {
+      "n": 98,
+      "recall@1": 0.6633,
+      "recall@3": 0.8571,
+      "recall@5": 0.9082,
+      "mrr": 0.7622,
+      "ndcg@5": 0.7886,
+      "total_ms": 852.3,
+      "mean_ms_per_query": 8.7
+    },
+    "dense_minilm": {
+      "n": 98,
+      "recall@1": 0.8367,
+      "recall@3": 0.9694,
+      "recall@5": 0.9796,
+      "mrr": 0.8971,
+      "ndcg@5": 0.9181,
+      "cold_load_plus_first_query_ms": 4149.46,
+      "total_ms": 2243.32,
+      "mean_ms_per_query": 22.89
+    },
+    "hybrid_precision": {
+      "n": 98,
+      "recall@1": 0.9082,
+      "recall@3": 0.9898,
+      "recall@5": 1.0,
+      "mrr": 0.9442,
+      "ndcg@5": 0.9583,
+      "total_ms": 2789.65,
+      "mean_ms_per_query": 28.47
+    },
+    "hybrid_plus_crossencoder": {
+      "n": 98,
+      "recall@1": 0.898,
+      "recall@3": 0.9796,
+      "recall@5": 0.9898,
+      "mrr": 0.9374,
+      "ndcg@5": 0.9478,
+      "cold_load_plus_first_query_ms": 5143.3,
+      "total_ms": 64502.68,
+      "mean_ms_per_query": 658.19
+    }
+  },
+  "eccv_2026_real_cad_benchmark": {
+    "dataset_name": "eccv2026_cad_challenge_pilot_24",
+    "total_pairs": 24,
+    "split_leakage_errors": [],
+    "parser_stats": {
+      "dxf_parsed_ok": 24,
+      "dxf_mean_ms": 151.07,
+      "dxf_max_ms": 1712.99,
+      "step_indexed_ok": 24,
+      "step_mean_ms": 43.79,
+      "step_max_ms": 134.98
+    },
+    "dxf_feature_summary": {
+      "total_circles": 72,
+      "total_arcs": 307,
+      "total_lines": 2552,
+      "total_dimensions": 0,
+      "units_distribution": {
+        "MILLIMETERS": 24
+      }
+    },
+    "step_feature_summary": {
+      "total_cylinders": 544,
+      "total_circular_edges": 1012,
+      "total_planar_faces": 638,
+      "units_distribution": {
+        "MILLIMETERS": 24
+      }
+    },
+    "split_ablation_metrics": {
+      "dev": {
+        "count_baseline": {
+          "n_total": 12,
+          "n_genuine": 8,
+          "n_negative": 4,
+          "confusion_matrix": {
+            "genuine_as_MATCH": 0,
+            "genuine_as_MISMATCH": 8,
+            "genuine_as_UNDETERMINED": 0,
+            "negative_as_MATCH": 0,
+            "negative_as_MISMATCH": 4,
+            "negative_as_UNDETERMINED": 0
+          },
+          "decisive_coverage_genuine": 1.0,
+          "decisive_coverage_ci95": [
+            0.6756,
+            1.0
+          ],
+          "match_precision": 0.0,
+          "match_recall": 0.0,
+          "match_f1": 0.0,
+          "accuracy_among_decisive": 0.3333,
+          "abstention_rate_overall": 0.0,
+          "false_alarm_rate_genuine": 1.0,
+          "false_acceptance_rate_negative": 0.0,
+          "mismatch_detection_rate_negative": 1.0,
+          "runtime_ms_total": 0.722
+        },
+        "conservative": {
+          "n_total": 12,
+          "n_genuine": 8,
+          "n_negative": 4,
+          "confusion_matrix": {
+            "genuine_as_MATCH": 0,
+            "genuine_as_MISMATCH": 8,
+            "genuine_as_UNDETERMINED": 0,
+            "negative_as_MATCH": 0,
+            "negative_as_MISMATCH": 4,
+            "negative_as_UNDETERMINED": 0
+          },
+          "decisive_coverage_genuine": 1.0,
+          "decisive_coverage_ci95": [
+            0.6756,
+            1.0
+          ],
+          "match_precision": 0.0,
+          "match_recall": 0.0,
+          "match_f1": 0.0,
+          "accuracy_among_decisive": 0.3333,
+          "abstention_rate_overall": 0.0,
+          "false_alarm_rate_genuine": 1.0,
+          "false_acceptance_rate_negative": 0.0,
+          "mismatch_detection_rate_negative": 1.0,
+          "runtime_ms_total": 14.77
+        },
+        "strong_feature": {
+          "n_total": 12,
+          "n_genuine": 8,
+          "n_negative": 4,
+          "confusion_matrix": {
+            "genuine_as_MATCH": 0,
+            "genuine_as_MISMATCH": 8,
+            "genuine_as_UNDETERMINED": 0,
+            "negative_as_MATCH": 0,
+            "negative_as_MISMATCH": 4,
+            "negative_as_UNDETERMINED": 0
+          },
+          "decisive_coverage_genuine": 1.0,
+          "decisive_coverage_ci95": [
+            0.6756,
+            1.0
+          ],
+          "match_precision": 0.0,
+          "match_recall": 0.0,
+          "match_f1": 0.0,
+          "accuracy_among_decisive": 0.3333,
+          "abstention_rate_overall": 0.0,
+          "false_alarm_rate_genuine": 1.0,
+          "false_acceptance_rate_negative": 0.0,
+          "mismatch_detection_rate_negative": 1.0,
+          "runtime_ms_total": 12.775
+        },
+        "lateral_cylinder": {
+          "n_total": 12,
+          "n_genuine": 8,
+          "n_negative": 4,
+          "confusion_matrix": {
+            "genuine_as_MATCH": 0,
+            "genuine_as_MISMATCH": 8,
+            "genuine_as_UNDETERMINED": 0,
+            "negative_as_MATCH": 0,
+            "negative_as_MISMATCH": 4,
+            "negative_as_UNDETERMINED": 0
+          },
+          "decisive_coverage_genuine": 1.0,
+          "decisive_coverage_ci95": [
+            0.6756,
+            1.0
+          ],
+          "match_precision": 0.0,
+          "match_recall": 0.0,
+          "match_f1": 0.0,
+          "accuracy_among_decisive": 0.3333,
+          "abstention_rate_overall": 0.0,
+          "false_alarm_rate_genuine": 1.0,
+          "false_acceptance_rate_negative": 0.0,
+          "mismatch_detection_rate_negative": 1.0,
+          "runtime_ms_total": 9569.112
+        },
+        "spatial_orientation": {
+          "n_total": 12,
+          "n_genuine": 8,
+          "n_negative": 4,
+          "confusion_matrix": {
+            "genuine_as_MATCH": 0,
+            "genuine_as_MISMATCH": 8,
+            "genuine_as_UNDETERMINED": 0,
+            "negative_as_MATCH": 0,
+            "negative_as_MISMATCH": 4,
+            "negative_as_UNDETERMINED": 0
+          },
+          "decisive_coverage_genuine": 1.0,
+          "decisive_coverage_ci95": [
+            0.6756,
+            1.0
+          ],
+          "match_precision": 0.0,
+          "match_recall": 0.0,
+          "match_f1": 0.0,
+          "accuracy_among_decisive": 0.3333,
+          "abstention_rate_overall": 0.0,
+          "false_alarm_rate_genuine": 1.0,
+          "false_acceptance_rate_negative": 0.0,
+          "mismatch_detection_rate_negative": 1.0,
+          "runtime_ms_total": 9463.616
+        }
+      },
+      "test_fresh": {
+        "count_baseline": {
+          "n_total": 24,
+          "n_genuine": 16,
+          "n_negative": 8,
+          "confusion_matrix": {
+            "genuine_as_MATCH": 0,
+            "genuine_as_MISMATCH": 14,
+            "genuine_as_UNDETERMINED": 2,
+            "negative_as_MATCH": 0,
+            "negative_as_MISMATCH": 7,
+            "negative_as_UNDETERMINED": 1
+          },
+          "decisive_coverage_genuine": 0.875,
+          "decisive_coverage_ci95": [
+            0.6398,
+            0.965
+          ],
+          "match_precision": 0.0,
+          "match_recall": 0.0,
+          "match_f1": 0.0,
+          "accuracy_among_decisive": 0.3333,
+          "abstention_rate_overall": 0.125,
+          "false_alarm_rate_genuine": 0.875,
+          "false_acceptance_rate_negative": 0.0,
+          "mismatch_detection_rate_negative": 0.875,
+          "runtime_ms_total": 1.018
+        },
+        "conservative": {
+          "n_total": 24,
+          "n_genuine": 16,
+          "n_negative": 8,
+          "confusion_matrix": {
+            "genuine_as_MATCH": 0,
+            "genuine_as_MISMATCH": 14,
+            "genuine_as_UNDETERMINED": 2,
+            "negative_as_MATCH": 0,
+            "negative_as_MISMATCH": 6,
+            "negative_as_UNDETERMINED": 2
+          },
+          "decisive_coverage_genuine": 0.875,
+          "decisive_coverage_ci95": [
+            0.6398,
+            0.965
+          ],
+          "match_precision": 0.0,
+          "match_recall": 0.0,
+          "match_f1": 0.0,
+          "accuracy_among_decisive": 0.3,
+          "abstention_rate_overall": 0.1667,
+          "false_alarm_rate_genuine": 0.875,
+          "false_acceptance_rate_negative": 0.0,
+          "mismatch_detection_rate_negative": 0.75,
+          "runtime_ms_total": 20.365
+        },
+        "strong_feature": {
+          "n_total": 24,
+          "n_genuine": 16,
+          "n_negative": 8,
+          "confusion_matrix": {
+            "genuine_as_MATCH": 0,
+            "genuine_as_MISMATCH": 14,
+            "genuine_as_UNDETERMINED": 2,
+            "negative_as_MATCH": 0,
+            "negative_as_MISMATCH": 6,
+            "negative_as_UNDETERMINED": 2
+          },
+          "decisive_coverage_genuine": 0.875,
+          "decisive_coverage_ci95": [
+            0.6398,
+            0.965
+          ],
+          "match_precision": 0.0,
+          "match_recall": 0.0,
+          "match_f1": 0.0,
+          "accuracy_among_decisive": 0.3,
+          "abstention_rate_overall": 0.1667,
+          "false_alarm_rate_genuine": 0.875,
+          "false_acceptance_rate_negative": 0.0,
+          "mismatch_detection_rate_negative": 0.75,
+          "runtime_ms_total": 20.941
+        },
+        "lateral_cylinder": {
+          "n_total": 24,
+          "n_genuine": 16,
+          "n_negative": 8,
+          "confusion_matrix": {
+            "genuine_as_MATCH": 0,
+            "genuine_as_MISMATCH": 14,
+            "genuine_as_UNDETERMINED": 2,
+            "negative_as_MATCH": 0,
+            "negative_as_MISMATCH": 7,
+            "negative_as_UNDETERMINED": 1
+          },
+          "decisive_coverage_genuine": 0.875,
+          "decisive_coverage_ci95": [
+            0.6398,
+            0.965
+          ],
+          "match_precision": 0.0,
+          "match_recall": 0.0,
+          "match_f1": 0.0,
+          "accuracy_among_decisive": 0.3333,
+          "abstention_rate_overall": 0.125,
+          "false_alarm_rate_genuine": 0.875,
+          "false_acceptance_rate_negative": 0.0,
+          "mismatch_detection_rate_negative": 0.875,
+          "runtime_ms_total": 5442.546
+        },
+        "spatial_orientation": {
+          "n_total": 24,
+          "n_genuine": 16,
+          "n_negative": 8,
+          "confusion_matrix": {
+            "genuine_as_MATCH": 0,
+            "genuine_as_MISMATCH": 14,
+            "genuine_as_UNDETERMINED": 2,
+            "negative_as_MATCH": 0,
+            "negative_as_MISMATCH": 7,
+            "negative_as_UNDETERMINED": 1
+          },
+          "decisive_coverage_genuine": 0.875,
+          "decisive_coverage_ci95": [
+            0.6398,
+            0.965
+          ],
+          "match_precision": 0.0,
+          "match_recall": 0.0,
+          "match_f1": 0.0,
+          "accuracy_among_decisive": 0.3333,
+          "abstention_rate_overall": 0.125,
+          "false_alarm_rate_genuine": 0.875,
+          "false_acceptance_rate_negative": 0.0,
+          "mismatch_detection_rate_negative": 0.875,
+          "runtime_ms_total": 5400.03
+        }
+      }
+    },
+    "per_sample_test_fresh": {
+      "count_baseline": [
+        {
+          "id": "eccv2026_train_000008",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "Count mismatch: 1 vs 4"
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000009",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "Count mismatch: 4 vs 8"
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000010",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "Count mismatch: 1 vs 9"
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000011",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "UNDETERMINED",
+          "decisive": false,
+          "contradictions": [],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000012",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "UNDETERMINED",
+          "decisive": false,
+          "contradictions": [],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000013",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "Count mismatch: 4 vs 34"
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000014",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "Count mismatch: 4 vs 20"
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000015",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "Count mismatch: 0 vs 1"
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000016",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "Count mismatch: 1 vs 2"
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000017",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "Count mismatch: 0 vs 13"
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000018",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "Count mismatch: 4 vs 61"
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000019",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "Count mismatch: 1 vs 17"
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000020",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "Count mismatch: 1 vs 42"
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000021",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "Count mismatch: 0 vs 33"
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000022",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "Count mismatch: 4 vs 31"
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000023",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "Count mismatch: 3 vs 18"
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000008_neg_wrong_pair",
+          "category": "wrong_model_pairing",
+          "label": "MISMATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "Count mismatch: 1 vs 8"
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000009_neg_missing_cyl",
+          "category": "missing_geometry",
+          "label": "MISMATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "Count mismatch: 4 vs 0"
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000010_neg_wrong_diam",
+          "category": "incorrect_circular_feature",
+          "label": "MISMATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "Count mismatch: 1 vs 9"
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000011_neg_scale_2x",
+          "category": "scale_inconsistency",
+          "label": "MISMATCH",
+          "predicted": "UNDETERMINED",
+          "decisive": false,
+          "contradictions": [],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000012_neg_wrong_pair",
+          "category": "wrong_model_pairing",
+          "label": "MISMATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "Count mismatch: 0 vs 34"
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000013_neg_missing_cyl",
+          "category": "missing_geometry",
+          "label": "MISMATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "Count mismatch: 4 vs 0"
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000014_neg_wrong_diam",
+          "category": "incorrect_circular_feature",
+          "label": "MISMATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "Count mismatch: 4 vs 20"
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000015_neg_scale_2x",
+          "category": "scale_inconsistency",
+          "label": "MISMATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "Count mismatch: 0 vs 1"
+          ],
+          "lateral_matches": 0
+        }
+      ],
+      "conservative": [
+        {
+          "id": "eccv2026_train_000008",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/2 unique 3D cylinder diameters matched in 2D.",
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000009",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/2 unique 3D cylinder diameters matched in 2D."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000010",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/4 unique 3D cylinder diameters matched in 2D.",
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000011",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "UNDETERMINED",
+          "decisive": false,
+          "contradictions": [],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000012",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "UNDETERMINED",
+          "decisive": false,
+          "contradictions": [],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000013",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/8 unique 3D cylinder diameters matched in 2D.",
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000014",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/6 unique 3D cylinder diameters matched in 2D.",
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000015",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000016",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/1 unique 3D cylinder diameters matched in 2D."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000017",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000018",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/7 unique 3D cylinder diameters matched in 2D.",
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000019",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/4 unique 3D cylinder diameters matched in 2D.",
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000020",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/10 unique 3D cylinder diameters matched in 2D.",
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000021",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000022",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/10 unique 3D cylinder diameters matched in 2D.",
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000023",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/4 unique 3D cylinder diameters matched in 2D.",
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000008_neg_wrong_pair",
+          "category": "wrong_model_pairing",
+          "label": "MISMATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/2 unique 3D cylinder diameters matched in 2D.",
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000009_neg_missing_cyl",
+          "category": "missing_geometry",
+          "label": "MISMATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "2D circles present with zero 3D cylindrical surfaces."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000010_neg_wrong_diam",
+          "category": "incorrect_circular_feature",
+          "label": "MISMATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/4 unique 3D cylinder diameters matched in 2D.",
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000011_neg_scale_2x",
+          "category": "scale_inconsistency",
+          "label": "MISMATCH",
+          "predicted": "UNDETERMINED",
+          "decisive": false,
+          "contradictions": [],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000012_neg_wrong_pair",
+          "category": "wrong_model_pairing",
+          "label": "MISMATCH",
+          "predicted": "UNDETERMINED",
+          "decisive": false,
+          "contradictions": [],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000013_neg_missing_cyl",
+          "category": "missing_geometry",
+          "label": "MISMATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "2D circles present with zero 3D cylindrical surfaces.",
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000014_neg_wrong_diam",
+          "category": "incorrect_circular_feature",
+          "label": "MISMATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/6 unique 3D cylinder diameters matched in 2D.",
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000015_neg_scale_2x",
+          "category": "scale_inconsistency",
+          "label": "MISMATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        }
+      ],
+      "strong_feature": [
+        {
+          "id": "eccv2026_train_000008",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/2 unique 3D cylinder diameters matched in 2D.",
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000009",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/2 unique 3D cylinder diameters matched in 2D."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000010",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/4 unique 3D cylinder diameters matched in 2D.",
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000011",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "UNDETERMINED",
+          "decisive": false,
+          "contradictions": [],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000012",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "UNDETERMINED",
+          "decisive": false,
+          "contradictions": [],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000013",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/8 unique 3D cylinder diameters matched in 2D.",
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000014",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/6 unique 3D cylinder diameters matched in 2D.",
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000015",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000016",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/1 unique 3D cylinder diameters matched in 2D."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000017",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000018",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/7 unique 3D cylinder diameters matched in 2D.",
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000019",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/4 unique 3D cylinder diameters matched in 2D.",
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000020",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/10 unique 3D cylinder diameters matched in 2D.",
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000021",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000022",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/10 unique 3D cylinder diameters matched in 2D.",
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000023",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/4 unique 3D cylinder diameters matched in 2D.",
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000008_neg_wrong_pair",
+          "category": "wrong_model_pairing",
+          "label": "MISMATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/2 unique 3D cylinder diameters matched in 2D.",
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000009_neg_missing_cyl",
+          "category": "missing_geometry",
+          "label": "MISMATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "2D circles present with zero 3D cylindrical surfaces."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000010_neg_wrong_diam",
+          "category": "incorrect_circular_feature",
+          "label": "MISMATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/4 unique 3D cylinder diameters matched in 2D.",
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000011_neg_scale_2x",
+          "category": "scale_inconsistency",
+          "label": "MISMATCH",
+          "predicted": "UNDETERMINED",
+          "decisive": false,
+          "contradictions": [],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000012_neg_wrong_pair",
+          "category": "wrong_model_pairing",
+          "label": "MISMATCH",
+          "predicted": "UNDETERMINED",
+          "decisive": false,
+          "contradictions": [],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000013_neg_missing_cyl",
+          "category": "missing_geometry",
+          "label": "MISMATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "2D circles present with zero 3D cylindrical surfaces.",
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000014_neg_wrong_diam",
+          "category": "incorrect_circular_feature",
+          "label": "MISMATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/6 unique 3D cylinder diameters matched in 2D.",
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000015_neg_scale_2x",
+          "category": "scale_inconsistency",
+          "label": "MISMATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        }
+      ],
+      "lateral_cylinder": [
+        {
+          "id": "eccv2026_train_000008",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/2 unique 3D cylinder diameters matched in 2D.",
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000009",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/2 unique 3D cylinder diameters matched in 2D."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000010",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/4 unique 3D cylinder diameters matched in 2D.",
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000011",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "UNDETERMINED",
+          "decisive": false,
+          "contradictions": [],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000012",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "UNDETERMINED",
+          "decisive": false,
+          "contradictions": [],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000013",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/8 unique 3D cylinder diameters matched in 2D.",
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000014",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/6 unique 3D cylinder diameters matched in 2D.",
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000015",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/1 unique 3D cylinder diameters matched in 2D.",
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000016",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/1 unique 3D cylinder diameters matched in 2D."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000017",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 4
+        },
+        {
+          "id": "eccv2026_train_000018",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 11
+        },
+        {
+          "id": "eccv2026_train_000019",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 6
+        },
+        {
+          "id": "eccv2026_train_000020",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 4
+        },
+        {
+          "id": "eccv2026_train_000021",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 4
+        },
+        {
+          "id": "eccv2026_train_000022",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 2
+        },
+        {
+          "id": "eccv2026_train_000023",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/4 unique 3D cylinder diameters matched in 2D.",
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000008_neg_wrong_pair",
+          "category": "wrong_model_pairing",
+          "label": "MISMATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/2 unique 3D cylinder diameters matched in 2D.",
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000009_neg_missing_cyl",
+          "category": "missing_geometry",
+          "label": "MISMATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "2D circles present with zero 3D cylindrical surfaces."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000010_neg_wrong_diam",
+          "category": "incorrect_circular_feature",
+          "label": "MISMATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/4 unique 3D cylinder diameters matched in 2D.",
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000011_neg_scale_2x",
+          "category": "scale_inconsistency",
+          "label": "MISMATCH",
+          "predicted": "UNDETERMINED",
+          "decisive": false,
+          "contradictions": [],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000012_neg_wrong_pair",
+          "category": "wrong_model_pairing",
+          "label": "MISMATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/8 unique 3D cylinder diameters matched in 2D."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000013_neg_missing_cyl",
+          "category": "missing_geometry",
+          "label": "MISMATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "2D circles present with zero 3D cylindrical surfaces.",
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000014_neg_wrong_diam",
+          "category": "incorrect_circular_feature",
+          "label": "MISMATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/6 unique 3D cylinder diameters matched in 2D.",
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000015_neg_scale_2x",
+          "category": "scale_inconsistency",
+          "label": "MISMATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/1 unique 3D cylinder diameters matched in 2D.",
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        }
+      ],
+      "spatial_orientation": [
+        {
+          "id": "eccv2026_train_000008",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/2 unique 3D cylinder diameters matched in 2D.",
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000009",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/2 unique 3D cylinder diameters matched in 2D."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000010",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/4 unique 3D cylinder diameters matched in 2D.",
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000011",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "UNDETERMINED",
+          "decisive": false,
+          "contradictions": [],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000012",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "UNDETERMINED",
+          "decisive": false,
+          "contradictions": [],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000013",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/8 unique 3D cylinder diameters matched in 2D.",
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000014",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/6 unique 3D cylinder diameters matched in 2D.",
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000015",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/1 unique 3D cylinder diameters matched in 2D.",
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000016",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/1 unique 3D cylinder diameters matched in 2D."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000017",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 4
+        },
+        {
+          "id": "eccv2026_train_000018",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 11
+        },
+        {
+          "id": "eccv2026_train_000019",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 6
+        },
+        {
+          "id": "eccv2026_train_000020",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/10 unique 3D cylinder diameters matched in 2D.",
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000021",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 4
+        },
+        {
+          "id": "eccv2026_train_000022",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 2
+        },
+        {
+          "id": "eccv2026_train_000023",
+          "category": "genuine_eccv",
+          "label": "MATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/4 unique 3D cylinder diameters matched in 2D.",
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000008_neg_wrong_pair",
+          "category": "wrong_model_pairing",
+          "label": "MISMATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/2 unique 3D cylinder diameters matched in 2D.",
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000009_neg_missing_cyl",
+          "category": "missing_geometry",
+          "label": "MISMATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "2D circles present with zero 3D cylindrical surfaces."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000010_neg_wrong_diam",
+          "category": "incorrect_circular_feature",
+          "label": "MISMATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/4 unique 3D cylinder diameters matched in 2D.",
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000011_neg_scale_2x",
+          "category": "scale_inconsistency",
+          "label": "MISMATCH",
+          "predicted": "UNDETERMINED",
+          "decisive": false,
+          "contradictions": [],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000012_neg_wrong_pair",
+          "category": "wrong_model_pairing",
+          "label": "MISMATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/8 unique 3D cylinder diameters matched in 2D."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000013_neg_missing_cyl",
+          "category": "missing_geometry",
+          "label": "MISMATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "2D circles present with zero 3D cylindrical surfaces.",
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000014_neg_wrong_diam",
+          "category": "incorrect_circular_feature",
+          "label": "MISMATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/6 unique 3D cylinder diameters matched in 2D.",
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        },
+        {
+          "id": "eccv2026_train_000015_neg_scale_2x",
+          "category": "scale_inconsistency",
+          "label": "MISMATCH",
+          "predicted": "MISMATCH",
+          "decisive": true,
+          "contradictions": [
+            "0/1 unique 3D cylinder diameters matched in 2D.",
+            "0% of 2D arc radii matched any 3D circular edge radius."
+          ],
+          "lateral_matches": 0
+        }
+      ]
+    }
+  }
+}

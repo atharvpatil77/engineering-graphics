@@ -89,13 +89,13 @@ def _parse_tuple_floats(raw: str) -> tuple[float, float, float] | None:
 
 def _detect_step_units(text: str) -> tuple[str, float | None]:
     upper = text.upper()
-    if "SI_UNIT(.MILLI.,.METRE.)" in upper:
+    if re.search(r"SI_UNIT\s*\(\s*\.MILLI\.\s*,\s*\.METRE\.\s*\)", upper):
         return ("MILLIMETERS", 1.0)
-    if "SI_UNIT(.CENTI.,.METRE.)" in upper:
+    if re.search(r"SI_UNIT\s*\(\s*\.CENTI\.\s*,\s*\.METRE\.\s*\)", upper):
         return ("CENTIMETERS", 10.0)
-    if "SI_UNIT($,.METRE.)" in upper or "SI_UNIT(.NONE.,.METRE.)" in upper:
+    if re.search(r"SI_UNIT\s*\(\s*(?:\$|\.NONE\.)\s*,\s*\.METRE\.\s*\)", upper):
         return ("METERS", 1000.0)
-    if "INCH" in upper or "25.4" in upper and "CONVERSION_BASED_UNIT" in upper:
+    if "INCH" in upper or ("25.4" in upper and "CONVERSION_BASED_UNIT" in upper):
         return ("INCHES", 25.4)
     return ("UNKNOWN", None)
 

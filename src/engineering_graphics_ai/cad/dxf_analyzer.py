@@ -56,7 +56,9 @@ def analyze_dxf_bytes(data: bytes, filename: str = "drawing.dxf") -> TwoDReprese
     import ezdxf
 
     warnings: list[str] = []
-    text_stream = io.StringIO(data.decode("utf-8", errors="replace"))
+    # Normalize CRLF/CR to LF: ezdxf.read(StringIO) can silently drop entities on CRLF streams.
+    decoded = data.decode("utf-8", errors="replace").replace("\r\n", "\n").replace("\r", "\n")
+    text_stream = io.StringIO(decoded)
     try:
         doc = ezdxf.read(text_stream)
     except Exception as exc:
@@ -66,7 +68,8 @@ def analyze_dxf_bytes(data: bytes, filename: str = "drawing.dxf") -> TwoDReprese
             warnings=[f"Failed to parse DXF: {exc}"],
         )
 
-    insunits = int(doc.header.get("$INSUNITS", 0) or 0)
+    raw_insunits = doc.header.get("$INSUNITS", 0)
+    insunits = int(raw_insunits) if raw_insunits is not None else 0
     unit_label, unit_scale = _INSUNITS_MAP.get(insunits, (f"INSUNITS_{insunits}", None))
     if unit_scale is None:
         warnings.append("DXF $INSUNITS is unset/unitless; geometric comparisons assume mm only when corroborated.")
