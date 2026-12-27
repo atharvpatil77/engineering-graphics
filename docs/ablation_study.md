@@ -47,4 +47,21 @@ Raw, **unscaled** 1:1 metric evaluation (no dataset-specific scale hack applied)
 | `lateral_cylinder` | 87.50% | 0.000 | 0.000 | 0.000 | 14/16 | 0/8 | 7/8 |
 | `spatial_orientation` | 87.50% | 0.000 | 0.000 | 0.000 | 14/16 | 0/8 | 7/8 |
 
-**Root cause:** See `docs/error_analysis.md` — `train/target_step` models are normalized to ~unit bounding volume (`[-1, 1]`), while `train/techdraw/dxf` exports use paper-space sheet coordinates (~205×162 mm). Without declared drawing viewport scale metadata, strict 1:1 physical comparison correctly refuses to match different absolute diameters.
+## 5. General Multi-Feature Scale Consensus on Real-World ECCV 2026 Splits (No Hard-Coded Scale)
+
+Artifact: `data/evaluation/scientific_validation/eccv_scale_consensus_eval.json` (0 cross-split SHA-256 leakage errors).
+
+Splits: `dev` (8 genuine `000000`–`000007` + 4 neg), `test_legacy` (16 genuine `000008`–`000023` + 8 neg, baseline preserved), `test_fresh` (16 brand-new unseen `000024`–`000039` + 8 neg).
+
+| Split | Mode | Decisive Cov (Gen) | Precision | Recall | F1 | FA (Gen) | FACC (Neg) | DET (Neg) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| `dev` | Unscaled 1:1 baseline | 100.0% | 0.000 | 0.000 | 0.000 | 8/8 | 0/4 | 4/4 |
+| `dev` | **Multi-feature scale consensus** | **100.0%** | **0.800** | **1.000** | **0.889** | **0/8** | 2/4 | 0/4 |
+| `test_legacy` | Unscaled 1:1 baseline | 87.5% | 0.000 | 0.000 | 0.000 | 14/16 | 0/8 | 7/8 |
+| `test_legacy` | **Multi-feature scale consensus** | **75.0%** | **0.857** | **0.750** | **0.800** | **0/16** | 2/8 | 1/8 |
+| `test_fresh` (unseen) | Unscaled 1:1 baseline | 100.0% | 0.000 | 0.000 | 0.000 | 16/16 | 0/8 | 8/8 |
+| `test_fresh` (unseen) | **Multi-feature scale consensus** | **100.0%** | **0.842** | **1.000** | **0.914** | **0/16** | 3/8 | 1/8 |
+
+**Honest scientific trade-off:**
+- General multi-feature ratio consensus eliminates genuine false alarms on **all 3 splits** (`8/8 → 0/8`, `14/16 → 0/16`, `16/16 → 0/16`) and reaches **`F1 = 0.914`** on completely unseen `test_fresh` pairs without hard-coding any scale factor.
+- However, without explicit `DIMENSION` text, uniform scaling perturbations (e.g., `1.5×` all cylinder radii) are mathematically indistinguishable from a genuine rescaled sheet view, increasing `FACC` from `0/8` to `3/8` and lowering `DET` from `8/8` to `1/8`.

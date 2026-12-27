@@ -18,8 +18,19 @@ Measured on Windows, Python 3.12.10, CPU execution via `scripts/run_real_world_b
 | 2D DXF (`ezdxf`) | 24/24 (100%) | 151.07 |
 | 3D STEP (pure-Python ISO 10303-21) | 24/24 (100%) | 43.79 |
 
-## 3. Memory Profile & Optimization Applied
-- **Thread-safe model caching:** Added module-level `_MODEL_CACHE` + `threading.Lock` in `src/engineering_graphics_ai/retrieval/reranker.py` to prevent repeated transformer weight reloads.
-- **Peak Python traced memory during full benchmark (MiniLM + CrossEncoder + 24 real DXF/STEP):** **410.2 MB** (excluding native PyTorch C++ allocator overhead, which pushes total RSS even higher).
-- **Synthetic correspondence engine only:** **0.091 MB** traced memory, `< 12 ms` for 16 pairs.
-- **Deployment implication:** A 512 MiB RAM container (e.g., Render free tier) **cannot** reliably host PyTorch + `sentence-transformers` + `CrossEncoder` + `ezdxf` + `trimesh`. Use ≥ 2 GiB RAM or split CAD/API from transformer inference.
+## 3. Native Process RAM Profile (Windows OS `WorkingSet64` / `PeakWorkingSet64`)
+
+Measured directly via `Get-Process` (includes native C++/PyTorch allocations, not just Python `tracemalloc`):
+
+| Process Stage | Working Set (MB) | Peak Working Set (MB) |
+|---|---:|---:|
+| Base Python 3.12 process | 12.4 | 12.4 |
+| + `AIService` (Hybrid Precision + `all-MiniLM-L6-v2`, **no CrossEncoder**) | **496.6** | **496.6** |
+| + CAD libs (`ezdxf`, `trimesh`, `pymupdf`) | **548.7** | **548.7** |
+
+- **Live Gemini latency (verified end-to-end against `.env`):**
+  - `AIService` cold init (Hybrid Precision default): **3,444.9 ms**
+  - Live Gemini text RAG smoke test: **42,897.5 ms** (`status=ok`, `source=live_rag`)
+  - Live Gemini multimodal vision smoke test (PNG): **34,197.6 ms** (`OK`)
+- **Synthetic correspondence engine only (`tracemalloc`):** `0.091 MB`, `< 12 ms` for 16 pairs.
+- **Deployment implication:** Even **without** CrossEncoder, Hybrid Precision + CAD libraries reach **548.7 MB RSS**, exceeding a 512 MiB cloud container. Use ≥ 2 GiB RAM or split CAD/API from transformer inference.

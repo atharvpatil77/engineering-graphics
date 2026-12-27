@@ -23,6 +23,10 @@ class Settings(BaseSettings):
         description="HTTP request timeout in seconds for the configured LLM provider (EGAI_LLM_TIMEOUT).",
     )
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
+    enable_reranker: bool = Field(
+        default=False,
+        description="Optional CrossEncoder reranking (EGAI_ENABLE_RERANKER). Disabled by default based on 98-Q benchmark latency/quality.",
+    )
     dataset_version: str = "0.1.0"
     log_level: str = "INFO"
 

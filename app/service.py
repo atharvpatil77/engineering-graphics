@@ -128,8 +128,12 @@ class AIService:
         )
 
     def _build_retriever(self) -> HybridKnowledgeRetriever:
-        """Instantiate the exact production hybrid retriever."""
-        reranker = CrossEncoderReranker()
+        """Instantiate Hybrid Precision Retrieval by default; CrossEncoder is optional."""
+        reranker = CrossEncoderReranker() if self.settings.enable_reranker else None
+        logger.info(
+            "Initializing HybridKnowledgeRetriever (precision_signals=True, reranker=%s)",
+            "CrossEncoderReranker" if reranker else "disabled",
+        )
         return HybridKnowledgeRetriever(
             reranker=reranker,
             precision_signals=True,

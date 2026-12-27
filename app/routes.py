@@ -227,7 +227,11 @@ async def api_health() -> dict[str, Any]:
         "autocad_procedures_indexed": len(load_autocad_procedures()),
         "opencascade_backend_available": has_opencascade_backend(),
         "supported_formats": ["PNG", "JPG", "WEBP", "PDF", "DXF", "STEP", "STL", "IGES", "DWG (header detection only)"],
-        "retrieval_pipeline": "Hybrid Vector + Neural Cross-Encoder Reranker + HP/VP Precision Signals + AutoCAD Extension",
+        "retrieval_pipeline": (
+            "Hybrid Vector + HP/VP Precision Signals"
+            + (" + Neural Cross-Encoder Reranker" if get_ai_service().settings.enable_reranker else " (CrossEncoder optional)")
+            + " + AutoCAD Extension"
+        ),
         "grounding": "Strict BIS-Compliant Engineering Knowledge Corpus",
     }
 

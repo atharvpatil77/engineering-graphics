@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "dataset_name": "eccv2026_cad_challenge_pilot_24",
+  "dataset_name": "eccv2026_cad_challenge_pilot_40",
   "samples": [
     {
       "sample_id": "eccv2026_train_000000",
@@ -385,7 +385,7 @@
       "source_revision": "a2192fa8d0f24c76429f6b07804099dc01b1a292",
       "license": "See downloaded LICENSE and ACKNOWLEDGEMENTS_AND_LICENSES.md",
       "attribution": "jingwei-xu-00/eccv2026-cad-challenge-data",
-      "split": "test_fresh",
+      "split": "test_legacy",
       "is_genuine_pair": true,
       "is_controlled_negative": false,
       "negative_construction_method": null,
@@ -432,7 +432,7 @@
       "source_revision": "a2192fa8d0f24c76429f6b07804099dc01b1a292",
       "license": "See downloaded LICENSE and ACKNOWLEDGEMENTS_AND_LICENSES.md",
       "attribution": "jingwei-xu-00/eccv2026-cad-challenge-data",
-      "split": "test_fresh",
+      "split": "test_legacy",
       "is_genuine_pair": true,
       "is_controlled_negative": false,
       "negative_construction_method": null,
@@ -479,7 +479,7 @@
       "source_revision": "a2192fa8d0f24c76429f6b07804099dc01b1a292",
       "license": "See downloaded LICENSE and ACKNOWLEDGEMENTS_AND_LICENSES.md",
       "attribution": "jingwei-xu-00/eccv2026-cad-challenge-data",
-      "split": "test_fresh",
+      "split": "test_legacy",
       "is_genuine_pair": true,
       "is_controlled_negative": false,
       "negative_construction_method": null,
@@ -526,7 +526,7 @@
       "source_revision": "a2192fa8d0f24c76429f6b07804099dc01b1a292",
       "license": "See downloaded LICENSE and ACKNOWLEDGEMENTS_AND_LICENSES.md",
       "attribution": "jingwei-xu-00/eccv2026-cad-challenge-data",
-      "split": "test_fresh",
+      "split": "test_legacy",
       "is_genuine_pair": true,
       "is_controlled_negative": false,
       "negative_construction_method": null,
@@ -573,7 +573,7 @@
       "source_revision": "a2192fa8d0f24c76429f6b07804099dc01b1a292",
       "license": "See downloaded LICENSE and ACKNOWLEDGEMENTS_AND_LICENSES.md",
       "attribution": "jingwei-xu-00/eccv2026-cad-challenge-data",
-      "split": "test_fresh",
+      "split": "test_legacy",
       "is_genuine_pair": true,
       "is_controlled_negative": false,
       "negative_construction_method": null,
@@ -620,7 +620,7 @@
       "source_revision": "a2192fa8d0f24c76429f6b07804099dc01b1a292",
       "license": "See downloaded LICENSE and ACKNOWLEDGEMENTS_AND_LICENSES.md",
       "attribution": "jingwei-xu-00/eccv2026-cad-challenge-data",
-      "split": "test_fresh",
+      "split": "test_legacy",
       "is_genuine_pair": true,
       "is_controlled_negative": false,
       "negative_construction_method": null,
@@ -667,7 +667,7 @@
       "source_revision": "a2192fa8d0f24c76429f6b07804099dc01b1a292",
       "license": "See downloaded LICENSE and ACKNOWLEDGEMENTS_AND_LICENSES.md",
       "attribution": "jingwei-xu-00/eccv2026-cad-challenge-data",
-      "split": "test_fresh",
+      "split": "test_legacy",
       "is_genuine_pair": true,
       "is_controlled_negative": false,
       "negative_construction_method": null,
@@ -714,7 +714,7 @@
       "source_revision": "a2192fa8d0f24c76429f6b07804099dc01b1a292",
       "license": "See downloaded LICENSE and ACKNOWLEDGEMENTS_AND_LICENSES.md",
       "attribution": "jingwei-xu-00/eccv2026-cad-challenge-data",
-      "split": "test_fresh",
+      "split": "test_legacy",
       "is_genuine_pair": true,
       "is_controlled_negative": false,
       "negative_construction_method": null,
@@ -761,7 +761,7 @@
       "source_revision": "a2192fa8d0f24c76429f6b07804099dc01b1a292",
       "license": "See downloaded LICENSE and ACKNOWLEDGEMENTS_AND_LICENSES.md",
       "attribution": "jingwei-xu-00/eccv2026-cad-challenge-data",
-      "split": "test_fresh",
+      "split": "test_legacy",
       "is_genuine_pair": true,
       "is_controlled_negative": false,
       "negative_construction_method": null,
@@ -808,7 +808,7 @@
       "source_revision": "a2192fa8d0f24c76429f6b07804099dc01b1a292",
       "license": "See downloaded LICENSE and ACKNOWLEDGEMENTS_AND_LICENSES.md",
       "attribution": "jingwei-xu-00/eccv2026-cad-challenge-data",
-      "split": "test_fresh",
+      "split": "test_legacy",
       "is_genuine_pair": true,
       "is_controlled_negative": false,
       "negative_construction_method": null,
@@ -855,7 +855,7 @@
       "source_revision": "a2192fa8d0f24c76429f6b07804099dc01b1a292",
       "license": "See downloaded LICENSE and ACKNOWLEDGEMENTS_AND_LICENSES.md",
       "attribution": "jingwei-xu-00/eccv2026-cad-challenge-data",
-      "split": "test_fresh",
+      "split": "test_legacy",
       "is_genuine_pair": true,
       "is_controlled_negative": false,
       "negative_construction_method": null,
@@ -902,7 +902,7 @@
       "source_revision": "a2192fa8d0f24c76429f6b07804099dc01b1a292",
       "license": "See downloaded LICENSE and ACKNOWLEDGEMENTS_AND_LICENSES.md",
       "attribution": "jingwei-xu-00/eccv2026-cad-challenge-data",
-      "split": "test_fresh",
+      "split": "test_legacy",
       "is_genuine_pair": true,
       "is_controlled_negative": false,
       "negative_construction_method": null,
@@ -949,7 +949,7 @@
       "source_revision": "a2192fa8d0f24c76429f6b07804099dc01b1a292",
       "license": "See downloaded LICENSE and ACKNOWLEDGEMENTS_AND_LICENSES.md",
       "attribution": "jingwei-xu-00/eccv2026-cad-challenge-data",
-      "split": "test_fresh",
+      "split": "test_legacy",
       "is_genuine_pair": true,
       "is_controlled_negative": false,
       "negative_construction_method": null,
@@ -996,7 +996,7 @@
       "source_revision": "a2192fa8d0f24c76429f6b07804099dc01b1a292",
       "license": "See downloaded LICENSE and ACKNOWLEDGEMENTS_AND_LICENSES.md",
       "attribution": "jingwei-xu-00/eccv2026-cad-challenge-data",
-      "split": "test_fresh",
+      "split": "test_legacy",
       "is_genuine_pair": true,
       "is_controlled_negative": false,
       "negative_construction_method": null,
@@ -1043,7 +1043,7 @@
       "source_revision": "a2192fa8d0f24c76429f6b07804099dc01b1a292",
       "license": "See downloaded LICENSE and ACKNOWLEDGEMENTS_AND_LICENSES.md",
       "attribution": "jingwei-xu-00/eccv2026-cad-challenge-data",
-      "split": "test_fresh",
+      "split": "test_legacy",
       "is_genuine_pair": true,
       "is_controlled_negative": false,
       "negative_construction_method": null,
@@ -1090,7 +1090,7 @@
       "source_revision": "a2192fa8d0f24c76429f6b07804099dc01b1a292",
       "license": "See downloaded LICENSE and ACKNOWLEDGEMENTS_AND_LICENSES.md",
       "attribution": "jingwei-xu-00/eccv2026-cad-challenge-data",
-      "split": "test_fresh",
+      "split": "test_legacy",
       "is_genuine_pair": true,
       "is_controlled_negative": false,
       "negative_construction_method": null,
@@ -1126,6 +1126,758 @@
           "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\target_step\\000023.step",
           "sha256": "2a94dd5030d88876c783758d4ca9e876ddcc45388f1a5968fedca69452f4e002",
           "size_bytes": 67752,
+          "parser_status": "DOWNLOADED"
+        }
+      ]
+    },
+    {
+      "sample_id": "eccv2026_train_000024",
+      "source": "ECCV 2026 CAD Challenge (training split - unseen holdout v2)",
+      "source_url": "https://huggingface.co/datasets/jingwei-xu-00/eccv2026-cad-challenge-data",
+      "source_revision": "a2192fa8d0f24c76429f6b07804099dc01b1a292",
+      "license": "See downloaded LICENSE and ACKNOWLEDGEMENTS_AND_LICENSES.md",
+      "attribution": "jingwei-xu-00/eccv2026-cad-challenge-data",
+      "split": "test_fresh",
+      "is_genuine_pair": true,
+      "is_controlled_negative": false,
+      "negative_construction_method": null,
+      "pairing_evidence": "Official dataset pairing: matching train stem 000024 (disjoint unseen holdout v2).",
+      "ground_truth_method": "official_dataset_pairing_metadata",
+      "annotation_confidence": "high_source_pairing",
+      "expected_verdict": "MATCH",
+      "knowledge_unit_ids": [],
+      "files": [
+        {
+          "file_type": "SVG",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\techdraw\\svg\\000024.svg",
+          "sha256": "67cdd287341549cd3f46650b6e0170bfed13285b102998506fb32d1fcdcd2cdc",
+          "size_bytes": 82530,
+          "parser_status": "DOWNLOADED"
+        },
+        {
+          "file_type": "PDF",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\techdraw\\pdf\\000024.pdf",
+          "sha256": "7d18d7de1fbf8536aeb0117bd8d499f164f8b723fca830d23d988e2488b697cf",
+          "size_bytes": 12163,
+          "parser_status": "DOWNLOADED"
+        },
+        {
+          "file_type": "DXF",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\techdraw\\dxf\\000024.dxf",
+          "sha256": "5082a071dc0af5359a336c0dcec1a57baf1b46dc0c810f928b034d447cf44e58",
+          "size_bytes": 126088,
+          "parser_status": "DOWNLOADED"
+        },
+        {
+          "file_type": "STEP",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\target_step\\000024.step",
+          "sha256": "9bab506302853e7aee63163656dcf34f839338b10e8cb418e16dfb575915a1fb",
+          "size_bytes": 377144,
+          "parser_status": "DOWNLOADED"
+        }
+      ]
+    },
+    {
+      "sample_id": "eccv2026_train_000025",
+      "source": "ECCV 2026 CAD Challenge (training split - unseen holdout v2)",
+      "source_url": "https://huggingface.co/datasets/jingwei-xu-00/eccv2026-cad-challenge-data",
+      "source_revision": "a2192fa8d0f24c76429f6b07804099dc01b1a292",
+      "license": "See downloaded LICENSE and ACKNOWLEDGEMENTS_AND_LICENSES.md",
+      "attribution": "jingwei-xu-00/eccv2026-cad-challenge-data",
+      "split": "test_fresh",
+      "is_genuine_pair": true,
+      "is_controlled_negative": false,
+      "negative_construction_method": null,
+      "pairing_evidence": "Official dataset pairing: matching train stem 000025 (disjoint unseen holdout v2).",
+      "ground_truth_method": "official_dataset_pairing_metadata",
+      "annotation_confidence": "high_source_pairing",
+      "expected_verdict": "MATCH",
+      "knowledge_unit_ids": [],
+      "files": [
+        {
+          "file_type": "SVG",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\techdraw\\svg\\000025.svg",
+          "sha256": "dcd1eb382fd12fcc71ed9f869660978024c321749c706a7be6e19eda44300f3c",
+          "size_bytes": 21454,
+          "parser_status": "DOWNLOADED"
+        },
+        {
+          "file_type": "PDF",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\techdraw\\pdf\\000025.pdf",
+          "sha256": "fd6f99f082855f7a03a40a6ffe952231f6984e21a10aff9f2b03a320bfe92517",
+          "size_bytes": 4603,
+          "parser_status": "DOWNLOADED"
+        },
+        {
+          "file_type": "DXF",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\techdraw\\dxf\\000025.dxf",
+          "sha256": "7792accaab8e2d6871f327536fa1103836b2565112c9f2d407f5f1c6f70ae46b",
+          "size_bytes": 41589,
+          "parser_status": "DOWNLOADED"
+        },
+        {
+          "file_type": "STEP",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\target_step\\000025.step",
+          "sha256": "88663a13c4a9bfafec3bf1302c58766acb4b55924c165c8928b6cbab50e14c9c",
+          "size_bytes": 70877,
+          "parser_status": "DOWNLOADED"
+        }
+      ]
+    },
+    {
+      "sample_id": "eccv2026_train_000026",
+      "source": "ECCV 2026 CAD Challenge (training split - unseen holdout v2)",
+      "source_url": "https://huggingface.co/datasets/jingwei-xu-00/eccv2026-cad-challenge-data",
+      "source_revision": "a2192fa8d0f24c76429f6b07804099dc01b1a292",
+      "license": "See downloaded LICENSE and ACKNOWLEDGEMENTS_AND_LICENSES.md",
+      "attribution": "jingwei-xu-00/eccv2026-cad-challenge-data",
+      "split": "test_fresh",
+      "is_genuine_pair": true,
+      "is_controlled_negative": false,
+      "negative_construction_method": null,
+      "pairing_evidence": "Official dataset pairing: matching train stem 000026 (disjoint unseen holdout v2).",
+      "ground_truth_method": "official_dataset_pairing_metadata",
+      "annotation_confidence": "high_source_pairing",
+      "expected_verdict": "MATCH",
+      "knowledge_unit_ids": [],
+      "files": [
+        {
+          "file_type": "SVG",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\techdraw\\svg\\000026.svg",
+          "sha256": "62d32c1de7fedeecd076a0a2371673c6534463743376760696bf5066fc27a88a",
+          "size_bytes": 22174,
+          "parser_status": "DOWNLOADED"
+        },
+        {
+          "file_type": "PDF",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\techdraw\\pdf\\000026.pdf",
+          "sha256": "bc882a21b64e43a9e2d33c32f7bd717c7ff25f72cf85e2f37d20a6eed04a3d28",
+          "size_bytes": 4952,
+          "parser_status": "DOWNLOADED"
+        },
+        {
+          "file_type": "DXF",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\techdraw\\dxf\\000026.dxf",
+          "sha256": "b97aff55c335c2eb7af4399d514a68b8b5d25a3fdafed0006fd292b04c18043d",
+          "size_bytes": 40589,
+          "parser_status": "DOWNLOADED"
+        },
+        {
+          "file_type": "STEP",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\target_step\\000026.step",
+          "sha256": "a742e139f919fe7f16d05a42b4168e460c7d943fb9c5741b5a98976e9d427a42",
+          "size_bytes": 109990,
+          "parser_status": "DOWNLOADED"
+        }
+      ]
+    },
+    {
+      "sample_id": "eccv2026_train_000027",
+      "source": "ECCV 2026 CAD Challenge (training split - unseen holdout v2)",
+      "source_url": "https://huggingface.co/datasets/jingwei-xu-00/eccv2026-cad-challenge-data",
+      "source_revision": "a2192fa8d0f24c76429f6b07804099dc01b1a292",
+      "license": "See downloaded LICENSE and ACKNOWLEDGEMENTS_AND_LICENSES.md",
+      "attribution": "jingwei-xu-00/eccv2026-cad-challenge-data",
+      "split": "test_fresh",
+      "is_genuine_pair": true,
+      "is_controlled_negative": false,
+      "negative_construction_method": null,
+      "pairing_evidence": "Official dataset pairing: matching train stem 000027 (disjoint unseen holdout v2).",
+      "ground_truth_method": "official_dataset_pairing_metadata",
+      "annotation_confidence": "high_source_pairing",
+      "expected_verdict": "MATCH",
+      "knowledge_unit_ids": [],
+      "files": [
+        {
+          "file_type": "SVG",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\techdraw\\svg\\000027.svg",
+          "sha256": "3def323c0ede24eb065ced0491628e98ebe18c1aa20c1541757ac3228ab69713",
+          "size_bytes": 27473,
+          "parser_status": "DOWNLOADED"
+        },
+        {
+          "file_type": "PDF",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\techdraw\\pdf\\000027.pdf",
+          "sha256": "7da5d7b20f18b248d68f257e091ad6bd4c6189409532ec08d432bf77876389e3",
+          "size_bytes": 6229,
+          "parser_status": "DOWNLOADED"
+        },
+        {
+          "file_type": "DXF",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\techdraw\\dxf\\000027.dxf",
+          "sha256": "099585956f83c43471c229f9f16d3e38029ad9ffcfdd08ed2020023208b42705",
+          "size_bytes": 99197,
+          "parser_status": "DOWNLOADED"
+        },
+        {
+          "file_type": "STEP",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\target_step\\000027.step",
+          "sha256": "32986ffc9833980284cc4f04d535cfb868bb781e01c34883cb7df7c7035d9827",
+          "size_bytes": 415500,
+          "parser_status": "DOWNLOADED"
+        }
+      ]
+    },
+    {
+      "sample_id": "eccv2026_train_000028",
+      "source": "ECCV 2026 CAD Challenge (training split - unseen holdout v2)",
+      "source_url": "https://huggingface.co/datasets/jingwei-xu-00/eccv2026-cad-challenge-data",
+      "source_revision": "a2192fa8d0f24c76429f6b07804099dc01b1a292",
+      "license": "See downloaded LICENSE and ACKNOWLEDGEMENTS_AND_LICENSES.md",
+      "attribution": "jingwei-xu-00/eccv2026-cad-challenge-data",
+      "split": "test_fresh",
+      "is_genuine_pair": true,
+      "is_controlled_negative": false,
+      "negative_construction_method": null,
+      "pairing_evidence": "Official dataset pairing: matching train stem 000028 (disjoint unseen holdout v2).",
+      "ground_truth_method": "official_dataset_pairing_metadata",
+      "annotation_confidence": "high_source_pairing",
+      "expected_verdict": "MATCH",
+      "knowledge_unit_ids": [],
+      "files": [
+        {
+          "file_type": "SVG",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\techdraw\\svg\\000028.svg",
+          "sha256": "0891874086f135203ce7449d7e0832407772ec3542a56cc5968506097a1eb4d4",
+          "size_bytes": 56711,
+          "parser_status": "DOWNLOADED"
+        },
+        {
+          "file_type": "PDF",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\techdraw\\pdf\\000028.pdf",
+          "sha256": "b02f35726ba1de531389665acf086407914191fb8f3ad304aa2adf8cdcd68552",
+          "size_bytes": 10778,
+          "parser_status": "DOWNLOADED"
+        },
+        {
+          "file_type": "DXF",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\techdraw\\dxf\\000028.dxf",
+          "sha256": "14d8a8b68bcb8ef53bfd58f86f5c66e25920e51be36cb084791008dbb1fd2230",
+          "size_bytes": 98286,
+          "parser_status": "DOWNLOADED"
+        },
+        {
+          "file_type": "STEP",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\target_step\\000028.step",
+          "sha256": "b3a3eda94fc0815e6418dcf6dd28bf054cd7e45d202d945f7af85d497f2578c8",
+          "size_bytes": 391804,
+          "parser_status": "DOWNLOADED"
+        }
+      ]
+    },
+    {
+      "sample_id": "eccv2026_train_000029",
+      "source": "ECCV 2026 CAD Challenge (training split - unseen holdout v2)",
+      "source_url": "https://huggingface.co/datasets/jingwei-xu-00/eccv2026-cad-challenge-data",
+      "source_revision": "a2192fa8d0f24c76429f6b07804099dc01b1a292",
+      "license": "See downloaded LICENSE and ACKNOWLEDGEMENTS_AND_LICENSES.md",
+      "attribution": "jingwei-xu-00/eccv2026-cad-challenge-data",
+      "split": "test_fresh",
+      "is_genuine_pair": true,
+      "is_controlled_negative": false,
+      "negative_construction_method": null,
+      "pairing_evidence": "Official dataset pairing: matching train stem 000029 (disjoint unseen holdout v2).",
+      "ground_truth_method": "official_dataset_pairing_metadata",
+      "annotation_confidence": "high_source_pairing",
+      "expected_verdict": "MATCH",
+      "knowledge_unit_ids": [],
+      "files": [
+        {
+          "file_type": "SVG",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\techdraw\\svg\\000029.svg",
+          "sha256": "8ccc47742f2fa1cd93b98f01832d77c4917d3f23c8ebd8248c0da4ad67291397",
+          "size_bytes": 19877,
+          "parser_status": "DOWNLOADED"
+        },
+        {
+          "file_type": "PDF",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\techdraw\\pdf\\000029.pdf",
+          "sha256": "53e58bdda508f2585acc00bf0d72cd2bae1663e435d80a709e510fc3275c0857",
+          "size_bytes": 6450,
+          "parser_status": "DOWNLOADED"
+        },
+        {
+          "file_type": "DXF",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\techdraw\\dxf\\000029.dxf",
+          "sha256": "b3171d72611e9b237ec70aaac7e6edb3d7ae2ceecf27460eb122efec1bfd9c7f",
+          "size_bytes": 80254,
+          "parser_status": "DOWNLOADED"
+        },
+        {
+          "file_type": "STEP",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\target_step\\000029.step",
+          "sha256": "94b97622e1630e3e8d90fa4bd4b463f5ede4229dbeceac988226cac5033af733",
+          "size_bytes": 110840,
+          "parser_status": "DOWNLOADED"
+        }
+      ]
+    },
+    {
+      "sample_id": "eccv2026_train_000030",
+      "source": "ECCV 2026 CAD Challenge (training split - unseen holdout v2)",
+      "source_url": "https://huggingface.co/datasets/jingwei-xu-00/eccv2026-cad-challenge-data",
+      "source_revision": "a2192fa8d0f24c76429f6b07804099dc01b1a292",
+      "license": "See downloaded LICENSE and ACKNOWLEDGEMENTS_AND_LICENSES.md",
+      "attribution": "jingwei-xu-00/eccv2026-cad-challenge-data",
+      "split": "test_fresh",
+      "is_genuine_pair": true,
+      "is_controlled_negative": false,
+      "negative_construction_method": null,
+      "pairing_evidence": "Official dataset pairing: matching train stem 000030 (disjoint unseen holdout v2).",
+      "ground_truth_method": "official_dataset_pairing_metadata",
+      "annotation_confidence": "high_source_pairing",
+      "expected_verdict": "MATCH",
+      "knowledge_unit_ids": [],
+      "files": [
+        {
+          "file_type": "SVG",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\techdraw\\svg\\000030.svg",
+          "sha256": "42712f3decda9431dffcf30ee35bf31cb7d8ac6df48fd1ef03d82c1da5486e8a",
+          "size_bytes": 40242,
+          "parser_status": "DOWNLOADED"
+        },
+        {
+          "file_type": "PDF",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\techdraw\\pdf\\000030.pdf",
+          "sha256": "a26845ff53e75ff112269758c00d0757a65198bd27ec00523091023eb746a05c",
+          "size_bytes": 9570,
+          "parser_status": "DOWNLOADED"
+        },
+        {
+          "file_type": "DXF",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\techdraw\\dxf\\000030.dxf",
+          "sha256": "c55e68e9f0d31ff2748c510aef8c86db16fe9c8cdf376c72af77723545e36b25",
+          "size_bytes": 49093,
+          "parser_status": "DOWNLOADED"
+        },
+        {
+          "file_type": "STEP",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\target_step\\000030.step",
+          "sha256": "baf182ffe83e655ae67bd21cbd0df871341b74df4cf3f296610b9b6c8a1ceb38",
+          "size_bytes": 113416,
+          "parser_status": "DOWNLOADED"
+        }
+      ]
+    },
+    {
+      "sample_id": "eccv2026_train_000031",
+      "source": "ECCV 2026 CAD Challenge (training split - unseen holdout v2)",
+      "source_url": "https://huggingface.co/datasets/jingwei-xu-00/eccv2026-cad-challenge-data",
+      "source_revision": "a2192fa8d0f24c76429f6b07804099dc01b1a292",
+      "license": "See downloaded LICENSE and ACKNOWLEDGEMENTS_AND_LICENSES.md",
+      "attribution": "jingwei-xu-00/eccv2026-cad-challenge-data",
+      "split": "test_fresh",
+      "is_genuine_pair": true,
+      "is_controlled_negative": false,
+      "negative_construction_method": null,
+      "pairing_evidence": "Official dataset pairing: matching train stem 000031 (disjoint unseen holdout v2).",
+      "ground_truth_method": "official_dataset_pairing_metadata",
+      "annotation_confidence": "high_source_pairing",
+      "expected_verdict": "MATCH",
+      "knowledge_unit_ids": [],
+      "files": [
+        {
+          "file_type": "SVG",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\techdraw\\svg\\000031.svg",
+          "sha256": "d00a4ae7b8466923f6d16cb6ed5fc678495b58254d5c168396687dd7266d2af1",
+          "size_bytes": 28931,
+          "parser_status": "DOWNLOADED"
+        },
+        {
+          "file_type": "PDF",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\techdraw\\pdf\\000031.pdf",
+          "sha256": "9bbb4fc31ba232eebdcaeb10131659380d2acd0b12daa12f0cc912e7a90be140",
+          "size_bytes": 5071,
+          "parser_status": "DOWNLOADED"
+        },
+        {
+          "file_type": "DXF",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\techdraw\\dxf\\000031.dxf",
+          "sha256": "f0e216d45618de869cea637ff4d2719349bc7d81e68c0e499d828ec74394d87d",
+          "size_bytes": 59854,
+          "parser_status": "DOWNLOADED"
+        },
+        {
+          "file_type": "STEP",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\target_step\\000031.step",
+          "sha256": "ba3f1022e2725464a991e6a304953a4bd99b98744ae5ea02b2119bf8c28d381d",
+          "size_bytes": 119341,
+          "parser_status": "DOWNLOADED"
+        }
+      ]
+    },
+    {
+      "sample_id": "eccv2026_train_000032",
+      "source": "ECCV 2026 CAD Challenge (training split - unseen holdout v2)",
+      "source_url": "https://huggingface.co/datasets/jingwei-xu-00/eccv2026-cad-challenge-data",
+      "source_revision": "a2192fa8d0f24c76429f6b07804099dc01b1a292",
+      "license": "See downloaded LICENSE and ACKNOWLEDGEMENTS_AND_LICENSES.md",
+      "attribution": "jingwei-xu-00/eccv2026-cad-challenge-data",
+      "split": "test_fresh",
+      "is_genuine_pair": true,
+      "is_controlled_negative": false,
+      "negative_construction_method": null,
+      "pairing_evidence": "Official dataset pairing: matching train stem 000032 (disjoint unseen holdout v2).",
+      "ground_truth_method": "official_dataset_pairing_metadata",
+      "annotation_confidence": "high_source_pairing",
+      "expected_verdict": "MATCH",
+      "knowledge_unit_ids": [],
+      "files": [
+        {
+          "file_type": "SVG",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\techdraw\\svg\\000032.svg",
+          "sha256": "81b4d5d90fe7072a9caf2286b65799e1f8477b660b072fb2a4ab5493b5fa6013",
+          "size_bytes": 23467,
+          "parser_status": "DOWNLOADED"
+        },
+        {
+          "file_type": "PDF",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\techdraw\\pdf\\000032.pdf",
+          "sha256": "be25004843bd0a8ec11bf807f71fc1decf551a0d5472a2366aca673c2534cf96",
+          "size_bytes": 4695,
+          "parser_status": "DOWNLOADED"
+        },
+        {
+          "file_type": "DXF",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\techdraw\\dxf\\000032.dxf",
+          "sha256": "73a28841324fbabcd228c5939407018a27688559b14dab7abdca8b7ad1853383",
+          "size_bytes": 44126,
+          "parser_status": "DOWNLOADED"
+        },
+        {
+          "file_type": "STEP",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\target_step\\000032.step",
+          "sha256": "e18e64aa656e5614f9ad441a02f34859c8e4ffcec1fcfe292b76d38af7647d12",
+          "size_bytes": 75232,
+          "parser_status": "DOWNLOADED"
+        }
+      ]
+    },
+    {
+      "sample_id": "eccv2026_train_000033",
+      "source": "ECCV 2026 CAD Challenge (training split - unseen holdout v2)",
+      "source_url": "https://huggingface.co/datasets/jingwei-xu-00/eccv2026-cad-challenge-data",
+      "source_revision": "a2192fa8d0f24c76429f6b07804099dc01b1a292",
+      "license": "See downloaded LICENSE and ACKNOWLEDGEMENTS_AND_LICENSES.md",
+      "attribution": "jingwei-xu-00/eccv2026-cad-challenge-data",
+      "split": "test_fresh",
+      "is_genuine_pair": true,
+      "is_controlled_negative": false,
+      "negative_construction_method": null,
+      "pairing_evidence": "Official dataset pairing: matching train stem 000033 (disjoint unseen holdout v2).",
+      "ground_truth_method": "official_dataset_pairing_metadata",
+      "annotation_confidence": "high_source_pairing",
+      "expected_verdict": "MATCH",
+      "knowledge_unit_ids": [],
+      "files": [
+        {
+          "file_type": "SVG",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\techdraw\\svg\\000033.svg",
+          "sha256": "9e728d34e06c0ef272521745dbd09ac7ad671039f1c3f29cf5443802b4a53dc1",
+          "size_bytes": 69759,
+          "parser_status": "DOWNLOADED"
+        },
+        {
+          "file_type": "PDF",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\techdraw\\pdf\\000033.pdf",
+          "sha256": "120afdf843a702eb7e705f6cc96d82aecbccfa3bfbcb6686073694780135c9b7",
+          "size_bytes": 7944,
+          "parser_status": "DOWNLOADED"
+        },
+        {
+          "file_type": "DXF",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\techdraw\\dxf\\000033.dxf",
+          "sha256": "fc4da35df5ad971ac901342de34bfb5f4a708c8af7e3d8670a971536a6050881",
+          "size_bytes": 92997,
+          "parser_status": "DOWNLOADED"
+        },
+        {
+          "file_type": "STEP",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\target_step\\000033.step",
+          "sha256": "5ad6e3266b7a830c4dceb6e047ec6e3e0f5fdd2c1186c71eabf243e34c4f5722",
+          "size_bytes": 359421,
+          "parser_status": "DOWNLOADED"
+        }
+      ]
+    },
+    {
+      "sample_id": "eccv2026_train_000034",
+      "source": "ECCV 2026 CAD Challenge (training split - unseen holdout v2)",
+      "source_url": "https://huggingface.co/datasets/jingwei-xu-00/eccv2026-cad-challenge-data",
+      "source_revision": "a2192fa8d0f24c76429f6b07804099dc01b1a292",
+      "license": "See downloaded LICENSE and ACKNOWLEDGEMENTS_AND_LICENSES.md",
+      "attribution": "jingwei-xu-00/eccv2026-cad-challenge-data",
+      "split": "test_fresh",
+      "is_genuine_pair": true,
+      "is_controlled_negative": false,
+      "negative_construction_method": null,
+      "pairing_evidence": "Official dataset pairing: matching train stem 000034 (disjoint unseen holdout v2).",
+      "ground_truth_method": "official_dataset_pairing_metadata",
+      "annotation_confidence": "high_source_pairing",
+      "expected_verdict": "MATCH",
+      "knowledge_unit_ids": [],
+      "files": [
+        {
+          "file_type": "SVG",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\techdraw\\svg\\000034.svg",
+          "sha256": "03b6c319201ffa189db0f6c35fc9bccace316a7001a7f77529434bcc4b117d90",
+          "size_bytes": 50681,
+          "parser_status": "DOWNLOADED"
+        },
+        {
+          "file_type": "PDF",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\techdraw\\pdf\\000034.pdf",
+          "sha256": "5138e3d00642a1a13481cf2be6ff443f28803c1bbd1830f3f9f08dafd52143fa",
+          "size_bytes": 6078,
+          "parser_status": "DOWNLOADED"
+        },
+        {
+          "file_type": "DXF",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\techdraw\\dxf\\000034.dxf",
+          "sha256": "3b5b87f658a0f437965f8088d9267c2a88f8f09e8414cf5990ce52d0409fa34a",
+          "size_bytes": 71077,
+          "parser_status": "DOWNLOADED"
+        },
+        {
+          "file_type": "STEP",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\target_step\\000034.step",
+          "sha256": "5b9079fa93a2661d2b20374ee35cc3223c3bf66a48b1bb6b07c9157bd45254c8",
+          "size_bytes": 219885,
+          "parser_status": "DOWNLOADED"
+        }
+      ]
+    },
+    {
+      "sample_id": "eccv2026_train_000035",
+      "source": "ECCV 2026 CAD Challenge (training split - unseen holdout v2)",
+      "source_url": "https://huggingface.co/datasets/jingwei-xu-00/eccv2026-cad-challenge-data",
+      "source_revision": "a2192fa8d0f24c76429f6b07804099dc01b1a292",
+      "license": "See downloaded LICENSE and ACKNOWLEDGEMENTS_AND_LICENSES.md",
+      "attribution": "jingwei-xu-00/eccv2026-cad-challenge-data",
+      "split": "test_fresh",
+      "is_genuine_pair": true,
+      "is_controlled_negative": false,
+      "negative_construction_method": null,
+      "pairing_evidence": "Official dataset pairing: matching train stem 000035 (disjoint unseen holdout v2).",
+      "ground_truth_method": "official_dataset_pairing_metadata",
+      "annotation_confidence": "high_source_pairing",
+      "expected_verdict": "MATCH",
+      "knowledge_unit_ids": [],
+      "files": [
+        {
+          "file_type": "SVG",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\techdraw\\svg\\000035.svg",
+          "sha256": "8c800e3b01f65c82dba105e3bc36e57c346349c189ab4e42c68e42bfdf984dd4",
+          "size_bytes": 26871,
+          "parser_status": "DOWNLOADED"
+        },
+        {
+          "file_type": "PDF",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\techdraw\\pdf\\000035.pdf",
+          "sha256": "3dc0d1e842402d0f477eb2382864a38c5bf8e949d1cc088d6b00087a749600e4",
+          "size_bytes": 5865,
+          "parser_status": "DOWNLOADED"
+        },
+        {
+          "file_type": "DXF",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\techdraw\\dxf\\000035.dxf",
+          "sha256": "59e5413f0ba0de7907bc2f9edf970a2a173be65099733753c9fb153a9fb47889",
+          "size_bytes": 51945,
+          "parser_status": "DOWNLOADED"
+        },
+        {
+          "file_type": "STEP",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\target_step\\000035.step",
+          "sha256": "be63efdd420f0225579d3fd397d1f4a11dbb9e0a8cc47fedef0bf62bbfd83839",
+          "size_bytes": 110455,
+          "parser_status": "DOWNLOADED"
+        }
+      ]
+    },
+    {
+      "sample_id": "eccv2026_train_000036",
+      "source": "ECCV 2026 CAD Challenge (training split - unseen holdout v2)",
+      "source_url": "https://huggingface.co/datasets/jingwei-xu-00/eccv2026-cad-challenge-data",
+      "source_revision": "a2192fa8d0f24c76429f6b07804099dc01b1a292",
+      "license": "See downloaded LICENSE and ACKNOWLEDGEMENTS_AND_LICENSES.md",
+      "attribution": "jingwei-xu-00/eccv2026-cad-challenge-data",
+      "split": "test_fresh",
+      "is_genuine_pair": true,
+      "is_controlled_negative": false,
+      "negative_construction_method": null,
+      "pairing_evidence": "Official dataset pairing: matching train stem 000036 (disjoint unseen holdout v2).",
+      "ground_truth_method": "official_dataset_pairing_metadata",
+      "annotation_confidence": "high_source_pairing",
+      "expected_verdict": "MATCH",
+      "knowledge_unit_ids": [],
+      "files": [
+        {
+          "file_type": "SVG",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\techdraw\\svg\\000036.svg",
+          "sha256": "9a2d01a0be7182d0262715136873bb46b2452a7400d29f0987cfc9a66e490f55",
+          "size_bytes": 19567,
+          "parser_status": "DOWNLOADED"
+        },
+        {
+          "file_type": "PDF",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\techdraw\\pdf\\000036.pdf",
+          "sha256": "41d416bded619c5c7d018763a89c1a453328c34443c59e6ebee1ad9ace2cb4e4",
+          "size_bytes": 4446,
+          "parser_status": "DOWNLOADED"
+        },
+        {
+          "file_type": "DXF",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\techdraw\\dxf\\000036.dxf",
+          "sha256": "3d22bbacbdb85fd55e45bbf9f3fa03f630acc7a7d6800abcb398c648ad275304",
+          "size_bytes": 38190,
+          "parser_status": "DOWNLOADED"
+        },
+        {
+          "file_type": "STEP",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\target_step\\000036.step",
+          "sha256": "ede679a38fde8ed3f2917095c4ba85b4c948e1cbd6f7b8e9056cfe2291bfa4e5",
+          "size_bytes": 65745,
+          "parser_status": "DOWNLOADED"
+        }
+      ]
+    },
+    {
+      "sample_id": "eccv2026_train_000037",
+      "source": "ECCV 2026 CAD Challenge (training split - unseen holdout v2)",
+      "source_url": "https://huggingface.co/datasets/jingwei-xu-00/eccv2026-cad-challenge-data",
+      "source_revision": "a2192fa8d0f24c76429f6b07804099dc01b1a292",
+      "license": "See downloaded LICENSE and ACKNOWLEDGEMENTS_AND_LICENSES.md",
+      "attribution": "jingwei-xu-00/eccv2026-cad-challenge-data",
+      "split": "test_fresh",
+      "is_genuine_pair": true,
+      "is_controlled_negative": false,
+      "negative_construction_method": null,
+      "pairing_evidence": "Official dataset pairing: matching train stem 000037 (disjoint unseen holdout v2).",
+      "ground_truth_method": "official_dataset_pairing_metadata",
+      "annotation_confidence": "high_source_pairing",
+      "expected_verdict": "MATCH",
+      "knowledge_unit_ids": [],
+      "files": [
+        {
+          "file_type": "SVG",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\techdraw\\svg\\000037.svg",
+          "sha256": "5e9e59310fc30ec3b7febc5416f467b0932cd5f7a25a8c64d7aef37006fe4ba6",
+          "size_bytes": 51790,
+          "parser_status": "DOWNLOADED"
+        },
+        {
+          "file_type": "PDF",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\techdraw\\pdf\\000037.pdf",
+          "sha256": "9319c97411131b9f2f6bfa9ec182ece97e4ba0471578425575dba672971674ab",
+          "size_bytes": 7886,
+          "parser_status": "DOWNLOADED"
+        },
+        {
+          "file_type": "DXF",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\techdraw\\dxf\\000037.dxf",
+          "sha256": "89db5f5d87d68007186ee5a5eaf5cc8e0f3d2ef6136f53ed4c48f7417d23f5a5",
+          "size_bytes": 51962,
+          "parser_status": "DOWNLOADED"
+        },
+        {
+          "file_type": "STEP",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\target_step\\000037.step",
+          "sha256": "901de8ce4aa1feadf42d416331e5102f78931fa1e72479f06d261989ad6b4511",
+          "size_bytes": 155496,
+          "parser_status": "DOWNLOADED"
+        }
+      ]
+    },
+    {
+      "sample_id": "eccv2026_train_000038",
+      "source": "ECCV 2026 CAD Challenge (training split - unseen holdout v2)",
+      "source_url": "https://huggingface.co/datasets/jingwei-xu-00/eccv2026-cad-challenge-data",
+      "source_revision": "a2192fa8d0f24c76429f6b07804099dc01b1a292",
+      "license": "See downloaded LICENSE and ACKNOWLEDGEMENTS_AND_LICENSES.md",
+      "attribution": "jingwei-xu-00/eccv2026-cad-challenge-data",
+      "split": "test_fresh",
+      "is_genuine_pair": true,
+      "is_controlled_negative": false,
+      "negative_construction_method": null,
+      "pairing_evidence": "Official dataset pairing: matching train stem 000038 (disjoint unseen holdout v2).",
+      "ground_truth_method": "official_dataset_pairing_metadata",
+      "annotation_confidence": "high_source_pairing",
+      "expected_verdict": "MATCH",
+      "knowledge_unit_ids": [],
+      "files": [
+        {
+          "file_type": "SVG",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\techdraw\\svg\\000038.svg",
+          "sha256": "87472c8c87f31b5ff856932778b920f034ef1d5c09c2394d18efa74239e1c6c5",
+          "size_bytes": 39439,
+          "parser_status": "DOWNLOADED"
+        },
+        {
+          "file_type": "PDF",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\techdraw\\pdf\\000038.pdf",
+          "sha256": "57d6f51b282d7e87ea8f0a79bb2a6644fbbae55f7ea27fdc02cc281a5c2e2c65",
+          "size_bytes": 5762,
+          "parser_status": "DOWNLOADED"
+        },
+        {
+          "file_type": "DXF",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\techdraw\\dxf\\000038.dxf",
+          "sha256": "19079484473f0786c53b22416672ad45ea4ea4360c3800656d9f64b0e97cacab",
+          "size_bytes": 61879,
+          "parser_status": "DOWNLOADED"
+        },
+        {
+          "file_type": "STEP",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\target_step\\000038.step",
+          "sha256": "e06089fff748a0a4109aaeff89348a658cfbd6ce86dbf924482352075acf717e",
+          "size_bytes": 129007,
+          "parser_status": "DOWNLOADED"
+        }
+      ]
+    },
+    {
+      "sample_id": "eccv2026_train_000039",
+      "source": "ECCV 2026 CAD Challenge (training split - unseen holdout v2)",
+      "source_url": "https://huggingface.co/datasets/jingwei-xu-00/eccv2026-cad-challenge-data",
+      "source_revision": "a2192fa8d0f24c76429f6b07804099dc01b1a292",
+      "license": "See downloaded LICENSE and ACKNOWLEDGEMENTS_AND_LICENSES.md",
+      "attribution": "jingwei-xu-00/eccv2026-cad-challenge-data",
+      "split": "test_fresh",
+      "is_genuine_pair": true,
+      "is_controlled_negative": false,
+      "negative_construction_method": null,
+      "pairing_evidence": "Official dataset pairing: matching train stem 000039 (disjoint unseen holdout v2).",
+      "ground_truth_method": "official_dataset_pairing_metadata",
+      "annotation_confidence": "high_source_pairing",
+      "expected_verdict": "MATCH",
+      "knowledge_unit_ids": [],
+      "files": [
+        {
+          "file_type": "SVG",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\techdraw\\svg\\000039.svg",
+          "sha256": "1ea0d7d42ec3e8802116a82d3d6be3bba4fc41c88c039224adb4b20675c29636",
+          "size_bytes": 35501,
+          "parser_status": "DOWNLOADED"
+        },
+        {
+          "file_type": "PDF",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\techdraw\\pdf\\000039.pdf",
+          "sha256": "4018f13b71c416a0a82cff9d7be4059d3be4edc9973557d8c0f9fe8cc76bd26e",
+          "size_bytes": 7311,
+          "parser_status": "DOWNLOADED"
+        },
+        {
+          "file_type": "DXF",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\techdraw\\dxf\\000039.dxf",
+          "sha256": "7ddb2cba4625e53c272a7a2bb36e3888b4d126f723cd06fca77079787a444137",
+          "size_bytes": 69884,
+          "parser_status": "DOWNLOADED"
+        },
+        {
+          "file_type": "STEP",
+          "relative_path": "data\\raw\\eccv2026_cad_challenge\\train\\target_step\\000039.step",
+          "sha256": "600a092fb7b1be353fda2757fd65293fbb781dbe270a38930e65d15f2459af7e",
+          "size_bytes": 440383,
           "parser_status": "DOWNLOADED"
         }
       ]

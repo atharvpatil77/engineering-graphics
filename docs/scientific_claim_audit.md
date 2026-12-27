@@ -9,8 +9,9 @@
 | "STEP indexer extracts exact B-Rep bounding boxes / volume" | **UNSUPPORTED** | Pure-Python indexer reports `APPROXIMATE_CARTESIAN_EXTREMA` and omits volume/area |
 | "DWG geometry is parsed natively" | **UNSUPPORTED** | Header-only version detection with honest conversion guidance |
 | "Cross-modal correspondence achieves F1=1.00 on synthetic 2D–3D fixtures" | **SUPPORTED (synthetic only)** | Explicitly labeled synthetic fixtures; NOT generalized real-world performance |
-| "Cross-modal correspondence generalizes out-of-the-box to unscaled ECCV TechDraw pairs" | **REFUTED (without scale recovery)** | `FA=14/16` due to normalized STEP vs paper-space A4 DXF coordinate mismatch (~55.6× on `000000`) |
+| "Cross-modal correspondence generalizes out-of-the-box to unscaled ECCV TechDraw pairs" | **REFUTED (without scale estimation)** | Raw 1:1 metric comparison yielded `FA=14/16` (`test_legacy`), `FA=16/16` (`test_fresh`) due to normalized STEP vs paper-space A4 DXF coordinates |
+| "General multi-feature scale consensus eliminates genuine false alarms on unseen ECCV pairs" | **SUPPORTED (with honest trade-off)** | On unseen `test_fresh` (`000024`–`000039`), achieved `F1=0.914, R=1.000, FA=0/16` with NO hard-coded scale, but uniform-scale negatives increased `FACC` to `3/8` (`DET=1/8`) |
 | "Drawing verification provides formal BIS SP 46 certification" | **UNSUPPORTED** | Educational rule checks only; not formal industrial certification |
-| "Live Gemini vision/text verified in this session" | **BLOCKED** | No `EGAI_API_KEY` / `GEMINI_API_KEY` present in environment |
-| "All 288 tests pass; 5 missing backup-zip tests fail honestly" | **SUPPORTED** | `288 passed, 5 failed, 1 warning` (4 `test_nd_bhatt_audit.py` + 1 `S4-B`) |
-| "Remote GitHub backup pushed" | **BLOCKED** | Local commit + tag + 40.3 MB bundle complete; remote push blocked by missing cached HTTPS credentials |
+| "Live Gemini vision/text verified in this session" | **SUPPORTED** | Verified via `.env`: text RAG (`42.9s`, cited `s3-b-lecture15-isometric-projection` p.10) & multimodal PNG (`34.2s`, accurate shape/line recognition) |
+| "All original backup-zip assets restored & verified" | **SUPPORTED** | 30 files restored from `da73217e-fef5-4cf2-baef-0e9005b4a90a.zip`; `test_nd_bhatt_audit.py` + `test_source_registry.py` pass `12/12` |
+| "Remote GitHub backup pushed" | **BLOCKED** | Local commit + tag + bundle complete; remote push blocked without cached HTTPS credentials |

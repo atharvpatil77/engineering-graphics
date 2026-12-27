@@ -47,6 +47,9 @@ class CorrespondenceConfig:
     parallel_angle_tol_deg: float = 2.0
     aspect_ratio_tol: float = 0.12
     dimension_match_tol_rel: float = 0.02
+    enable_scale_estimation: bool = False
+    scale_cluster_rel_tol: float = 0.01  # 1% relative consensus tolerance
+    min_scale_consensus_features: int = 2
     variant: VariantName = "spatial_orientation"
     extra: dict[str, Any] = field(default_factory=dict)
 
@@ -61,6 +64,7 @@ class CorrespondenceConfig:
             "min_multi_cylinder_corroboration": self.min_multi_cylinder_corroboration,
             "parallel_angle_tol_deg": self.parallel_angle_tol_deg,
             "aspect_ratio_tol": self.aspect_ratio_tol,
+            "enable_scale_estimation": self.enable_scale_estimation,
         }
 
 
@@ -200,6 +204,106 @@ def _find_lateral_cylinder_matches(
     return matches
 
 
+def _estimate_multi_feature_scale(
+    cad_2d: TwoDRepresentation,
+    cad_3d: ThreeDRepresentation,
+    cfg: CorrespondenceConfig,
+) -> tuple[float | None, str, dict[str, Any]]:
+    """Estimate a general DXF->STEP uniform scale via multi-feature ratio consensus.
+
+    Never hard-codes any dataset-specific scale factor. Uses only independent
+    unique (2D diameter / 3D diameter) correspondences across circles->cylinders
+    and arcs->circular edges. Returns (scale_3d_over_2d, source_label, diagnostics).
+    """
+    scale_2d_mm = cad_2d.unit_scale_to_mm if cad_2d.unit_scale_to_mm is not None else 1.0
+
+    # Unique positive feature diameters
+    c2_diams = sorted(set(round(c.diameter * scale_2d_mm, 5) for c in cad_2d.circles if c.diameter > 1e-6))
+    a2_diams = sorted(set(round(a.radius * 2.0 * scale_2d_mm, 5) for a in cad_2d.arcs if a.radius > 1e-6))
+    c3_diams = sorted(set(round(c.diameter, 5) for c in cad_3d.cylinders if c.diameter > 1e-6))
+    e3_diams = sorted(set(round(e.radius * 2.0, 5) for e in cad_3d.circular_edges if e.radius > 1e-6))
+
+    # 1. Check direct 1:1 metric agreement first (never override valid 1:1 geometry!)
+    direct_hits = 0
+    for d2 in c2_diams:
+        if any(_diameters_close(d2, d3, cfg.abs_tol_mm, cfg.rel_tol) for d3 in c3_diams):
+            direct_hits += 1
+    for d2 in a2_diams:
+        if any(_diameters_close(d2, d3, cfg.abs_tol_mm, cfg.rel_tol) for d3 in e3_diams):
+            direct_hits += 1
+    if direct_hits >= 1:
+        return (1.0, "DIRECT_METRIC_1_TO_1", {"direct_hits": direct_hits})
+
+    # 2. Build candidate ratios (d3 / d2) from independent typed feature pairs
+    #    Each entry stores (ratio, feature_key_2d, feature_key_3d)
+    candidates: list[tuple[float, str, str]] = []
+    for d2 in c2_diams:
+        for d3 in c3_diams:
+            r = d3 / d2
+            if 1e-4 <= r <= 1e4:
+                candidates.append((r, f"circ:{d2}", f"cyl:{d3}"))
+    for d2 in a2_diams:
+        for d3 in e3_diams:
+            r = d3 / d2
+            if 1e-4 <= r <= 1e4:
+                candidates.append((r, f"arc:{d2}", f"edge:{d3}"))
+
+    if not candidates:
+        return (None, "SCALE_UNESTIMABLE_NO_FEATURE_PAIRS", {"candidate_count": 0})
+
+    # 3. Robust 1D ratio consensus clustering (relative tolerance cfg.scale_cluster_rel_tol)
+    candidates.sort(key=lambda x: x[0])
+    best_support = 0
+    second_support = 0
+    best_ratios: list[float] = []
+
+    for i, (r_center, _, _) in enumerate(candidates):
+        used_2d: set[str] = set()
+        used_3d: set[str] = set()
+        cluster_ratios: list[float] = []
+        # Expand around anchor ratio
+        for r_val, k2, k3 in candidates:
+            if abs(r_val - r_center) / max(r_center, 1e-12) <= cfg.scale_cluster_rel_tol:
+                if k2 not in used_2d and k3 not in used_3d:
+                    used_2d.add(k2)
+                    used_3d.add(k3)
+                    cluster_ratios.append(r_val)
+        sup = len(cluster_ratios)
+        if sup > best_support:
+            # Record previous best if it represents a meaningfully distinct scale
+            if best_ratios:
+                prev_med = sorted(best_ratios)[len(best_ratios) // 2]
+                if abs(prev_med - r_center) / max(r_center, 1e-12) > 0.05:
+                    second_support = best_support
+            best_support = sup
+            best_ratios = cluster_ratios
+        elif sup > second_support and best_ratios:
+            best_med = sorted(best_ratios)[len(best_ratios) // 2]
+            if abs(best_med - r_center) / max(r_center, 1e-12) > 0.05:
+                second_support = sup
+
+    if best_support < cfg.min_scale_consensus_features:
+        return (
+            None,
+            "SCALE_INSUFFICIENT_CONSENSUS",
+            {"best_support": best_support, "required": cfg.min_scale_consensus_features},
+        )
+    if second_support >= best_support:
+        return (
+            None,
+            "SCALE_AMBIGUOUS_TIE",
+            {"best_support": best_support, "second_support": second_support},
+        )
+
+    best_ratios.sort()
+    median_scale = best_ratios[len(best_ratios) // 2]
+    return (
+        median_scale,
+        "MULTI_FEATURE_RATIO_CONSENSUS",
+        {"best_support": best_support, "second_support": second_support, "estimated_scale_3d_per_2d": round(median_scale, 6)},
+    )
+
+
 def compare_2d_and_3d(
     cad_2d: TwoDRepresentation,
     cad_3d: ThreeDRepresentation,
@@ -210,6 +314,37 @@ def compare_2d_and_3d(
     scale, scale_source = _estimate_scale(cad_2d, cad_3d)
     # Use 2D->mm conversion for physical comparisons against STEP diameters already normalized to mm
     scale_2d_mm = cad_2d.unit_scale_to_mm if cad_2d.unit_scale_to_mm is not None else 1.0
+
+    # Optional general multi-feature scale consensus (never hard-codes any dataset scale!)
+    if cfg.enable_scale_estimation and cfg.variant != "count_baseline":
+        est_scale, est_source, est_diag = _estimate_multi_feature_scale(cad_2d, cad_3d, cfg)
+        if est_scale is None:
+            # Missing/ambiguous unannotated scale -> UNDETERMINED rather than false MISMATCH
+            if not cad_2d.dimensions_mm:
+                return CorrespondenceReport(
+                    variant=cfg.variant,
+                    overall_verdict=Verdict.UNDETERMINED,
+                    decisive=False,
+                    checks=[
+                        FeatureCheckResult(
+                            check_id="CM-SCL-001",
+                            name="Multi-feature drawing scale estimation",
+                            verdict=Verdict.UNDETERMINED,
+                            confidence=0.0,
+                            is_strong_check=False,
+                            summary=f"Could not establish unambiguous drawing scale ({est_source}); abstaining.",
+                            evidence=est_diag,
+                        )
+                    ],
+                    abstention_reason=f"Ambiguous or missing scale metadata ({est_source}).",
+                    parameters=cfg.to_dict(),
+                    scale_used=None,
+                    scale_source=est_source,
+                )
+        else:
+            scale_2d_mm = scale_2d_mm * est_scale
+            scale = est_scale
+            scale_source = est_source
 
     checks: list[FeatureCheckResult] = []
     lateral_matches_all: list[dict[str, Any]] = []
