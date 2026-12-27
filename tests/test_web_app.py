@@ -102,7 +102,7 @@ class TestAPIEndpoints:
         assert "attach-btn" in html
         assert "attachment-input" in html
         assert "attachment-bar" in html
-        assert "EG-AI CORE v2.1" in html
+        assert "EG AGENT v3.0" in html
         assert "80 AutoCAD PROCS" in html
         assert 'href="/viewer"' in html
 

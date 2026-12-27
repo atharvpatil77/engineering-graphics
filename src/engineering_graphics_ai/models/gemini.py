@@ -136,8 +136,10 @@ class GeminiProvider:
 
                 except httpx.HTTPStatusError as exc:
                     status = exc.response.status_code
-                    if status not in _RETRYABLE_STATUS_CODES:
-                        # Non-retryable client error — raise immediately.
+                    body_low = exc.response.text[:400].lower()
+                    # Do NOT waste retries on permanent auth/client errors or exhausted daily quotas
+                    is_daily_quota = status == 429 and ("perday" in body_low or "daily" in body_low or "quota exceeded" in body_low)
+                    if status not in _RETRYABLE_STATUS_CODES or is_daily_quota:
                         raise LLMProviderError(
                             f"Gemini API returned HTTP {status}: "
                             f"{exc.response.text[:200]}"
@@ -145,7 +147,8 @@ class GeminiProvider:
 
                     last_exc = exc
                     if attempt < _MAX_ATTEMPTS - 1:
-                        wait = 2 ** attempt   # 1 s, 2 s for attempts 0, 1
+                        retry_after = exc.response.headers.get("Retry-After")
+                        wait = min(float(retry_after), 8.0) if (isinstance(retry_after, str) and retry_after.isdigit()) else (2 ** attempt)
                         time.sleep(wait)
 
                 except httpx.RequestError as exc:

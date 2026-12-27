@@ -6,11 +6,20 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import APIRouter, File, Form, HTTPException, Request, UploadFile
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, Response
 from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 
 from app.service import get_ai_service
+from engineering_graphics_ai.agent import run_eg_agent
+from engineering_graphics_ai.drawing import (
+    GLOBAL_SCENE_STORE,
+    export_dxf,
+    export_pdf,
+    export_png,
+    export_svg,
+)
+from engineering_graphics_ai.solver.library import SOLVER_CAPABILITIES
 from engineering_graphics_ai.cad import (
     analyze_dxf_bytes,
     analyze_iges_bytes,
@@ -53,7 +62,12 @@ class ChatResponse(BaseModel):
     answer: str
     status: str = "ok"
     source: str | None = None
+    badge: str | None = None
+    problem_family: str | None = None
     svg_diagram: str | None = None
+    export_id: str | None = None
+    max_step: int = 1
+    tool_trace: list[dict[str, Any]] = Field(default_factory=list)
 
 
 async def _read_upload_bounded(upload: UploadFile, max_bytes: int = MAX_UPLOAD_BYTES) -> bytes:
@@ -75,15 +89,52 @@ def _safe_filename(name: str | None, fallback: str) -> str:
 
 @router.post("/api/chat", response_model=ChatResponse)
 async def api_chat(payload: ChatRequest) -> dict[str, Any]:
-    """Execute grounded question answering through the production RAG pipeline."""
+    """Execute grounded question answering through the v3.0 tool-driven EG Agent."""
     service = get_ai_service()
-    result = await run_in_threadpool(service.answer_question, payload.question)
+    agent_res = await run_in_threadpool(run_eg_agent, payload.question, service)
     return {
-        "answer": result["answer"],
-        "status": result.get("status", "ok"),
-        "source": result.get("source"),
-        "svg_diagram": result.get("svg_diagram"),
+        "answer": agent_res.answer,
+        "status": agent_res.status,
+        "source": agent_res.source,
+        "badge": agent_res.badge,
+        "problem_family": agent_res.problem_family,
+        "svg_diagram": agent_res.svg_diagram,
+        "export_id": agent_res.export_id,
+        "max_step": agent_res.max_step,
+        "tool_trace": [t.model_dump() for t in agent_res.tool_trace],
     }
+
+
+@router.post("/api/v3/agent")
+async def api_v3_agent(payload: ChatRequest) -> dict[str, Any]:
+    """Structured v3.0 tool-driven engineering agent endpoint."""
+    service = get_ai_service()
+    agent_res = await run_in_threadpool(run_eg_agent, payload.question, service)
+    return agent_res.model_dump()
+
+
+@router.get("/api/v3/solvers")
+async def api_v3_solvers() -> dict[str, Any]:
+    """List all 9 deterministic Engineering Graphics solver families."""
+    return {"version": "3.0.0", "product": "EG Agent", "solvers": SOLVER_CAPABILITIES}
+
+
+@router.get("/api/v3/exports/{export_id}/{fmt}")
+async def api_v3_export_drawing(export_id: str, fmt: str) -> Response:
+    """Download a generated engineering drawing as SVG, PNG, PDF, or editable DXF."""
+    scene = GLOBAL_SCENE_STORE.get(export_id)
+    if scene is None:
+        raise HTTPException(status_code=404, detail="Drawing export expired or not found.")
+    fmt_l = fmt.lower()
+    if fmt_l == "svg":
+        return Response(content=export_svg(scene), media_type="image/svg+xml", headers={"Content-Disposition": f'attachment; filename="eg_agent_{export_id}.svg"'})
+    if fmt_l == "png":
+        return Response(content=await run_in_threadpool(export_png, scene), media_type="image/png", headers={"Content-Disposition": f'attachment; filename="eg_agent_{export_id}.png"'})
+    if fmt_l == "pdf":
+        return Response(content=await run_in_threadpool(export_pdf, scene), media_type="application/pdf", headers={"Content-Disposition": f'attachment; filename="eg_agent_{export_id}.pdf"'})
+    if fmt_l == "dxf":
+        return Response(content=await run_in_threadpool(export_dxf, scene), media_type="application/dxf", headers={"Content-Disposition": f'attachment; filename="eg_agent_{export_id}.dxf"'})
+    raise HTTPException(status_code=400, detail="Supported formats: svg, png, pdf, dxf.")
 
 
 @router.post("/api/image_chat")

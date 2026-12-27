@@ -71,7 +71,7 @@ def test_api_chat_routes_numerical_query_to_solver() -> None:
     assert resp.status_code == 200
     data = resp.json()
     assert data["status"] == "ok"
-    assert data["source"] == "deterministic_solver"
+    assert data["source"] in ("deterministic_solver", "deterministic_solver_v3")
     assert data["svg_diagram"] and "<svg" in data["svg_diagram"]
     assert "56.5685" in data["answer"]
     assert "134.8528" in data["answer"]

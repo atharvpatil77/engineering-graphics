@@ -388,12 +388,16 @@ function initChat() {
         appendMessage('ai', data.detail || 'Could not process the uploaded file.', null, 'ERROR', null);
       } else if (data.answer) {
         const isErr = ['error', 'provider_error', 'rate_limited', 'configuration_error'].includes(data.status);
-        const badge = isErr
+        const badge = data.badge || (isErr
           ? 'PROVIDER ERROR'
-          : (data.source === 'deterministic_solver'
+          : (data.source && data.source.includes('deterministic_solver')
               ? 'VERIFIED SOLVER'
-              : (data.source && data.source.includes('autocad') ? 'AUTOCAD EXTENSION' : 'GROUNDED BIS-SP46'));
-        appendMessage('ai', data.answer, null, badge, data.svg_diagram || null);
+              : (data.source && data.source.includes('autocad') ? 'RETRIEVAL GROUNDED' : 'GROUNDED BIS-SP46')));
+        appendMessage('ai', data.answer, null, badge, data.svg_diagram || null, {
+          exportId: data.export_id || null,
+          maxStep: data.max_step || 1,
+          toolTrace: data.tool_trace || [],
+        });
         if (activeFile && !isErr) {
           isFollowUpContext = true;
           if (attachMeta) {
@@ -434,7 +438,7 @@ function initChat() {
     setTimeout(() => { chatForm.dispatchEvent(new Event('submit')); }, 150);
   }
 
-  function appendMessage(sender, text, previewUrl = null, badgeLabel = 'GROUNDED BIS-SP46', svgDiagram = null) {
+  function appendMessage(sender, text, previewUrl = null, badgeLabel = 'GROUNDED BIS-SP46', svgDiagram = null, extra = {}) {
     const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     const row = document.createElement('div');
     row.className = `message-row ${sender}`;
@@ -452,18 +456,88 @@ function initChat() {
       `;
     } else {
       const formattedContent = formatAIMessage(text);
-      const svgHtml = svgDiagram ? `<div style="margin-top:12px;">${svgDiagram}</div>` : '';
+      const exportId = extra && extra.exportId;
+      const maxStep = (extra && extra.maxStep) || 1;
+      const trace = (extra && extra.toolTrace) || [];
+
+      let drawingBlock = '';
+      if (svgDiagram) {
+        const dlButtons = exportId
+          ? `<span style="margin-left:auto; display:inline-flex; gap:6px;">
+              <a href="/api/v3/exports/${exportId}/svg" download style="color:#00f0ff;font-size:10px;text-decoration:none;border:1px solid rgba(0,240,255,0.4);padding:2px 6px;border-radius:4px;">SVG</a>
+              <a href="/api/v3/exports/${exportId}/png" download style="color:#00f0ff;font-size:10px;text-decoration:none;border:1px solid rgba(0,240,255,0.4);padding:2px 6px;border-radius:4px;">PNG</a>
+              <a href="/api/v3/exports/${exportId}/pdf" download style="color:#00f0ff;font-size:10px;text-decoration:none;border:1px solid rgba(0,240,255,0.4);padding:2px 6px;border-radius:4px;">PDF</a>
+              <a href="/api/v3/exports/${exportId}/dxf" download style="color:#34d399;font-size:10px;text-decoration:none;border:1px solid rgba(52,211,153,0.45);padding:2px 6px;border-radius:4px;">DXF</a>
+            </span>`
+          : '';
+        const playbackBar = maxStep > 1
+          ? `<div class="eg-playback-bar" style="display:flex;align-items:center;gap:8px;margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:10px;color:#94a3b8;">
+              <button type="button" class="pb-prev" style="background:#0f172a;color:#00f0ff;border:1px solid rgba(0,240,255,0.3);border-radius:4px;padding:2px 7px;cursor:pointer;">◀</button>
+              <button type="button" class="pb-play" style="background:#0f172a;color:#00f0ff;border:1px solid rgba(0,240,255,0.3);border-radius:4px;padding:2px 8px;cursor:pointer;">▶ PLAY</button>
+              <button type="button" class="pb-next" style="background:#0f172a;color:#00f0ff;border:1px solid rgba(0,240,255,0.3);border-radius:4px;padding:2px 7px;cursor:pointer;">▶</button>
+              <span class="pb-label">STEP ${maxStep}/${maxStep}</span>
+              <button type="button" class="pb-dims" style="background:#0f172a;color:#a78bfa;border:1px solid rgba(167,139,250,0.4);border-radius:4px;padding:2px 7px;cursor:pointer;">DIMS</button>
+              ${dlButtons}
+            </div>`
+          : (dlButtons ? `<div style="display:flex;margin-top:8px;font-family:'JetBrains Mono',monospace;">${dlButtons}</div>` : '');
+        drawingBlock = `<div class="eg-drawing-wrap" style="margin-top:12px;">${svgDiagram}${playbackBar}</div>`;
+      }
+
+      const traceHtml = trace.length
+        ? `<details style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:10px;color:#94a3b8;">
+            <summary style="cursor:pointer;color:#38bdf8;">[ TOOL EXECUTION REPORT (${trace.length} step${trace.length>1?'s':''}) ]</summary>
+            <div style="margin-top:6px;padding:6px 8px;background:rgba(15,23,42,0.7);border-radius:4px;">
+              ${trace.map(t => `<div>• <strong>${escapeHtml(t.tool_name)}</strong> — ${escapeHtml(t.status)} (${t.latency_ms} ms): ${escapeHtml(t.summary)}</div>`).join('')}
+            </div>
+          </details>`
+        : '';
+
       const badgeStyle = (badgeLabel === 'PROVIDER ERROR' || badgeLabel === 'ERROR')
         ? ' style="background:rgba(239,68,68,0.2);color:#fca5a5;border-color:rgba(239,68,68,0.5);"'
         : '';
       row.innerHTML = `
         <div class="message-meta">
-          <span class="meta-sender">EG-AI // RESPONSE</span>
+          <span class="meta-sender">EG AGENT // RESPONSE</span>
           <span class="meta-badge"${badgeStyle}>${badgeLabel}</span>
           <span class="meta-time">${timeStr}</span>
         </div>
-        <div class="message-box ai-content">${formattedContent}${svgHtml}</div>
+        <div class="message-box ai-content">${formattedContent}${drawingBlock}${traceHtml}</div>
       `;
+
+      // Attach interactive step-by-step construction playback handlers
+      const wrap = row.querySelector('.eg-drawing-wrap');
+      if (wrap) {
+        const svgEl = wrap.querySelector('svg');
+        const labelEl = wrap.querySelector('.pb-label');
+        const prevBtn = wrap.querySelector('.pb-prev');
+        const nextBtn = wrap.querySelector('.pb-next');
+        const playBtn = wrap.querySelector('.pb-play');
+        const dimsBtn = wrap.querySelector('.pb-dims');
+        if (svgEl && maxStep > 1) {
+          let curStep = maxStep;
+          let dimsOn = true;
+          let timer = null;
+          const applyStep = () => {
+            svgEl.querySelectorAll('[data-step]').forEach((el) => {
+              const s = parseInt(el.getAttribute('data-step') || '1', 10);
+              const isDim = el.getAttribute('data-layer') === 'DIMENSION';
+              el.style.display = (s <= curStep && (dimsOn || !isDim)) ? '' : 'none';
+            });
+            if (labelEl) labelEl.textContent = `STEP ${curStep}/${maxStep}`;
+          };
+          if (prevBtn) prevBtn.addEventListener('click', () => { curStep = Math.max(1, curStep - 1); applyStep(); });
+          if (nextBtn) nextBtn.addEventListener('click', () => { curStep = Math.min(maxStep, curStep + 1); applyStep(); });
+          if (dimsBtn) dimsBtn.addEventListener('click', () => { dimsOn = !dimsOn; applyStep(); });
+          if (playBtn) playBtn.addEventListener('click', () => {
+            if (timer) { clearInterval(timer); timer = null; playBtn.textContent = '▶ PLAY'; return; }
+            curStep = 1; applyStep(); playBtn.textContent = '⏸ PAUSE';
+            timer = setInterval(() => {
+              if (curStep >= maxStep) { clearInterval(timer); timer = null; playBtn.textContent = '▶ PLAY'; return; }
+              curStep += 1; applyStep();
+            }, 700);
+          });
+        }
+      }
       // Render LaTeX math in the AI message box after DOM insertion
       const msgBox = row.querySelector('.ai-content');
       if (msgBox) {
