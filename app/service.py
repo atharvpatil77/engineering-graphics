@@ -15,6 +15,11 @@ import re
 from typing import Any
 
 from engineering_graphics_ai.config import Settings, settings
+from engineering_graphics_ai.knowledge_autocad import (
+    format_autocad_context,
+    is_autocad_query,
+    retrieve_autocad_procedures,
+)
 from engineering_graphics_ai.models.gemini import ConfigurationError, GeminiProvider, LLMProviderError
 from engineering_graphics_ai.models.interfaces import LLMProvider
 from engineering_graphics_ai.rag.generator import FakeLLMProvider, RAGGenerationError, RAGGenerator
@@ -222,13 +227,40 @@ class AIService:
                 "status": "error",
             }
 
-        # 1. Out-of-domain guard
-        if not self.is_engineering_graphics_query(clean_q):
+        # 1. Out-of-domain guard (allow both EG theory and AutoCAD procedural queries)
+        if not self.is_engineering_graphics_query(clean_q) and not is_autocad_query(clean_q):
             return {
                 "answer": NON_EG_RESPONSE,
                 "status": "ok",
                 "is_out_of_domain": True,
             }
+
+        # 1b. AutoCAD procedural extension routing (kept separate from 141-KU benchmark)
+        if is_autocad_query(clean_q):
+            matches = retrieve_autocad_procedures(clean_q, top_k=3)
+            if matches:
+                ctx = format_autocad_context(matches)
+                if self.provider_mode == "gemini":
+                    try:
+                        prompt = (
+                            "You are an Engineering Graphics and AutoCAD assistant. "
+                            "Answer the user question strictly using the verified AutoCAD procedures below. "
+                            "Cite procedure IDs and include command names, step order, units, and common errors.\n\n"
+                            f"PROCEDURES:\n{ctx}\n\nQUESTION: {clean_q}"
+                        )
+                        ans = self.provider.generate(prompt)
+                        return {
+                            "answer": ans.strip(),
+                            "status": "ok",
+                            "source": "autocad_extension_rag",
+                        }
+                    except Exception as err:
+                        logger.warning("Gemini failed on AutoCAD query; returning grounded procedure directly: %s", err)
+                return {
+                    "answer": f"Grounded AutoCAD Procedural Guidance (versioned extension, provider={self.provider_mode}):\n\n{ctx}",
+                    "status": "ok",
+                    "source": "autocad_extension_direct",
+                }
 
         # 2. Live generation through production RAGGenerator
         try:

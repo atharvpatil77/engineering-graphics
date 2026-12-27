@@ -1,0 +1,1013 @@
+{
+  "git_commit": "4d3aa7a",
+  "dataset_type": "EXPLICIT_SYNTHETIC_FIXTURE_BENCHMARK",
+  "warning": "These metrics are computed on explicitly labeled synthetic geometric fixtures for unit/ablation verification \u2014 NOT on real-world ECCV 2026 CAD Challenge blind test data.",
+  "peak_traced_memory_mb": 0.091,
+  "ablation_results": {
+    "count_baseline": {
+      "n_total": 16,
+      "n_genuine": 10,
+      "n_negative": 6,
+      "confusion_matrix": {
+        "genuine_as_MATCH": 5,
+        "genuine_as_MISMATCH": 5,
+        "genuine_as_UNDETERMINED": 0,
+        "negative_as_MATCH": 4,
+        "negative_as_MISMATCH": 2,
+        "negative_as_UNDETERMINED": 0
+      },
+      "decisive_coverage_genuine": 1.0,
+      "abstention_rate_overall": 0.0,
+      "match_precision": 0.5556,
+      "match_recall": 0.5,
+      "match_f1": 0.5263,
+      "accuracy_among_decisive": 0.4375,
+      "false_alarm_rate_genuine": 0.5,
+      "false_acceptance_rate_negative": 0.6667,
+      "mismatch_detection_rate_negative": 0.3333,
+      "runtime_ms_total": 0.626
+    },
+    "conservative": {
+      "n_total": 16,
+      "n_genuine": 10,
+      "n_negative": 6,
+      "confusion_matrix": {
+        "genuine_as_MATCH": 0,
+        "genuine_as_MISMATCH": 0,
+        "genuine_as_UNDETERMINED": 10,
+        "negative_as_MATCH": 0,
+        "negative_as_MISMATCH": 5,
+        "negative_as_UNDETERMINED": 1
+      },
+      "decisive_coverage_genuine": 0.0,
+      "abstention_rate_overall": 0.6875,
+      "match_precision": 0.0,
+      "match_recall": 0.0,
+      "match_f1": 0.0,
+      "accuracy_among_decisive": 1.0,
+      "false_alarm_rate_genuine": 0.0,
+      "false_acceptance_rate_negative": 0.0,
+      "mismatch_detection_rate_negative": 0.8333,
+      "runtime_ms_total": 11.015
+    },
+    "strong_feature": {
+      "n_total": 16,
+      "n_genuine": 10,
+      "n_negative": 6,
+      "confusion_matrix": {
+        "genuine_as_MATCH": 5,
+        "genuine_as_MISMATCH": 0,
+        "genuine_as_UNDETERMINED": 5,
+        "negative_as_MATCH": 0,
+        "negative_as_MISMATCH": 5,
+        "negative_as_UNDETERMINED": 1
+      },
+      "decisive_coverage_genuine": 0.5,
+      "abstention_rate_overall": 0.375,
+      "match_precision": 1.0,
+      "match_recall": 0.5,
+      "match_f1": 0.6667,
+      "accuracy_among_decisive": 1.0,
+      "false_alarm_rate_genuine": 0.0,
+      "false_acceptance_rate_negative": 0.0,
+      "mismatch_detection_rate_negative": 0.8333,
+      "runtime_ms_total": 8.919
+    },
+    "lateral_cylinder": {
+      "n_total": 16,
+      "n_genuine": 10,
+      "n_negative": 6,
+      "confusion_matrix": {
+        "genuine_as_MATCH": 10,
+        "genuine_as_MISMATCH": 0,
+        "genuine_as_UNDETERMINED": 0,
+        "negative_as_MATCH": 1,
+        "negative_as_MISMATCH": 5,
+        "negative_as_UNDETERMINED": 0
+      },
+      "decisive_coverage_genuine": 1.0,
+      "abstention_rate_overall": 0.0,
+      "match_precision": 0.9091,
+      "match_recall": 1.0,
+      "match_f1": 0.9524,
+      "accuracy_among_decisive": 0.9375,
+      "false_alarm_rate_genuine": 0.0,
+      "false_acceptance_rate_negative": 0.1667,
+      "mismatch_detection_rate_negative": 0.8333,
+      "runtime_ms_total": 33.667
+    },
+    "spatial_orientation": {
+      "n_total": 16,
+      "n_genuine": 10,
+      "n_negative": 6,
+      "confusion_matrix": {
+        "genuine_as_MATCH": 10,
+        "genuine_as_MISMATCH": 0,
+        "genuine_as_UNDETERMINED": 0,
+        "negative_as_MATCH": 0,
+        "negative_as_MISMATCH": 6,
+        "negative_as_UNDETERMINED": 0
+      },
+      "decisive_coverage_genuine": 1.0,
+      "abstention_rate_overall": 0.0,
+      "match_precision": 1.0,
+      "match_recall": 1.0,
+      "match_f1": 1.0,
+      "accuracy_among_decisive": 1.0,
+      "false_alarm_rate_genuine": 0.0,
+      "false_acceptance_rate_negative": 0.0,
+      "mismatch_detection_rate_negative": 1.0,
+      "runtime_ms_total": 33.343
+    }
+  },
+  "autocad_extension_eval": {
+    "corpus_size": 20,
+    "probe_count": 10,
+    "recall@1": 0.7,
+    "recall@3": 1.0,
+    "details": [
+      {
+        "query": "How do I draw a rounded corner with FILLET?",
+        "expected": "AC-PROC-009",
+        "top3": [
+          "AC-PROC-009",
+          "AC-PROC-014",
+          "AC-PROC-004"
+        ]
+      },
+      {
+        "query": "Which command creates a polar bolt-hole pattern?",
+        "expected": "AC-PROC-013",
+        "top3": [
+          "AC-PROC-004",
+          "AC-PROC-013",
+          "AC-PROC-002"
+        ]
+      },
+      {
+        "query": "How do I draw an isometric circle in AutoCAD?",
+        "expected": "AC-PROC-016",
+        "top3": [
+          "AC-PROC-003",
+          "AC-PROC-014",
+          "AC-PROC-016"
+        ]
+      },
+      {
+        "query": "How do I subtract a cylinder to make a hole in 3D?",
+        "expected": "AC-PROC-017",
+        "top3": [
+          "AC-PROC-017",
+          "AC-PROC-004",
+          "AC-PROC-014"
+        ]
+      },
+      {
+        "query": "How do I set up millimeter units and sheet limits?",
+        "expected": "AC-PROC-018",
+        "top3": [
+          "AC-PROC-018",
+          "AC-PROC-014",
+          "AC-PROC-019"
+        ]
+      },
+      {
+        "query": "How do I export a scaled PDF from a layout?",
+        "expected": "AC-PROC-019",
+        "top3": [
+          "AC-PROC-019",
+          "AC-PROC-004",
+          "AC-PROC-014"
+        ]
+      },
+      {
+        "query": "Why do my dashed lines look solid in AutoCAD?",
+        "expected": "AC-PROC-020",
+        "top3": [
+          "AC-PROC-020",
+          "AC-PROC-008",
+          "AC-PROC-007"
+        ]
+      },
+      {
+        "query": "How do I create a closed polyline for extrusion?",
+        "expected": "AC-PROC-002",
+        "top3": [
+          "AC-PROC-002",
+          "AC-PROC-004",
+          "AC-PROC-014"
+        ]
+      },
+      {
+        "query": "How do I add associative diameter dimensions?",
+        "expected": "AC-PROC-015",
+        "top3": [
+          "AC-PROC-014",
+          "AC-PROC-015",
+          "AC-PROC-003"
+        ]
+      },
+      {
+        "query": "How do I bevel a corner with CHAMFER?",
+        "expected": "AC-PROC-010",
+        "top3": [
+          "AC-PROC-010",
+          "AC-PROC-014",
+          "AC-PROC-004"
+        ]
+      }
+    ]
+  },
+  "per_sample_results": {
+    "count_baseline": [
+      {
+        "id": "SYN-GEN-CIRC-1",
+        "category": "genuine_circle",
+        "label": "MATCH",
+        "predicted": "MATCH",
+        "decisive": true,
+        "contradictions": [],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-GEN-CIRC-2",
+        "category": "genuine_circle",
+        "label": "MATCH",
+        "predicted": "MATCH",
+        "decisive": true,
+        "contradictions": [],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-GEN-CIRC-3",
+        "category": "genuine_circle",
+        "label": "MATCH",
+        "predicted": "MATCH",
+        "decisive": true,
+        "contradictions": [],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-GEN-CIRC-4",
+        "category": "genuine_circle",
+        "label": "MATCH",
+        "predicted": "MATCH",
+        "decisive": true,
+        "contradictions": [],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-GEN-CIRC-5",
+        "category": "genuine_circle",
+        "label": "MATCH",
+        "predicted": "MATCH",
+        "decisive": true,
+        "contradictions": [],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-GEN-LAT-1",
+        "category": "genuine_lateral_only",
+        "label": "MATCH",
+        "predicted": "MISMATCH",
+        "decisive": true,
+        "contradictions": [
+          "Count mismatch: 0 vs 1"
+        ],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-GEN-LAT-2",
+        "category": "genuine_lateral_only",
+        "label": "MATCH",
+        "predicted": "MISMATCH",
+        "decisive": true,
+        "contradictions": [
+          "Count mismatch: 0 vs 1"
+        ],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-GEN-LAT-3",
+        "category": "genuine_lateral_only",
+        "label": "MATCH",
+        "predicted": "MISMATCH",
+        "decisive": true,
+        "contradictions": [
+          "Count mismatch: 0 vs 1"
+        ],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-GEN-LAT-4",
+        "category": "genuine_lateral_only",
+        "label": "MATCH",
+        "predicted": "MISMATCH",
+        "decisive": true,
+        "contradictions": [
+          "Count mismatch: 0 vs 1"
+        ],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-GEN-LAT-5",
+        "category": "genuine_lateral_only",
+        "label": "MATCH",
+        "predicted": "MISMATCH",
+        "decisive": true,
+        "contradictions": [
+          "Count mismatch: 0 vs 1"
+        ],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-NEG-WRONG-1",
+        "category": "wrong_model",
+        "label": "MISMATCH",
+        "predicted": "MATCH",
+        "decisive": true,
+        "contradictions": [],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-NEG-MISSING-2",
+        "category": "missing_geometry",
+        "label": "MISMATCH",
+        "predicted": "MISMATCH",
+        "decisive": true,
+        "contradictions": [
+          "Count mismatch: 1 vs 0"
+        ],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-NEG-CIRCLE-3",
+        "category": "wrong_circle_diameter",
+        "label": "MISMATCH",
+        "predicted": "MATCH",
+        "decisive": true,
+        "contradictions": [],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-NEG-SCALE-4",
+        "category": "scale_inconsistency",
+        "label": "MISMATCH",
+        "predicted": "MATCH",
+        "decisive": true,
+        "contradictions": [],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-NEG-DIM-5",
+        "category": "dimension_mismatch",
+        "label": "MISMATCH",
+        "predicted": "MATCH",
+        "decisive": true,
+        "contradictions": [],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-NEG-DENSE-6",
+        "category": "dense_slot_pattern",
+        "label": "MISMATCH",
+        "predicted": "MISMATCH",
+        "decisive": true,
+        "contradictions": [
+          "Count mismatch: 0 vs 1"
+        ],
+        "lateral_match_count": 0
+      }
+    ],
+    "conservative": [
+      {
+        "id": "SYN-GEN-CIRC-1",
+        "category": "genuine_circle",
+        "label": "MATCH",
+        "predicted": "UNDETERMINED",
+        "decisive": false,
+        "contradictions": [],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-GEN-CIRC-2",
+        "category": "genuine_circle",
+        "label": "MATCH",
+        "predicted": "UNDETERMINED",
+        "decisive": false,
+        "contradictions": [],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-GEN-CIRC-3",
+        "category": "genuine_circle",
+        "label": "MATCH",
+        "predicted": "UNDETERMINED",
+        "decisive": false,
+        "contradictions": [],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-GEN-CIRC-4",
+        "category": "genuine_circle",
+        "label": "MATCH",
+        "predicted": "UNDETERMINED",
+        "decisive": false,
+        "contradictions": [],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-GEN-CIRC-5",
+        "category": "genuine_circle",
+        "label": "MATCH",
+        "predicted": "UNDETERMINED",
+        "decisive": false,
+        "contradictions": [],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-GEN-LAT-1",
+        "category": "genuine_lateral_only",
+        "label": "MATCH",
+        "predicted": "UNDETERMINED",
+        "decisive": false,
+        "contradictions": [],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-GEN-LAT-2",
+        "category": "genuine_lateral_only",
+        "label": "MATCH",
+        "predicted": "UNDETERMINED",
+        "decisive": false,
+        "contradictions": [],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-GEN-LAT-3",
+        "category": "genuine_lateral_only",
+        "label": "MATCH",
+        "predicted": "UNDETERMINED",
+        "decisive": false,
+        "contradictions": [],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-GEN-LAT-4",
+        "category": "genuine_lateral_only",
+        "label": "MATCH",
+        "predicted": "UNDETERMINED",
+        "decisive": false,
+        "contradictions": [],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-GEN-LAT-5",
+        "category": "genuine_lateral_only",
+        "label": "MATCH",
+        "predicted": "UNDETERMINED",
+        "decisive": false,
+        "contradictions": [],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-NEG-WRONG-1",
+        "category": "wrong_model",
+        "label": "MISMATCH",
+        "predicted": "MISMATCH",
+        "decisive": true,
+        "contradictions": [
+          "0/1 unique 3D cylinder diameters matched in 2D."
+        ],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-NEG-MISSING-2",
+        "category": "missing_geometry",
+        "label": "MISMATCH",
+        "predicted": "MISMATCH",
+        "decisive": true,
+        "contradictions": [
+          "2D circles present with zero 3D cylindrical surfaces."
+        ],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-NEG-CIRCLE-3",
+        "category": "wrong_circle_diameter",
+        "label": "MISMATCH",
+        "predicted": "MISMATCH",
+        "decisive": true,
+        "contradictions": [
+          "0/1 unique 3D cylinder diameters matched in 2D."
+        ],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-NEG-SCALE-4",
+        "category": "scale_inconsistency",
+        "label": "MISMATCH",
+        "predicted": "MISMATCH",
+        "decisive": true,
+        "contradictions": [
+          "0/1 unique 3D cylinder diameters matched in 2D.",
+          "No annotated 2D dimensions matched any 3D extent/diameter."
+        ],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-NEG-DIM-5",
+        "category": "dimension_mismatch",
+        "label": "MISMATCH",
+        "predicted": "MISMATCH",
+        "decisive": true,
+        "contradictions": [
+          "No annotated 2D dimensions matched any 3D extent/diameter."
+        ],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-NEG-DENSE-6",
+        "category": "dense_slot_pattern",
+        "label": "MISMATCH",
+        "predicted": "UNDETERMINED",
+        "decisive": false,
+        "contradictions": [],
+        "lateral_match_count": 0
+      }
+    ],
+    "strong_feature": [
+      {
+        "id": "SYN-GEN-CIRC-1",
+        "category": "genuine_circle",
+        "label": "MATCH",
+        "predicted": "MATCH",
+        "decisive": true,
+        "contradictions": [],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-GEN-CIRC-2",
+        "category": "genuine_circle",
+        "label": "MATCH",
+        "predicted": "MATCH",
+        "decisive": true,
+        "contradictions": [],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-GEN-CIRC-3",
+        "category": "genuine_circle",
+        "label": "MATCH",
+        "predicted": "MATCH",
+        "decisive": true,
+        "contradictions": [],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-GEN-CIRC-4",
+        "category": "genuine_circle",
+        "label": "MATCH",
+        "predicted": "MATCH",
+        "decisive": true,
+        "contradictions": [],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-GEN-CIRC-5",
+        "category": "genuine_circle",
+        "label": "MATCH",
+        "predicted": "MATCH",
+        "decisive": true,
+        "contradictions": [],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-GEN-LAT-1",
+        "category": "genuine_lateral_only",
+        "label": "MATCH",
+        "predicted": "UNDETERMINED",
+        "decisive": false,
+        "contradictions": [],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-GEN-LAT-2",
+        "category": "genuine_lateral_only",
+        "label": "MATCH",
+        "predicted": "UNDETERMINED",
+        "decisive": false,
+        "contradictions": [],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-GEN-LAT-3",
+        "category": "genuine_lateral_only",
+        "label": "MATCH",
+        "predicted": "UNDETERMINED",
+        "decisive": false,
+        "contradictions": [],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-GEN-LAT-4",
+        "category": "genuine_lateral_only",
+        "label": "MATCH",
+        "predicted": "UNDETERMINED",
+        "decisive": false,
+        "contradictions": [],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-GEN-LAT-5",
+        "category": "genuine_lateral_only",
+        "label": "MATCH",
+        "predicted": "UNDETERMINED",
+        "decisive": false,
+        "contradictions": [],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-NEG-WRONG-1",
+        "category": "wrong_model",
+        "label": "MISMATCH",
+        "predicted": "MISMATCH",
+        "decisive": true,
+        "contradictions": [
+          "0/1 unique 3D cylinder diameters matched in 2D."
+        ],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-NEG-MISSING-2",
+        "category": "missing_geometry",
+        "label": "MISMATCH",
+        "predicted": "MISMATCH",
+        "decisive": true,
+        "contradictions": [
+          "2D circles present with zero 3D cylindrical surfaces."
+        ],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-NEG-CIRCLE-3",
+        "category": "wrong_circle_diameter",
+        "label": "MISMATCH",
+        "predicted": "MISMATCH",
+        "decisive": true,
+        "contradictions": [
+          "0/1 unique 3D cylinder diameters matched in 2D."
+        ],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-NEG-SCALE-4",
+        "category": "scale_inconsistency",
+        "label": "MISMATCH",
+        "predicted": "MISMATCH",
+        "decisive": true,
+        "contradictions": [
+          "0/1 unique 3D cylinder diameters matched in 2D.",
+          "No annotated 2D dimensions matched any 3D extent/diameter."
+        ],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-NEG-DIM-5",
+        "category": "dimension_mismatch",
+        "label": "MISMATCH",
+        "predicted": "MISMATCH",
+        "decisive": true,
+        "contradictions": [
+          "No annotated 2D dimensions matched any 3D extent/diameter."
+        ],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-NEG-DENSE-6",
+        "category": "dense_slot_pattern",
+        "label": "MISMATCH",
+        "predicted": "UNDETERMINED",
+        "decisive": false,
+        "contradictions": [],
+        "lateral_match_count": 0
+      }
+    ],
+    "lateral_cylinder": [
+      {
+        "id": "SYN-GEN-CIRC-1",
+        "category": "genuine_circle",
+        "label": "MATCH",
+        "predicted": "MATCH",
+        "decisive": true,
+        "contradictions": [],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-GEN-CIRC-2",
+        "category": "genuine_circle",
+        "label": "MATCH",
+        "predicted": "MATCH",
+        "decisive": true,
+        "contradictions": [],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-GEN-CIRC-3",
+        "category": "genuine_circle",
+        "label": "MATCH",
+        "predicted": "MATCH",
+        "decisive": true,
+        "contradictions": [],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-GEN-CIRC-4",
+        "category": "genuine_circle",
+        "label": "MATCH",
+        "predicted": "MATCH",
+        "decisive": true,
+        "contradictions": [],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-GEN-CIRC-5",
+        "category": "genuine_circle",
+        "label": "MATCH",
+        "predicted": "MATCH",
+        "decisive": true,
+        "contradictions": [],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-GEN-LAT-1",
+        "category": "genuine_lateral_only",
+        "label": "MATCH",
+        "predicted": "MATCH",
+        "decisive": true,
+        "contradictions": [],
+        "lateral_match_count": 1
+      },
+      {
+        "id": "SYN-GEN-LAT-2",
+        "category": "genuine_lateral_only",
+        "label": "MATCH",
+        "predicted": "MATCH",
+        "decisive": true,
+        "contradictions": [],
+        "lateral_match_count": 1
+      },
+      {
+        "id": "SYN-GEN-LAT-3",
+        "category": "genuine_lateral_only",
+        "label": "MATCH",
+        "predicted": "MATCH",
+        "decisive": true,
+        "contradictions": [],
+        "lateral_match_count": 1
+      },
+      {
+        "id": "SYN-GEN-LAT-4",
+        "category": "genuine_lateral_only",
+        "label": "MATCH",
+        "predicted": "MATCH",
+        "decisive": true,
+        "contradictions": [],
+        "lateral_match_count": 1
+      },
+      {
+        "id": "SYN-GEN-LAT-5",
+        "category": "genuine_lateral_only",
+        "label": "MATCH",
+        "predicted": "MATCH",
+        "decisive": true,
+        "contradictions": [],
+        "lateral_match_count": 1
+      },
+      {
+        "id": "SYN-NEG-WRONG-1",
+        "category": "wrong_model",
+        "label": "MISMATCH",
+        "predicted": "MISMATCH",
+        "decisive": true,
+        "contradictions": [
+          "0/1 unique 3D cylinder diameters matched in 2D."
+        ],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-NEG-MISSING-2",
+        "category": "missing_geometry",
+        "label": "MISMATCH",
+        "predicted": "MISMATCH",
+        "decisive": true,
+        "contradictions": [
+          "2D circles present with zero 3D cylindrical surfaces."
+        ],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-NEG-CIRCLE-3",
+        "category": "wrong_circle_diameter",
+        "label": "MISMATCH",
+        "predicted": "MISMATCH",
+        "decisive": true,
+        "contradictions": [
+          "0/1 unique 3D cylinder diameters matched in 2D."
+        ],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-NEG-SCALE-4",
+        "category": "scale_inconsistency",
+        "label": "MISMATCH",
+        "predicted": "MISMATCH",
+        "decisive": true,
+        "contradictions": [
+          "0/1 unique 3D cylinder diameters matched in 2D.",
+          "No annotated 2D dimensions matched any 3D extent/diameter."
+        ],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-NEG-DIM-5",
+        "category": "dimension_mismatch",
+        "label": "MISMATCH",
+        "predicted": "MISMATCH",
+        "decisive": true,
+        "contradictions": [
+          "No annotated 2D dimensions matched any 3D extent/diameter."
+        ],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-NEG-DENSE-6",
+        "category": "dense_slot_pattern",
+        "label": "MISMATCH",
+        "predicted": "MATCH",
+        "decisive": true,
+        "contradictions": [],
+        "lateral_match_count": 5
+      }
+    ],
+    "spatial_orientation": [
+      {
+        "id": "SYN-GEN-CIRC-1",
+        "category": "genuine_circle",
+        "label": "MATCH",
+        "predicted": "MATCH",
+        "decisive": true,
+        "contradictions": [],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-GEN-CIRC-2",
+        "category": "genuine_circle",
+        "label": "MATCH",
+        "predicted": "MATCH",
+        "decisive": true,
+        "contradictions": [],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-GEN-CIRC-3",
+        "category": "genuine_circle",
+        "label": "MATCH",
+        "predicted": "MATCH",
+        "decisive": true,
+        "contradictions": [],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-GEN-CIRC-4",
+        "category": "genuine_circle",
+        "label": "MATCH",
+        "predicted": "MATCH",
+        "decisive": true,
+        "contradictions": [],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-GEN-CIRC-5",
+        "category": "genuine_circle",
+        "label": "MATCH",
+        "predicted": "MATCH",
+        "decisive": true,
+        "contradictions": [],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-GEN-LAT-1",
+        "category": "genuine_lateral_only",
+        "label": "MATCH",
+        "predicted": "MATCH",
+        "decisive": true,
+        "contradictions": [],
+        "lateral_match_count": 1
+      },
+      {
+        "id": "SYN-GEN-LAT-2",
+        "category": "genuine_lateral_only",
+        "label": "MATCH",
+        "predicted": "MATCH",
+        "decisive": true,
+        "contradictions": [],
+        "lateral_match_count": 1
+      },
+      {
+        "id": "SYN-GEN-LAT-3",
+        "category": "genuine_lateral_only",
+        "label": "MATCH",
+        "predicted": "MATCH",
+        "decisive": true,
+        "contradictions": [],
+        "lateral_match_count": 1
+      },
+      {
+        "id": "SYN-GEN-LAT-4",
+        "category": "genuine_lateral_only",
+        "label": "MATCH",
+        "predicted": "MATCH",
+        "decisive": true,
+        "contradictions": [],
+        "lateral_match_count": 1
+      },
+      {
+        "id": "SYN-GEN-LAT-5",
+        "category": "genuine_lateral_only",
+        "label": "MATCH",
+        "predicted": "MATCH",
+        "decisive": true,
+        "contradictions": [],
+        "lateral_match_count": 1
+      },
+      {
+        "id": "SYN-NEG-WRONG-1",
+        "category": "wrong_model",
+        "label": "MISMATCH",
+        "predicted": "MISMATCH",
+        "decisive": true,
+        "contradictions": [
+          "0/1 unique 3D cylinder diameters matched in 2D."
+        ],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-NEG-MISSING-2",
+        "category": "missing_geometry",
+        "label": "MISMATCH",
+        "predicted": "MISMATCH",
+        "decisive": true,
+        "contradictions": [
+          "2D circles present with zero 3D cylindrical surfaces."
+        ],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-NEG-CIRCLE-3",
+        "category": "wrong_circle_diameter",
+        "label": "MISMATCH",
+        "predicted": "MISMATCH",
+        "decisive": true,
+        "contradictions": [
+          "0/1 unique 3D cylinder diameters matched in 2D."
+        ],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-NEG-SCALE-4",
+        "category": "scale_inconsistency",
+        "label": "MISMATCH",
+        "predicted": "MISMATCH",
+        "decisive": true,
+        "contradictions": [
+          "0/1 unique 3D cylinder diameters matched in 2D.",
+          "No annotated 2D dimensions matched any 3D extent/diameter."
+        ],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-NEG-DIM-5",
+        "category": "dimension_mismatch",
+        "label": "MISMATCH",
+        "predicted": "MISMATCH",
+        "decisive": true,
+        "contradictions": [
+          "No annotated 2D dimensions matched any 3D extent/diameter."
+        ],
+        "lateral_match_count": 0
+      },
+      {
+        "id": "SYN-NEG-DENSE-6",
+        "category": "dense_slot_pattern",
+        "label": "MISMATCH",
+        "predicted": "MISMATCH",
+        "decisive": true,
+        "contradictions": [
+          "0/1 unique 3D cylinder diameters matched in 2D."
+        ],
+        "lateral_match_count": 0
+      }
+    ]
+  }
+}

@@ -2,18 +2,21 @@
 
 from __future__ import annotations
 
+import threading
 from typing import Sequence
 from engineering_graphics_ai.retrieval.interfaces import Reranker, RetrievedChunk
 
 
 DEFAULT_RERANKER_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+_MODEL_CACHE: dict[str, object] = {}
+_MODEL_CACHE_LOCK = threading.Lock()
 
 
 class CrossEncoderReranker:
     """Second-stage neural re-ranker using a cross-encoder model.
 
-    Evaluates full cross-attention between the query and candidate documents,
-    enabling fine-grained semantic disambiguation among top dense retrieval candidates.
+    Uses a thread-safe module-level cache so repeated instantiations never
+    reload transformer weights on CPU-only laptops.
     """
 
     def __init__(self, model_name: str = DEFAULT_RERANKER_MODEL) -> None:
@@ -21,9 +24,13 @@ class CrossEncoderReranker:
         self._model = None  # Lazy initialization
 
     def _get_model(self):
-        if self._model is None:
-            from sentence_transformers import CrossEncoder
-            self._model = CrossEncoder(self.model_name)
+        if self._model is not None:
+            return self._model
+        with _MODEL_CACHE_LOCK:
+            if self.model_name not in _MODEL_CACHE:
+                from sentence_transformers import CrossEncoder
+                _MODEL_CACHE[self.model_name] = CrossEncoder(self.model_name)
+            self._model = _MODEL_CACHE[self.model_name]
         return self._model
 
     def rerank(

@@ -5,11 +5,24 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
+from starlette.concurrency import run_in_threadpool
 
 from app.service import get_ai_service
+from engineering_graphics_ai.cad import (
+    analyze_dxf_bytes,
+    analyze_iges_bytes,
+    analyze_step_bytes,
+    analyze_stl_bytes,
+    detect_dwg,
+    has_opencascade_backend,
+)
+from engineering_graphics_ai.intelligence import CorrespondenceConfig
+from engineering_graphics_ai.knowledge_autocad import load_autocad_procedures
+from engineering_graphics_ai.reasoning import build_unified_representation
+from engineering_graphics_ai.visual import MAX_UPLOAD_BYTES, inspect_visual_bytes
 
 router = APIRouter()
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -27,14 +40,179 @@ class ChatResponse(BaseModel):
     status: str = "ok"
 
 
+async def _read_upload_bounded(upload: UploadFile, max_bytes: int = MAX_UPLOAD_BYTES) -> bytes:
+    """Safely read an uploaded file with an enforced size limit."""
+    data = await upload.read(max_bytes + 1)
+    if len(data) > max_bytes:
+        raise HTTPException(
+            status_code=413,
+            detail=f"File '{upload.filename}' exceeds {max_bytes // (1024 * 1024)} MiB upload limit.",
+        )
+    if not data:
+        raise HTTPException(status_code=400, detail=f"File '{upload.filename}' is empty.")
+    return data
+
+
+def _safe_filename(name: str | None, fallback: str) -> str:
+    return Path(name or fallback).name or fallback
+
+
 @router.post("/api/chat", response_model=ChatResponse)
 async def api_chat(payload: ChatRequest) -> dict[str, Any]:
     """Execute grounded question answering through the production RAG pipeline."""
     service = get_ai_service()
-    result = service.answer_question(payload.question)
+    result = await run_in_threadpool(service.answer_question, payload.question)
     return {
         "answer": result["answer"],
         "status": result.get("status", "ok"),
+    }
+
+
+@router.post("/api/image_chat")
+async def api_image_chat(
+    file: UploadFile = File(...),
+    question: str = Form("Describe this engineering drawing, visible views, features, and any uncertainties."),
+) -> dict[str, Any]:
+    """Validate an uploaded image/PDF drawing and run multimodal RAG reasoning."""
+    filename = _safe_filename(file.filename, "drawing.png")
+    data = await _read_upload_bounded(file)
+    try:
+        obs, images_for_llm = await run_in_threadpool(inspect_visual_bytes, filename, data)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    service = get_ai_service()
+    answer = (
+        f"Visual upload validated ({obs.media_type}, {obs.width}x{obs.height}px"
+        f"{f', {obs.page_count} page(s)' if obs.page_count else ''}). "
+    )
+    source_mode = "deterministic_metadata_only"
+
+    if service.provider_mode == "gemini" and hasattr(service.provider, "generate_multimodal"):
+        try:
+            prompt = (
+                "You are an Engineering Graphics AI assistant. Inspect the attached drawing image carefully. "
+                "Report ONLY what is clearly observable (drawing type, projection views, visible features, "
+                "legible dimensions, line types). Never invent unreadable dimensions or hidden geometry. "
+                f"List uncertainties explicitly.\n\nUser question: {question}"
+            )
+            answer = await run_in_threadpool(service.provider.generate_multimodal, prompt, images_for_llm)
+            source_mode = "live_gemini_multimodal"
+        except Exception as exc:
+            answer += f"Live Gemini vision call failed ({exc}). Please verify API key/network."
+            source_mode = "provider_error"
+    else:
+        answer += (
+            "Live Gemini vision reasoning is currently unavailable because the server is running in "
+            f"'{service.provider_mode}' mode (no EGAI_API_KEY/GEMINI_API_KEY configured). "
+            "Set EGAI_LLM_PROVIDER=gemini and EGAI_API_KEY to send the original image for full multimodal reasoning."
+        )
+
+    return {
+        "status": "ok",
+        "filename": filename,
+        "source": source_mode,
+        "observation": obs.model_dump(),
+        "answer": answer,
+        "images_prepared_count": len(images_for_llm),
+    }
+
+
+@router.post("/api/analyze_dxf")
+async def api_analyze_dxf(file: UploadFile = File(...)) -> dict[str, Any]:
+    """Parse and verify a 2D DXF engineering drawing."""
+    filename = _safe_filename(file.filename, "drawing.dxf")
+    if not filename.lower().endswith(".dxf"):
+        if filename.lower().endswith(".dwg"):
+            data = await _read_upload_bounded(file)
+            return {"status": "unsupported_geometry", "dwg": detect_dwg(data, filename)}
+        raise HTTPException(status_code=400, detail="Only .dxf files are supported for 2D geometry extraction.")
+    data = await _read_upload_bounded(file)
+    rep, _ = await run_in_threadpool(build_unified_representation, dxf_file=(filename, data))
+    return {
+        "status": "ok",
+        "cad_2d": rep.cad_2d.model_dump() if rep.cad_2d else None,
+        "verification_findings": [f.model_dump() for f in rep.verification_findings],
+        "evidence_chain": [e.model_dump() for e in rep.evidence_chain],
+        "limitations": rep.limitations,
+    }
+
+
+@router.post("/api/analyze_step")
+async def api_analyze_step(file: UploadFile = File(...)) -> dict[str, Any]:
+    """Index and inspect a 3D STEP/STP CAD model."""
+    filename = _safe_filename(file.filename, "model.stp")
+    if not filename.lower().endswith((".step", ".stp")):
+        raise HTTPException(status_code=400, detail="Only .step/.stp files are supported on this endpoint.")
+    data = await _read_upload_bounded(file)
+    cad_3d = await run_in_threadpool(analyze_step_bytes, data, filename)
+    return {
+        "status": "ok",
+        "cad_3d": cad_3d.model_dump(),
+        "limitations": cad_3d.limitations,
+    }
+
+
+@router.post("/api/analyze_model")
+async def api_analyze_model(file: UploadFile = File(...)) -> dict[str, Any]:
+    """Analyze STEP, STL, IGES models, or detect DWG headers honestly."""
+    filename = _safe_filename(file.filename, "model")
+    lower = filename.lower()
+    data = await _read_upload_bounded(file)
+    if lower.endswith((".step", ".stp")):
+        res = await run_in_threadpool(analyze_step_bytes, data, filename)
+        return {"status": "ok", "cad_3d": res.model_dump()}
+    if lower.endswith(".stl"):
+        res = await run_in_threadpool(analyze_stl_bytes, data, filename)
+        return {"status": "ok", "cad_3d": res.model_dump()}
+    if lower.endswith((".iges", ".igs")):
+        res = await run_in_threadpool(analyze_iges_bytes, data, filename)
+        return {"status": "ok", "cad_3d": res.model_dump()}
+    if lower.endswith(".dwg"):
+        return {"status": "unsupported_geometry", "dwg": detect_dwg(data, filename)}
+    raise HTTPException(
+        status_code=400,
+        detail="Unsupported CAD format. Supported: .dxf, .step/.stp, .stl, .iges/.igs (and .dwg header detection).",
+    )
+
+
+@router.post("/api/analyze_drawing")
+async def api_analyze_drawing(
+    image_file: UploadFile | None = File(default=None),
+    dxf_file: UploadFile | None = File(default=None),
+    cad_3d_file: UploadFile | None = File(default=None),
+    question: str = Form(""),
+    variant: str = Form("spatial_orientation"),
+) -> dict[str, Any]:
+    """Combined cross-modal drawing verification and 2D-3D correspondence endpoint."""
+    if image_file is None and dxf_file is None and cad_3d_file is None:
+        raise HTTPException(
+            status_code=400,
+            detail="Upload at least one file (image_file, dxf_file, or cad_3d_file).",
+        )
+
+    v_arg = (_safe_filename(image_file.filename, "drawing.png"), await _read_upload_bounded(image_file)) if image_file else None
+    d_arg = (_safe_filename(dxf_file.filename, "drawing.dxf"), await _read_upload_bounded(dxf_file)) if dxf_file else None
+    m_arg = (_safe_filename(cad_3d_file.filename, "model.stp"), await _read_upload_bounded(cad_3d_file)) if cad_3d_file else None
+
+    allowed_variants = {"count_baseline", "conservative", "strong_feature", "lateral_cylinder", "spatial_orientation"}
+    safe_variant = variant if variant in allowed_variants else "spatial_orientation"
+
+    try:
+        rep, _ = await run_in_threadpool(
+            build_unified_representation,
+            query=question or None,
+            visual_file=v_arg,
+            dxf_file=d_arg,
+            cad_3d_file=m_arg,
+            correspondence_config=CorrespondenceConfig(variant=safe_variant),  # type: ignore[arg-type]
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    return {
+        "status": "ok",
+        "representation": rep.model_dump(),
     }
 
 
@@ -44,9 +222,12 @@ async def api_health() -> dict[str, Any]:
     return {
         "status": "online",
         "system_name": "Engineering Graphics AI (EG-AI)",
-        "subsystem": "EG-AI CORE v1.0",
+        "subsystem": "EG-AI CORE v2.0",
         "knowledge_units_indexed": 141,
-        "retrieval_pipeline": "Hybrid Vector + Neural Cross-Encoder Reranker + HP/VP Precision Signals",
+        "autocad_procedures_indexed": len(load_autocad_procedures()),
+        "opencascade_backend_available": has_opencascade_backend(),
+        "supported_formats": ["PNG", "JPG", "WEBP", "PDF", "DXF", "STEP", "STL", "IGES", "DWG (header detection only)"],
+        "retrieval_pipeline": "Hybrid Vector + Neural Cross-Encoder Reranker + HP/VP Precision Signals + AutoCAD Extension",
         "grounding": "Strict BIS-Compliant Engineering Knowledge Corpus",
     }
 

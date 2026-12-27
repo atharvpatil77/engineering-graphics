@@ -92,36 +92,35 @@ class GeminiProvider:
     # ------------------------------------------------------------------
 
     def generate(self, prompt: str) -> str:
-        """Send *prompt* to Gemini and return the generated text.
+        """Send *prompt* to Gemini and return the generated text."""
+        return self._post_parts([{"text": prompt}])
 
-        The prompt is the full RAG prompt built by the existing prompt builder
-        and is forwarded verbatim.  This method does not add, remove, or
-        rewrite any Engineering Graphics knowledge.
+    def generate_multimodal(
+        self,
+        prompt: str,
+        images: list[tuple[bytes, str]],
+    ) -> str:
+        """Send *prompt* together with original image bytes (inline base64) to Gemini."""
+        import base64
 
-        Retries up to ``_MAX_ATTEMPTS`` times total on retryable HTTP errors
-        (429, 500, 502, 503, 504) with exponential back-off (1 s, 2 s, …).
+        parts: list[dict] = [{"text": prompt}]
+        for img_bytes, mime_type in images:
+            parts.append(
+                {
+                    "inline_data": {
+                        "mime_type": mime_type,
+                        "data": base64.b64encode(img_bytes).decode("ascii"),
+                    }
+                }
+            )
+        return self._post_parts(parts)
 
-        Args:
-            prompt: The complete prompt string produced by ``build_prompt``.
-
-        Returns:
-            The text content of the first candidate returned by Gemini.
-
-        Raises:
-            LLMProviderError: On non-retryable HTTP errors, network errors, or
-                              when all retry attempts are exhausted.
-        """
+    def _post_parts(self, parts: list[dict]) -> str:
+        """Internal REST poster with bounded retries and explicit timeout."""
         import httpx  # local import — keeps the module importable without httpx installed
 
         url = _GEMINI_ENDPOINT.format(model=self.model)
-        payload = {
-            "contents": [
-                {
-                    "role": "user",
-                    "parts": [{"text": prompt}],
-                }
-            ]
-        }
+        payload = {"contents": [{"role": "user", "parts": parts}]}
         last_exc: Exception | None = None
 
         with httpx.Client(timeout=self.timeout) as client:

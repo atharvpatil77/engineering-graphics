@@ -1,0 +1,21 @@
+# Preserve LF line endings for checksum-sensitive data and source records
+*.json text eol=lf
+*.jsonl text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.toml text eol=lf
+*.dxf text eol=lf
+*.svg text eol=lf
+*.stp text eol=lf
+*.step text eol=lf
+*.igs text eol=lf
+*.iges text eol=lf
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.npy binary
+*.stl binary
