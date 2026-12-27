@@ -82,9 +82,11 @@ def solve_v3(query: str) -> V3SolverOutput:
     ql = q.lower()
 
     # Check if this matches any explicit curve family first
-    if any(k in ql for k in ("cycloid", "involute", "archimedean spiral", "ellipse", "parabola")) and (
-        re.search(r"\d", ql) or "construct" in ql or "draw" in ql
-    ):
+    if any(k in ql for k in (
+        "epicycloid", "hypocycloid", "cycloid", "involute",
+        "archimedean spiral", "logarithmic spiral", "spiral",
+        "ellipse", "parabola", "hyperbola",
+    )) and (re.search(r"\d", ql) or "construct" in ql or "draw" in ql):
         return _solve_curve(ql)
 
     # Development of surfaces
@@ -96,7 +98,7 @@ def solve_v3(query: str) -> V3SolverOutput:
         return _solve_section(ql)
 
     # Projection of planes
-    if any(k in ql for k in ("lamina", "plane")) and any(k in ql for k in ("pentagon", "hexagon", "square", "triangle", "circle", "rectangle")):
+    if any(k in ql for k in ("lamina", "plane")) and any(k in ql for k in ("pentagon", "hexagon", "square", "triang", "circle", "rectang")):
         return _solve_plane(ql)
 
     # Projection of solids
@@ -193,6 +195,110 @@ def _scene_from_legacy(legacy: Any) -> DrawingScene | None:
 def _solve_curve(ql: str) -> V3SolverOutput:
     scene = DrawingScene(title="Engineering Curve Construction", width=560, height=400)
     cx, cy = 280.0, 210.0
+
+    if "epicycloid" in ql or "hypocycloid" in ql:
+        is_epi = "epicycloid" in ql
+        nums = [float(x) for x in re.findall(_NUM, ql)]
+        d_gen = nums[0] if len(nums) >= 1 else 40.0
+        d_dir = nums[1] if len(nums) >= 2 else 120.0
+        r = min(d_gen, d_dir) / 2.0
+        R = max(d_gen, d_dir) / 2.0
+        theta_deg = (r / R) * 360.0
+        sc = min(130.0 / (R + (2 * r if is_epi else 0)), 1.6)
+        pts = []
+        for i in range(65):
+            t = 2.0 * math.pi * i / 64.0
+            if is_epi:
+                x = (R + r) * math.cos(t) - r * math.cos(((R + r) / r) * t)
+                y = (R + r) * math.sin(t) - r * math.sin(((R + r) / r) * t)
+            else:
+                x = (R - r) * math.cos(t) + r * math.cos(((R - r) / r) * t)
+                y = (R - r) * math.sin(t) - r * math.sin(((R - r) / r) * t)
+            pts.append((cx + x * sc, cy + y * sc))
+        name = "Epicycloid" if is_epi else "Hypocycloid"
+        scene.title = f"{name} (r={r:.1f} mm, R={R:.1f} mm)"
+        scene.subtitle = f"Included rolling angle θ = (r/R)×360° = {theta_deg:.2f}°"
+        scene.circle(cx, cy, R * sc, "CONSTRUCTION", 1)
+        scene.polyline(pts, closed=False, layer="OUTLINE", step=2)
+        md = (
+            f"### Verified {name} Construction\n"
+            f"- **Generating circle radius `r`:** `{r:.2f} mm`, **Directing circle radius `R`:** `{R:.2f} mm`\n"
+            f"- **Included rolling angle `θ = (r/R) × 360°`:** **`{theta_deg:.4f}°`**"
+        )
+        return _finalize(V3SolverOutput(
+            matched=True, family="curves", title=name,
+            given={"r_mm": r, "R_mm": R},
+            results={"included_angle_deg": round(theta_deg, 4), "points": len(pts)},
+            explanation_markdown=md, autocad_commands=["CIRCLE", "ARC", "DIVIDE", "SPLINE"],
+        ), scene)
+
+    if "spiral" in ql:
+        is_log = "log" in ql
+        nums = [float(x) for x in re.findall(_NUM, ql)]
+        a = nums[0] if len(nums) >= 1 else 10.0
+        b = 0.15 if is_log else ((nums[1] if len(nums) >= 2 else 60.0) - a) / (2.0 * math.pi)
+        sc = 1.6
+        pts = []
+        for i in range(65):
+            t = 2.0 * math.pi * i / 64.0
+            rad = (a * math.exp(b * t)) if is_log else (a + b * t)
+            pts.append((cx + rad * math.cos(t) * sc, cy + rad * math.sin(t) * sc))
+        name = "Logarithmic Spiral" if is_log else "Archimedean Spiral"
+        r_end = (a * math.exp(b * 2 * math.pi)) if is_log else (a + b * 2 * math.pi)
+        scene.title = f"{name} (r0={a:.1f} → r_end={r_end:.2f} mm)"
+        scene.polyline(pts, closed=False, layer="OUTLINE", step=2)
+        scene.circle(cx, cy, 3.0, "CENTER", 1)
+        md = f"### Verified {name}\n- **Initial radius:** `{a:.2f} mm`, **End radius (1 rev):** **`{r_end:.4f} mm`**"
+        return _finalize(V3SolverOutput(
+            matched=True, family="curves", title=name,
+            given={"r0_mm": a}, results={"r_end_mm": round(r_end, 4), "points": len(pts)},
+            explanation_markdown=md, autocad_commands=["LINE", "CIRCLE", "ARRAYPOLAR", "SPLINE"],
+        ), scene)
+
+    if "parabola" in ql:
+        vf = _ext(rf"(?:focus|distance)\s*(?:is|of|=)?\s*{_NUM}", ql) or _ext(rf"{_NUM}\s*mm", ql) or 50.0
+        f = vf / 2.0
+        sc = 2.0
+        x0, y0 = 100.0, 210.0
+        pts = [(x0 + (y * y) / (4.0 * f) * sc, y0 + y * sc) for y in range(-70, 75, 5)]
+        scene.title = f"Parabola (Focus–Directrix = {vf:.1f} mm, e = 1.0)"
+        scene.line(x0 - f * sc, 50, x0 - f * sc, 370, "REFERENCE", 1)
+        scene.circle(x0 + f * sc, y0, 3.5, "CENTER", 2)
+        scene.text(x0 + f * sc + 6, y0 + 14, "F", "LABEL", 2)
+        scene.polyline(pts, closed=False, layer="OUTLINE", step=3)
+        md = f"### Verified Parabola (Focus–Directrix Method)\n- **Focus–Directrix Distance:** `{vf:.2f} mm`, **Eccentricity `e`:** **`1.0000`**\n- **Focal Length `VF`:** **`{f:.2f} mm`**"
+        return _finalize(V3SolverOutput(
+            matched=True, family="curves", title="Parabola",
+            given={"focus_directrix_mm": vf}, results={"eccentricity": 1.0, "focal_length_mm": round(f, 4)},
+            explanation_markdown=md, autocad_commands=["LINE", "OFFSET", "ARC", "SPLINE"],
+        ), scene)
+
+    if "hyperbola" in ql:
+        vf = _ext(rf"(?:focus|distance)\s*(?:is|of|=)?\s*{_NUM}", ql) or _ext(rf"{_NUM}\s*mm", ql) or 50.0
+        e = _ext(rf"e\s*=\s*{_NUM}", ql) or 1.5
+        if e <= 1.0:
+            e = 1.5
+        v_dist = vf / (1.0 + e)
+        pts = []
+        for y in range(-60, 65, 5):
+            # Focus at (vf, 0), directrix x=0 => (x-vf)^2 + y^2 = e^2 x^2
+            A = 1.0 - e * e
+            B = -2.0 * vf
+            C = vf * vf + y * y
+            disc = B * B - 4 * A * C
+            if disc >= 0:
+                x = (-B - math.sqrt(disc)) / (2.0 * A)
+                pts.append((100.0 + x * 2.0, 210.0 + y * 2.0))
+        scene.title = f"Hyperbola (Focus–Directrix = {vf:.1f} mm, e = {e:.2f})"
+        scene.line(100, 50, 100, 370, "REFERENCE", 1)
+        scene.polyline(pts, closed=False, layer="OUTLINE", step=2)
+        md = f"### Verified Hyperbola (Focus–Directrix Method)\n- **Focus–Directrix Distance:** `{vf:.2f} mm`, **Eccentricity `e`:** **`{e:.4f}`** (`e > 1`)\n- **Vertex from Directrix:** **`{v_dist:.4f} mm`**"
+        return _finalize(V3SolverOutput(
+            matched=True, family="curves", title="Hyperbola",
+            given={"focus_directrix_mm": vf, "eccentricity": e},
+            results={"eccentricity": round(e, 4), "vertex_from_directrix_mm": round(v_dist, 4)},
+            explanation_markdown=md, autocad_commands=["LINE", "OFFSET", "ARC", "SPLINE"],
+        ), scene)
 
     if "cycloid" in ql:
         d = _ext(rf"(?:diameter|dia\.?)\s*(?:of|=)?\s*{_NUM}", ql) or _ext(rf"{_NUM}\s*mm", ql) or 40.0

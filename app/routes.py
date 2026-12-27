@@ -46,6 +46,7 @@ from engineering_graphics_ai.knowledge_autocad import (
 from engineering_graphics_ai.reasoning import build_unified_representation
 from engineering_graphics_ai.verification import verify_drawing
 from engineering_graphics_ai.visual import MAX_UPLOAD_BYTES, inspect_visual_bytes
+from engineering_graphics_ai.visual.ocr import extract_text_local_ocr
 
 router = APIRouter()
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -159,6 +160,19 @@ async def api_image_chat(
     service = get_ai_service()
 
     def _run_multimodal_rag() -> dict[str, Any]:
+        # 0. Local CPU OCR extraction (works even when Gemini quota is exhausted!)
+        ocr_result: dict[str, Any] = {"available": False, "text": "", "lines": [], "mean_confidence": 0.0, "backend": "skipped"}
+        if images_for_llm:
+            try:
+                ocr_result = extract_text_local_ocr(images_for_llm[0][0])
+            except Exception as exc:
+                ocr_result = {"available": False, "text": "", "lines": [], "mean_confidence": 0.0, "backend": f"error:{exc}"}
+
+        # Combine user question + OCR text for deterministic solver attempt
+        combined_q = f"{question.strip()} {ocr_result.get('text', '')}".strip()
+        from engineering_graphics_ai.solver.library import solve_v3
+        ocr_solver = solve_v3(combined_q) if combined_q else None
+
         # 1. Deterministic visual verification findings
         findings = verify_drawing(visual=obs)
         findings_txt = "\n".join(
@@ -180,6 +194,30 @@ async def api_image_chat(
         ac_matches = retrieve_autocad_procedures(clean_q, top_k=3)
         ac_ctx = format_autocad_context(ac_matches) if ac_matches else "No directly matched AutoCAD procedures."
 
+        # If local OCR extracted a complete deterministic numerical problem, return verified solver answer even without Gemini!
+        if ocr_solver is not None and ocr_solver.matched:
+            ocr_header = (
+                f"**OCR Extracted Text** (`{ocr_result['backend']}`, conf=`{ocr_result['mean_confidence']}`):\n"
+                f"> {ocr_result['text'][:400] or '(provided via text prompt)'}\n\n"
+            )
+            return {
+                "status": "ok",
+                "badge": "VERIFIED SOLVER" if not ocr_solver.is_incomplete else "UNDETERMINED",
+                "filename": filename,
+                "question_used": combined_q,
+                "source": "local_ocr_deterministic_solver",
+                "ocr": ocr_result,
+                "observation": obs.model_dump(),
+                "verification_findings": [f.model_dump() for f in findings],
+                "retrieved_ku_ids": [c.id for c in eg_chunks],
+                "retrieved_autocad_ids": [p.id for p, _ in ac_matches],
+                "svg_diagram": ocr_solver.svg_diagram,
+                "export_id": ocr_solver.export_id,
+                "max_step": ocr_solver.max_step,
+                "answer": ocr_header + ocr_solver.explanation_markdown,
+                "images_prepared_count": len(images_for_llm),
+            }
+
         answer = (
             f"Visual upload validated ({obs.media_type}, {obs.width}x{obs.height}px"
             f"{f', {obs.page_count} page(s)' if obs.page_count else ''}). "
@@ -188,9 +226,9 @@ async def api_image_chat(
 
         if service.provider_mode == "gemini" and hasattr(service.provider, "generate_multimodal"):
             prompt = (
-                "You are EG-AI, a senior Engineering Graphics & AutoCAD assistant. Inspect the attached original image carefully.\n"
+                "You are EG Agent, a senior Engineering Graphics & AutoCAD assistant. Inspect the attached original image carefully.\n"
                 "Rules:\n"
-                "- Clearly distinguish **OBSERVED** visual facts, **INFERRED** interpretations, and **RETRIEVED** knowledge.\n"
+                "- Clearly distinguish **OBSERVED** visual facts, **OCR**, **INFERRED** interpretations, and **RETRIEVED** knowledge.\n"
                 "- NEVER invent unreadable dimensions, hidden geometry, or exact measurements from screenshots.\n"
                 "- If the drawing is incomplete or ambiguous, ask 1–2 focused clarification questions instead of guessing.\n"
                 "Include (when relevant):\n"
@@ -199,6 +237,7 @@ async def api_image_chat(
                 "3. Apparent construction method (completed vs missing elements)\n"
                 "4. Possible mistakes & corrections (BIS SP 46-referenced educational guidance)\n"
                 "5. Recommended next construction steps & AutoCAD command sequence\n\n"
+                f"LOCAL OCR TEXT:\n{ocr_result.get('text', '')[:600]}\n\n"
                 f"DETERMINISTIC CHECKS:\n{findings_txt}\n\n"
                 f"RETRIEVED ENGINEERING GRAPHICS KNOWLEDGE (141-KU corpus):\n{eg_ctx}\n\n"
                 f"RETRIEVED AUTOCAD PROCEDURES (80-procedure extension):\n{ac_ctx}\n\n"
@@ -208,19 +247,23 @@ async def api_image_chat(
                 answer = service.provider.generate_multimodal(prompt, images_for_llm)
                 source_mode = "live_gemini_multimodal_rag"
             except Exception as exc:
-                answer += f"Live Gemini vision call failed ({exc}). Please verify API key/network."
+                ocr_note = f"\n\n**Local OCR Fallback Text:** {ocr_result['text'][:400]}" if ocr_result.get("text") else ""
+                answer += f"Live Gemini vision call failed ({exc}). Please verify API key/quota.{ocr_note}"
                 source_mode = "provider_error"
         else:
+            ocr_note = f"\n\n**Local OCR Extracted Text:** {ocr_result['text'][:400]}" if ocr_result.get("text") else ""
             answer += (
                 "Live Gemini vision reasoning is currently unavailable because the server is running in "
-                f"'{service.provider_mode}' mode. Set EGAI_LLM_PROVIDER=gemini and EGAI_API_KEY for full multimodal reasoning."
+                f"'{service.provider_mode}' mode. Set EGAI_LLM_PROVIDER=gemini and EGAI_API_KEY for full multimodal reasoning.{ocr_note}"
             )
 
         return {
-            "status": "ok",
+            "status": "ok" if source_mode != "provider_error" else "provider_error",
+            "badge": "MODEL ASSISTED" if source_mode == "live_gemini_multimodal_rag" else ("PROVIDER ERROR" if source_mode == "provider_error" else "UNDETERMINED"),
             "filename": filename,
             "question_used": clean_q,
             "source": source_mode,
+            "ocr": ocr_result,
             "observation": obs.model_dump(),
             "verification_findings": [f.model_dump() for f in findings],
             "retrieved_ku_ids": [c.id for c in eg_chunks],

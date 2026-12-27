@@ -1,0 +1,52 @@
+{
+  "git_commit": "9fc35d4",
+  "total_cases": 180,
+  "passed": 180,
+  "accuracy": 1.0,
+  "solver_routing_accuracy": 1.0,
+  "drawing_generation_count": 176,
+  "legitimate_abstention_correct": 4,
+  "runtime_ms_total": 32.66,
+  "mean_ms_per_case": 0.181,
+  "by_family": {
+    "points": {
+      "total": 20,
+      "passed": 20
+    },
+    "lines": {
+      "total": 20,
+      "passed": 20
+    },
+    "planes": {
+      "total": 20,
+      "passed": 20
+    },
+    "solids": {
+      "total": 20,
+      "passed": 20
+    },
+    "sections": {
+      "total": 20,
+      "passed": 20
+    },
+    "development": {
+      "total": 20,
+      "passed": 20
+    },
+    "curves": {
+      "total": 20,
+      "passed": 20
+    },
+    "scales": {
+      "total": 20,
+      "passed": 20
+    },
+    "isometric": {
+      "total": 20,
+      "passed": 20
+    }
+  },
+  "failure_count": 0,
+  "failures_sample": [],
+  "ground_truth_method": "closed_form_analytical_equations_independent_of_solver"
+}
