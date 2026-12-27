@@ -1,0 +1,12 @@
+{
+  "ocp_version": "8.0.1.2.0",
+  "test_fresh_count": 16,
+  "exact_brep_parsed": "16/16",
+  "valid_brep_count": "16/16",
+  "total_features_recognized": 422,
+  "mean_brep_ms": 293.27,
+  "mean_chamfer_norm_genuine": 0.0922,
+  "autocad_kb_size": 80,
+  "autocad_r1": 0.6,
+  "autocad_r3": 0.8
+}

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EG-AI — Interactive 3D CAD & Projection Viewer</title>
+  <style>
+    :root { --bg:#070d19; --panel:#0f172a; --border:#1e293b; --accent:#38bdf8; --text:#e2e8f0; --muted:#94a3b8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
+    header { display:flex; justify-content:space-between; align-items:center; padding:12px 20px; border-bottom:1px solid var(--border); background:#0b1120; }
+    header a { color:var(--accent); text-decoration:none; margin-left:16px; font-size:14px; }
+    .layout { display:grid; grid-template-columns: 320px 1fr 1fr; gap:12px; padding:12px; height:calc(100vh - 54px); }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:14px; display:flex; flex-direction:column; overflow:auto; }
+    .card h3 { font-size:13px; text-transform:uppercase; letter-spacing:0.06em; color:var(--accent); margin-bottom:10px; }
+    label { display:block; font-size:12px; color:var(--muted); margin:8px 0 4px; }
+    input[type=file], select, button { width:100%; padding:8px; border-radius:6px; border:1px solid var(--border); background:#0b1120; color:var(--text); font-size:13px; }
+    button { background:#0284c7; border:none; cursor:pointer; font-weight:600; margin-top:8px; }
+    button.sec { background:#1e293b; }
+    .btn-row { display:grid; grid-template-columns: repeat(4, 1fr); gap:6px; margin-top:8px; }
+    .btn-row button { margin-top:0; padding:6px 4px; font-size:11px; }
+    #canvas-wrap { flex:1; min-height:320px; position:relative; background:#050a14; border-radius:8px; overflow:hidden; }
+    #svg-wrap { flex:1; min-height:320px; background:#0b1120; border-radius:8px; display:flex; align-items:center; justify-content:center; padding:8px; overflow:hidden; }
+    pre { font-size:11px; color:#cbd5e1; background:#070d19; padding:8px; border-radius:6px; white-space:pre-wrap; margin-top:8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div><strong>EG-AI v2.1</strong> — Interactive 3D CAD &amp; Orthographic Projection Inspector</div>
+    <nav><a href="/">Home</a><a href="/chat">Chat Workstation</a><a href="/architecture">Architecture</a></nav>
+  </header>
+  <div class="layout">
+    <div class="card">
+      <h3>Upload &amp; Inspect</h3>
+      <label>3D CAD File (.step / .stp / .iges / .igs)</label>
+      <input type="file" id="stepFile" accept=".step,.stp,.iges,.igs" />
+      <label>Optional 2D Drawing (.dxf)</label>
+      <input type="file" id="dxfFile" accept=".dxf" />
+      <label>Projection View</label>
+      <select id="viewSelect">
+        <option value="front">Front View</option>
+        <option value="top">Top View</option>
+        <option value="side">Side View</option>
+        <option value="isometric">Isometric View</option>
+      </select>
+      <button onclick="analyzeModel()">Analyze B-Rep, Preview &amp; Project</button>
+      <button class="sec" onclick="toggleWireframe()">Toggle Wireframe</button>
+      <div class="btn-row">
+        <button class="sec" onclick="setCamera('front')">Front</button>
+        <button class="sec" onclick="setCamera('top')">Top</button>
+        <button class="sec" onclick="setCamera('side')">Side</button>
+        <button class="sec" onclick="setCamera('iso')">Iso</button>
+      </div>
+      <div id="status" style="margin-top:10px;font-size:12px;color:#38bdf8;">Ready. Local processing only.</div>
+      <pre id="metaOut">Upload a STEP/IGES model to inspect exact B-Rep topology, bounding envelope, mass properties, and manufacturing features.</pre>
+    </div>
+    <div class="card">
+      <h3>3D Preview (Visualization Tessellation)</h3>
+      <div id="canvas-wrap"></div>
+    </div>
+    <div class="card">
+      <h3>Derived Orthographic Projection (OpenCASCADE HLR)</h3>
+      <div id="svg-wrap"><span style="color:#64748b;font-size:13px;">SVG projection appears here</span></div>
+      <pre id="corrOut">Optional: attach a DXF file to run 4-axis spatial correspondence (shape, dimensional, orientation, topological).</pre>
+    </div>
+  </div>
+
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+  </script>
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    const wrap = document.getElementById('canvas-wrap');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x050a14);
+    const camera = new THREE.PerspectiveCamera(45, Math.max(wrap.clientWidth, 1) / Math.max(wrap.clientHeight, 1), 0.01, 10000);
+    camera.position.set(3, 3, 3);
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+    wrap.appendChild(renderer.domElement);
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+    const dl = new THREE.DirectionalLight(0x38bdf8, 1.0);
+    dl.position.set(5, 8, 5);
+    scene.add(dl);
+    scene.add(new THREE.GridHelper(10, 10, 0x1e293b, 0x0f172a));
+
+    let currentMesh = null;
+    let wireframe = false;
+    let camDist = 3;
+
+    function animate() { requestAnimationFrame(animate); controls.update(); renderer.render(scene, camera); }
+    animate();
+
+    window.toggleWireframe = () => {
+      wireframe = !wireframe;
+      if (currentMesh) currentMesh.material.wireframe = wireframe;
+    };
+
+    window.setCamera = (mode) => {
+      controls.target.set(0, 0, 0);
+      if (mode === 'front') camera.position.set(0, 0, camDist);
+      else if (mode === 'top') camera.position.set(0, camDist, 0.001);
+      else if (mode === 'side') camera.position.set(camDist, 0, 0);
+      else camera.position.set(camDist * 0.7, camDist * 0.7, camDist * 0.7);
+      controls.update();
+    };
+
+    window.analyzeModel = async () => {
+      const f = document.getElementById('stepFile').files[0];
+      const dxf = document.getElementById('dxfFile').files[0];
+      const viewName = document.getElementById('viewSelect').value;
+      const status = document.getElementById('status');
+      if (!f) { status.textContent = 'Select a STEP or IGES file first.'; return; }
+      status.textContent = 'Analyzing geometry locally...';
+
+      const fd1 = new FormData(); fd1.append('file', f);
+      const fd2 = new FormData(); fd2.append('file', f);
+      const fd3 = new FormData(); fd3.append('file', f); fd3.append('view_name', viewName); fd3.append('include_hidden', 'true');
+
+      const [brepRes, meshRes, projRes] = await Promise.all([
+        fetch('/api/cad/analyze_brep', { method: 'POST', body: fd1 }).then(r => r.json()),
+        fetch('/api/cad/preview_mesh', { method: 'POST', body: fd2 }).then(r => r.json()),
+        fetch('/api/cad/project_svg', { method: 'POST', body: fd3 }).then(r => r.json()),
+      ]);
+
+      const rep = brepRes.representation || {};
+      const mp = brepRes.mass_properties || {};
+      document.getElementById('metaOut').textContent = JSON.stringify({
+        backend: brepRes.backend,
+        exact_kernel: brepRes.is_exact_kernel,
+        cache_hit: brepRes.cache_hit,
+        valid_brep: brepRes.validity?.is_valid_brep,
+        topology: rep.topology_counts,
+        surfaces: rep.surface_counts,
+        bbox: rep.bbox,
+        volume: mp.volume,
+        surface_area: mp.surface_area,
+        features_count: (brepRes.features || []).length,
+        top_features: (brepRes.features || []).slice(0, 6).map(x => `${x.feature_id}: ${x.classification}`),
+      }, null, 2);
+
+      if (meshRes.supported && meshRes.vertices?.length) {
+        if (currentMesh) scene.remove(currentMesh);
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.Float32BufferAttribute(meshRes.vertices, 3));
+        geo.setIndex(meshRes.faces);
+        geo.computeVertexNormals();
+        geo.center();
+        geo.computeBoundingSphere();
+        camDist = Math.max(geo.boundingSphere.radius * 2.8, 0.5);
+        const mat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.25, roughness: 0.55, side: THREE.DoubleSide, wireframe });
+        currentMesh = new THREE.Mesh(geo, mat);
+        scene.add(currentMesh);
+        window.setCamera('iso');
+      }
+
+      if (projRes.supported && projRes.svg) {
+        document.getElementById('svg-wrap').innerHTML = projRes.svg;
+      } else {
+        document.getElementById('svg-wrap').textContent = projRes.reason || 'Projection unavailable.';
+      }
+
+      if (dxf) {
+        const fd4 = new FormData(); fd4.append('dxf_file', dxf); fd4.append('cad_3d_file', f);
+        const cmp = await fetch('/api/cad/compare_spatial', { method: 'POST', body: fd4 }).then(r => r.json());
+        document.getElementById('corrOut').textContent = JSON.stringify(cmp.correspondence, null, 2);
+      }
+
+      status.textContent = `Done (${brepRes.backend}, ${brepRes.is_exact_kernel ? 'exact B-Rep' : 'fallback'}).`;
+    };
+  </script>
+</body>
+</html>

@@ -19,7 +19,16 @@ from engineering_graphics_ai.cad import (
     detect_dwg,
     has_opencascade_backend,
 )
+from engineering_graphics_ai.cad.backend import (
+    analyze_cad_with_backend,
+    is_ocp_available,
+    tessellate_for_preview,
+)
+from engineering_graphics_ai.cad.cache import GLOBAL_CAD_CACHE
+from engineering_graphics_ai.cad.projection import project_cad_to_2d
+from engineering_graphics_ai.cad.stl_advanced import analyze_stl_advanced
 from engineering_graphics_ai.intelligence import CorrespondenceConfig
+from engineering_graphics_ai.intelligence.spatial_correspondence import compare_spatial_4axis
 from engineering_graphics_ai.knowledge_autocad import load_autocad_procedures
 from engineering_graphics_ai.reasoning import build_unified_representation
 from engineering_graphics_ai.visual import MAX_UPLOAD_BYTES, inspect_visual_bytes
@@ -304,6 +313,113 @@ async def index_page(request: Request) -> HTMLResponse:
 async def chat_page(request: Request) -> HTMLResponse:
     """Render the interactive CAD/AI workstation chat interface."""
     return _render_template("chat.html")
+
+
+@router.post("/api/cad/analyze_brep")
+async def api_cad_analyze_brep(file: UploadFile = File(...)) -> dict[str, Any]:
+    """Exact OpenCASCADE B-Rep analysis for STEP/STP and IGES/IGS models (with SHA-256 caching)."""
+    filename = _safe_filename(file.filename, "model.stp")
+    lower = filename.lower()
+    if lower.endswith((".step", ".stp")):
+        fmt = "STEP"
+    elif lower.endswith((".iges", ".igs")):
+        fmt = "IGES"
+    else:
+        raise HTTPException(status_code=400, detail="Only .step/.stp/.iges/.igs files supported on analyze_brep.")
+    data = await _read_upload_bounded(file)
+    return await run_in_threadpool(analyze_cad_with_backend, data, filename, fmt, True)
+
+
+@router.post("/api/cad/analyze_stl_advanced")
+async def api_cad_analyze_stl_advanced(
+    file: UploadFile = File(...),
+    user_units: str = Form("UNITLESS_STL"),
+) -> dict[str, Any]:
+    """Advanced non-destructive STL mesh quality and topology diagnostics."""
+    filename = _safe_filename(file.filename, "model.stl")
+    if not filename.lower().endswith(".stl"):
+        raise HTTPException(status_code=400, detail="Only .stl files supported.")
+    data = await _read_upload_bounded(file)
+    return await run_in_threadpool(analyze_stl_advanced, data, filename, user_units)
+
+
+@router.post("/api/cad/project_svg")
+async def api_cad_project_svg(
+    file: UploadFile = File(...),
+    view_name: str = Form("front"),
+    include_hidden: bool = Form(True),
+) -> dict[str, Any]:
+    """Generate derived orthographic/isometric SVG projection with OpenCASCADE HLR."""
+    filename = _safe_filename(file.filename, "model.stp")
+    fmt = "IGES" if filename.lower().endswith((".iges", ".igs")) else "STEP"
+    data = await _read_upload_bounded(file)
+    return await run_in_threadpool(project_cad_to_2d, data, fmt, view_name, include_hidden)
+
+
+@router.post("/api/cad/preview_mesh")
+async def api_cad_preview_mesh(file: UploadFile = File(...)) -> dict[str, Any]:
+    """Generate lightweight tessellated mesh JSON for browser Three.js visualization."""
+    filename = _safe_filename(file.filename, "model.stp")
+    fmt = "IGES" if filename.lower().endswith((".iges", ".igs")) else "STEP"
+    data = await _read_upload_bounded(file)
+    return await run_in_threadpool(tessellate_for_preview, data, fmt, 0.08)
+
+
+@router.post("/api/cad/compare_spatial")
+async def api_cad_compare_spatial(
+    dxf_file: UploadFile = File(...),
+    cad_3d_file: UploadFile = File(...),
+    enable_scale_estimation: bool = Form(True),
+    use_hlr_projections: bool = Form(True),
+) -> dict[str, Any]:
+    """Run 4-axis spatial drawing-CAD correspondence (shape, dimensional, orientation, topological)."""
+    d_name = _safe_filename(dxf_file.filename, "drawing.dxf")
+    m_name = _safe_filename(cad_3d_file.filename, "model.stp")
+    d_bytes = await _read_upload_bounded(dxf_file)
+    m_bytes = await _read_upload_bounded(cad_3d_file)
+    fmt = "IGES" if m_name.lower().endswith((".iges", ".igs")) else "STEP"
+
+    def _run() -> dict[str, Any]:
+        c2 = analyze_dxf_bytes(d_bytes, filename=d_name)
+        brep = analyze_cad_with_backend(m_bytes, m_name, fmt, True)
+        from engineering_graphics_ai.representation.models import ThreeDRepresentation
+
+        c3 = ThreeDRepresentation.model_validate(brep["representation"])
+        proj_views: dict[str, list[list[float]]] = {}
+        if use_hlr_projections and is_ocp_available():
+            for vn in ("front", "top", "side"):
+                pr = project_cad_to_2d(m_bytes, fmt, vn, include_hidden=False, max_edges=250)
+                if pr.get("supported") and pr.get("visible_segments"):
+                    proj_views[vn] = pr["visible_segments"]
+        rep = compare_spatial_4axis(
+            c2,
+            c3,
+            projected_views=proj_views or None,
+            config=CorrespondenceConfig(
+                variant="spatial_orientation",
+                enable_scale_estimation=enable_scale_estimation,
+            ),
+        )
+        return {
+            "status": "ok",
+            "backend": brep["backend"],
+            "is_exact_kernel": brep["is_exact_kernel"],
+            "correspondence": rep.model_dump(),
+            "features_3d_count": len(brep.get("features", [])),
+        }
+
+    return await run_in_threadpool(_run)
+
+
+@router.get("/api/cad/cache_stats")
+async def api_cad_cache_stats() -> dict[str, Any]:
+    return GLOBAL_CAD_CACHE.stats()
+
+
+@router.get("/viewer", response_class=HTMLResponse)
+async def viewer_page(request: Request) -> HTMLResponse:
+    """Render the interactive Three.js 3D CAD and orthographic projection viewer."""
+    return _render_template("viewer.html")
 
 
 @router.get("/architecture", response_class=HTMLResponse)
