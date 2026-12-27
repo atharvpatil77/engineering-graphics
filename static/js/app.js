@@ -172,6 +172,144 @@ function initChat() {
 
   if (!chatForm || !textarea || !messagesContainer) return;
 
+  // Multimodal attachment state (also retained as follow-up context during session)
+  const attachBtn = document.getElementById('attach-btn');
+  const fileInput = document.getElementById('attachment-input');
+  const dropZone = document.getElementById('drop-zone');
+  const attachBar = document.getElementById('attachment-bar');
+  const attachThumb = document.getElementById('attachment-thumb');
+  const attachPdfBadge = document.getElementById('attachment-pdf-badge');
+  const attachName = document.getElementById('attachment-name');
+  const attachMeta = document.getElementById('attachment-meta');
+  const removeAttachBtn = document.getElementById('remove-attachment-btn');
+  const uploadError = document.getElementById('upload-error');
+
+  const ALLOWED_EXT = ['.png', '.jpg', '.jpeg', '.webp', '.pdf'];
+  const MAX_BYTES = 15 * 1024 * 1024;
+  let activeFile = null;          // File currently attached for follow-up or send
+  let activePreviewUrl = null;    // Data URL / Object URL for preview
+  let isFollowUpContext = false;  // True after initial upload succeeds
+
+  function formatBytes(bytes) {
+    if (bytes < 1024) return `${bytes} B`;
+    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+    return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+  }
+
+  function showUploadError(msg) {
+    if (!uploadError) return;
+    if (!msg) {
+      uploadError.style.display = 'none';
+      uploadError.textContent = '';
+    } else {
+      uploadError.style.display = 'block';
+      uploadError.textContent = msg;
+    }
+  }
+
+  function clearAttachment() {
+    if (activePreviewUrl) {
+      URL.revokeObjectURL(activePreviewUrl);
+      activePreviewUrl = null;
+    }
+    activeFile = null;
+    isFollowUpContext = false;
+    if (fileInput) fileInput.value = '';
+    if (attachBar) attachBar.style.display = 'none';
+    if (attachThumb) { attachThumb.src = ''; attachThumb.style.display = 'none'; }
+    if (attachPdfBadge) attachPdfBadge.style.display = 'none';
+    showUploadError('');
+  }
+
+  function setAttachment(file) {
+    showUploadError('');
+    if (!file) return;
+    const lower = (file.name || '').toLowerCase();
+    const validExt = ALLOWED_EXT.some((ext) => lower.endsWith(ext));
+    const validMime = file.type && (file.type.startsWith('image/') || file.type === 'application/pdf');
+    if (!validExt && !validMime) {
+      showUploadError('Unsupported file type. Please upload PNG, JPG, JPEG, WEBP, or PDF.');
+      return;
+    }
+    if (file.size === 0) {
+      showUploadError('Selected file is empty.');
+      return;
+    }
+    if (file.size > MAX_BYTES) {
+      showUploadError('File exceeds the 15 MB upload limit.');
+      return;
+    }
+
+    if (activePreviewUrl) URL.revokeObjectURL(activePreviewUrl);
+    activeFile = file;
+    isFollowUpContext = false;
+    const isPdf = lower.endsWith('.pdf') || file.type === 'application/pdf';
+
+    if (attachBar) attachBar.style.display = 'flex';
+    if (attachName) attachName.textContent = file.name || 'clipboard_screenshot.png';
+    if (attachMeta) attachMeta.textContent = `${formatBytes(file.size)} • Ready to analyze`;
+
+    if (isPdf) {
+      if (attachThumb) attachThumb.style.display = 'none';
+      if (attachPdfBadge) attachPdfBadge.style.display = 'flex';
+      activePreviewUrl = null;
+    } else {
+      activePreviewUrl = URL.createObjectURL(file);
+      if (attachPdfBadge) attachPdfBadge.style.display = 'none';
+      if (attachThumb) {
+        attachThumb.src = activePreviewUrl;
+        attachThumb.style.display = 'block';
+      }
+    }
+  }
+
+  if (attachBtn && fileInput) {
+    attachBtn.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files && e.target.files[0]) setAttachment(e.target.files[0]);
+    });
+  }
+  if (removeAttachBtn) {
+    removeAttachBtn.addEventListener('click', clearAttachment);
+  }
+
+  // Drag-and-drop support
+  if (dropZone) {
+    ['dragenter', 'dragover'].forEach((evt) => {
+      dropZone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dropZone.style.outline = '2px dashed #00f0ff';
+      });
+    });
+    ['dragleave', 'drop'].forEach((evt) => {
+      dropZone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dropZone.style.outline = '';
+      });
+    });
+    dropZone.addEventListener('drop', (e) => {
+      const files = e.dataTransfer && e.dataTransfer.files;
+      if (files && files[0]) setAttachment(files[0]);
+    });
+  }
+
+  // Clipboard screenshot paste (Ctrl+V)
+  document.addEventListener('paste', (e) => {
+    const items = e.clipboardData && e.clipboardData.items;
+    if (!items) return;
+    for (let i = 0; i < items.length; i++) {
+      if (items[i].type && items[i].type.startsWith('image/')) {
+        const blob = items[i].getAsFile();
+        if (blob) {
+          const ext = (blob.type.split('/')[1] || 'png').replace('jpeg', 'jpg');
+          const named = new File([blob], `pasted_drawing_${Date.now()}.${ext}`, { type: blob.type });
+          setAttachment(named);
+          break;
+        }
+      }
+    }
+  });
+
   // Auto-resize textarea
   textarea.addEventListener('input', () => {
     textarea.style.height = 'auto';
@@ -191,38 +329,64 @@ function initChat() {
     clearBtn.addEventListener('click', () => {
       messagesContainer.innerHTML = '';
       if (welcomeSection) welcomeSection.style.display = 'flex';
+      clearAttachment();
       sessionStorage.removeItem('eg_ai_chat_history');
     });
   }
 
-  // Handle Form Submission
+  // Handle Form Submission (supports text-only, image-only, image+question, and follow-up!)
   chatForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const question = textarea.value.trim();
-    if (!question) return;
+    const rawQuestion = textarea.value.trim();
+    if (!rawQuestion && !activeFile) return;
 
     if (welcomeSection) welcomeSection.style.display = 'none';
+    showUploadError('');
 
-    appendMessage('user', question);
+    const displayQuestion = rawQuestion || `[Analyze attached drawing: ${activeFile.name}]`;
+    const thumbForBubble = (!isFollowUpContext && activePreviewUrl) ? activePreviewUrl : null;
+    appendMessage('user', displayQuestion, thumbForBubble);
+
     textarea.value = '';
     textarea.style.height = 'auto';
     sendBtn.disabled = true;
 
-    const thinkingElem = appendThinkingIndicator();
+    const thinkingElem = appendThinkingIndicator(
+      activeFile
+        ? 'ANALYZING DRAWING + RUNNING HYBRID PRECISION & AUTOCAD RAG...'
+        : 'CONSULTING VERIFIED KNOWLEDGE UNITS & SYNTHESIZING PROJECTION...'
+    );
     scrollToBottom();
 
     try {
-      const response = await fetch('/api/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question }),
-      });
+      let response;
+      if (activeFile) {
+        const fd = new FormData();
+        fd.append('file', activeFile);
+        fd.append('question', rawQuestion);
+        response = await fetch('/api/image_chat', { method: 'POST', body: fd });
+      } else {
+        response = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ question: rawQuestion }),
+        });
+      }
 
       const data = await response.json();
       thinkingElem.remove();
 
-      if (data.answer) {
+      if (!response.ok) {
+        showUploadError(data.detail || 'Upload rejected by server.');
+        appendMessage('ai', data.detail || 'Could not process the uploaded file.');
+      } else if (data.answer) {
         appendMessage('ai', data.answer);
+        if (activeFile) {
+          isFollowUpContext = true;
+          if (attachMeta) {
+            attachMeta.textContent = `${formatBytes(activeFile.size)} • Retained for follow-up questions`;
+          }
+        }
       } else {
         appendMessage('ai', "I'm sorry, I could not process your query at this moment.");
       }
@@ -254,18 +418,21 @@ function initChat() {
     setTimeout(() => { chatForm.dispatchEvent(new Event('submit')); }, 150);
   }
 
-  function appendMessage(sender, text) {
+  function appendMessage(sender, text, previewUrl = null) {
     const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     const row = document.createElement('div');
     row.className = `message-row ${sender}`;
 
     if (sender === 'user') {
+      const imgHtml = previewUrl
+        ? `<div style="margin-bottom:8px;"><img src="${previewUrl}" alt="Uploaded drawing" style="max-width:260px; max-height:180px; border-radius:6px; border:1px solid rgba(0,240,255,0.4);" /></div>`
+        : '';
       row.innerHTML = `
         <div class="message-meta">
           <span class="meta-sender">USER // QUERY</span>
           <span class="meta-time">${timeStr}</span>
         </div>
-        <div class="message-box">${escapeHtml(text)}</div>
+        <div class="message-box">${imgHtml}${escapeHtml(text)}</div>
       `;
     } else {
       const formattedContent = formatAIMessage(text);
@@ -291,13 +458,13 @@ function initChat() {
     scrollToBottom();
   }
 
-  function appendThinkingIndicator() {
+  function appendThinkingIndicator(labelText = 'CONSULTING VERIFIED KNOWLEDGE UNITS &amp; SYNTHESIZING PROJECTION...') {
     const row = document.createElement('div');
     row.className = 'message-row ai thinking-row';
     row.innerHTML = `
       <div class="thinking-bubble">
         <div class="radar-spinner"></div>
-        <span class="thinking-text">CONSULTING VERIFIED KNOWLEDGE UNITS &amp; SYNTHESIZING PROJECTION...</span>
+        <span class="thinking-text">${labelText}</span>
       </div>
     `;
     messagesContainer.appendChild(row);

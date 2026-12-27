@@ -29,8 +29,13 @@ from engineering_graphics_ai.cad.projection import project_cad_to_2d
 from engineering_graphics_ai.cad.stl_advanced import analyze_stl_advanced
 from engineering_graphics_ai.intelligence import CorrespondenceConfig
 from engineering_graphics_ai.intelligence.spatial_correspondence import compare_spatial_4axis
-from engineering_graphics_ai.knowledge_autocad import load_autocad_procedures
+from engineering_graphics_ai.knowledge_autocad import (
+    format_autocad_context,
+    load_autocad_procedures,
+    retrieve_autocad_procedures,
+)
 from engineering_graphics_ai.reasoning import build_unified_representation
+from engineering_graphics_ai.verification import verify_drawing
 from engineering_graphics_ai.visual import MAX_UPLOAD_BYTES, inspect_visual_bytes
 
 router = APIRouter()
@@ -80,9 +85,9 @@ async def api_chat(payload: ChatRequest) -> dict[str, Any]:
 @router.post("/api/image_chat")
 async def api_image_chat(
     file: UploadFile = File(...),
-    question: str = Form("Describe this engineering drawing, visible views, features, and any uncertainties."),
+    question: str = Form(""),
 ) -> dict[str, Any]:
-    """Validate an uploaded image/PDF drawing and run multimodal RAG reasoning."""
+    """Validate an uploaded image/PDF drawing and run grounded multimodal RAG reasoning."""
     filename = _safe_filename(file.filename, "drawing.png")
     data = await _read_upload_bounded(file)
     try:
@@ -90,41 +95,86 @@ async def api_image_chat(
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
-    service = get_ai_service()
-    answer = (
-        f"Visual upload validated ({obs.media_type}, {obs.width}x{obs.height}px"
-        f"{f', {obs.page_count} page(s)' if obs.page_count else ''}). "
+    clean_q = question.strip() or (
+        "Analyze this engineering drawing or CAD screenshot thoroughly: identify what it represents, "
+        "drawing type, visible geometric features, readable dimensions/annotations, completed vs missing elements, "
+        "potential drawing mistakes and corrections, next construction steps, and AutoCAD command sequence."
     )
-    source_mode = "deterministic_metadata_only"
 
-    if service.provider_mode == "gemini" and hasattr(service.provider, "generate_multimodal"):
+    service = get_ai_service()
+
+    def _run_multimodal_rag() -> dict[str, Any]:
+        # 1. Deterministic visual verification findings
+        findings = verify_drawing(visual=obs)
+        findings_txt = "\n".join(
+            f"- [{f.rule_id}] {f.title}: {f.verdict.value} — {f.observed_evidence}"
+            for f in findings
+        ) or "No deterministic warnings triggered on file metadata."
+
+        # 2. Hybrid Precision Retrieval over the 141-KU Engineering Graphics corpus
+        eg_chunks = []
         try:
-            prompt = (
-                "You are an Engineering Graphics AI assistant. Inspect the attached drawing image carefully. "
-                "Report ONLY what is clearly observable (drawing type, projection views, visible features, "
-                "legible dimensions, line types). Never invent unreadable dimensions or hidden geometry. "
-                f"List uncertainties explicitly.\n\nUser question: {question}"
-            )
-            answer = await run_in_threadpool(service.provider.generate_multimodal, prompt, images_for_llm)
-            source_mode = "live_gemini_multimodal"
-        except Exception as exc:
-            answer += f"Live Gemini vision call failed ({exc}). Please verify API key/network."
-            source_mode = "provider_error"
-    else:
-        answer += (
-            "Live Gemini vision reasoning is currently unavailable because the server is running in "
-            f"'{service.provider_mode}' mode (no EGAI_API_KEY/GEMINI_API_KEY configured). "
-            "Set EGAI_LLM_PROVIDER=gemini and EGAI_API_KEY to send the original image for full multimodal reasoning."
-        )
+            eg_chunks = service.retriever.search(clean_q, top_k=4)
+        except Exception:
+            eg_chunks = []
+        eg_ctx = "\n\n".join(
+            f"[{c.id}] {c.title}: {c.content[:450]}" for c in eg_chunks
+        ) or "No matching EG knowledge units retrieved."
 
-    return {
-        "status": "ok",
-        "filename": filename,
-        "source": source_mode,
-        "observation": obs.model_dump(),
-        "answer": answer,
-        "images_prepared_count": len(images_for_llm),
-    }
+        # 3. AutoCAD procedural retrieval (80-procedure extension)
+        ac_matches = retrieve_autocad_procedures(clean_q, top_k=3)
+        ac_ctx = format_autocad_context(ac_matches) if ac_matches else "No directly matched AutoCAD procedures."
+
+        answer = (
+            f"Visual upload validated ({obs.media_type}, {obs.width}x{obs.height}px"
+            f"{f', {obs.page_count} page(s)' if obs.page_count else ''}). "
+        )
+        source_mode = "deterministic_metadata_only"
+
+        if service.provider_mode == "gemini" and hasattr(service.provider, "generate_multimodal"):
+            prompt = (
+                "You are EG-AI, a senior Engineering Graphics & AutoCAD assistant. Inspect the attached original image carefully.\n"
+                "Rules:\n"
+                "- Clearly distinguish **OBSERVED** visual facts, **INFERRED** interpretations, and **RETRIEVED** knowledge.\n"
+                "- NEVER invent unreadable dimensions, hidden geometry, or exact measurements from screenshots.\n"
+                "- If the drawing is incomplete or ambiguous, ask 1–2 focused clarification questions instead of guessing.\n"
+                "Include (when relevant):\n"
+                "1. Drawing type & what it represents\n"
+                "2. Visible geometric features, views, readable dimensions & annotations\n"
+                "3. Apparent construction method (completed vs missing elements)\n"
+                "4. Possible mistakes & corrections (BIS SP 46-referenced educational guidance)\n"
+                "5. Recommended next construction steps & AutoCAD command sequence\n\n"
+                f"DETERMINISTIC CHECKS:\n{findings_txt}\n\n"
+                f"RETRIEVED ENGINEERING GRAPHICS KNOWLEDGE (141-KU corpus):\n{eg_ctx}\n\n"
+                f"RETRIEVED AUTOCAD PROCEDURES (80-procedure extension):\n{ac_ctx}\n\n"
+                f"USER QUESTION: {clean_q}"
+            )
+            try:
+                answer = service.provider.generate_multimodal(prompt, images_for_llm)
+                source_mode = "live_gemini_multimodal_rag"
+            except Exception as exc:
+                answer += f"Live Gemini vision call failed ({exc}). Please verify API key/network."
+                source_mode = "provider_error"
+        else:
+            answer += (
+                "Live Gemini vision reasoning is currently unavailable because the server is running in "
+                f"'{service.provider_mode}' mode. Set EGAI_LLM_PROVIDER=gemini and EGAI_API_KEY for full multimodal reasoning."
+            )
+
+        return {
+            "status": "ok",
+            "filename": filename,
+            "question_used": clean_q,
+            "source": source_mode,
+            "observation": obs.model_dump(),
+            "verification_findings": [f.model_dump() for f in findings],
+            "retrieved_ku_ids": [c.id for c in eg_chunks],
+            "retrieved_autocad_ids": [p.id for p, _ in ac_matches],
+            "answer": answer,
+            "images_prepared_count": len(images_for_llm),
+        }
+
+    return await run_in_threadpool(_run_multimodal_rag)
 
 
 @router.post("/api/analyze_dxf")

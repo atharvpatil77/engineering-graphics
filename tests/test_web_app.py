@@ -76,12 +76,75 @@ class TestAPIEndpoints:
         assert data[1]["title"] == "Isometric"
         assert data[2]["title"] == "Engineering Curves"
 
-    def test_api_chat_valid_eg_question(self, client: TestClient) -> None:
+    def test_api_chat_valid_eg_question(self, client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+        """Deterministic contract test isolated from live Gemini network timeouts."""
+        from app import routes as routes_mod
+
+        class _DeterministicService:
+            def answer_question(self, question: str) -> dict[str, object]:
+                assert "isometric scale" in question.lower()
+                return {
+                    "answer": "An isometric scale reduces true lengths by cos(45)/cos(30) ≈ 0.816.",
+                    "status": "ok",
+                }
+
+        monkeypatch.setattr(routes_mod, "get_ai_service", lambda: _DeterministicService())
         response = client.post("/api/chat", json={"question": "What is an isometric scale?"})
         assert response.status_code == 200
         data = response.json()
         assert data["status"] == "ok"
         assert len(data["answer"]) > 20
+
+    def test_chat_ui_exposes_multimodal_controls_and_v21_labels(self, client: TestClient) -> None:
+        response = client.get("/chat")
+        assert response.status_code == 200
+        html = response.text
+        assert "attach-btn" in html
+        assert "attachment-input" in html
+        assert "attachment-bar" in html
+        assert "EG-AI CORE v2.1" in html
+        assert "80 AutoCAD PROCS" in html
+        assert 'href="/viewer"' in html
+
+    def test_api_image_chat_default_prompt_and_retrieval(self, client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+        import io
+        from PIL import Image
+        from app import routes as routes_mod
+
+        class _StubChunk:
+            id = "KU-0001"
+            title = "Isometric Projection"
+            content = "Isometric scale ratio is 0.816."
+
+        class _StubRetriever:
+            def search(self, query: str, top_k: int = 4):
+                return [_StubChunk()]
+
+        class _StubProvider:
+            def generate_multimodal(self, prompt: str, images: list[tuple[bytes, str]]) -> str:
+                assert len(images) == 1
+                assert "KU-0001" in prompt
+                return "OBSERVED: Outer rectangle and circle. Suggested AutoCAD: RECTANG, CIRCLE."
+
+        class _StubService:
+            provider_mode = "gemini"
+            retriever = _StubRetriever()
+            provider = _StubProvider()
+
+        monkeypatch.setattr(routes_mod, "get_ai_service", lambda: _StubService())
+        img = Image.new("RGB", (240, 180), (255, 255, 255))
+        buf = io.BytesIO()
+        img.save(buf, format="PNG")
+        res = client.post(
+            "/api/image_chat",
+            files={"file": ("sketch.png", buf.getvalue(), "image/png")},
+            data={"question": ""},
+        )
+        assert res.status_code == 200
+        data = res.json()
+        assert data["source"] == "live_gemini_multimodal_rag"
+        assert "KU-0001" in data["retrieved_ku_ids"]
+        assert "OBSERVED:" in data["answer"]
 
     def test_api_chat_non_eg_question(self, client: TestClient) -> None:
         response = client.post("/api/chat", json={"question": "Who was the first president of France?"})
