@@ -52,6 +52,8 @@ class ChatResponse(BaseModel):
     """Chat answer response."""
     answer: str
     status: str = "ok"
+    source: str | None = None
+    svg_diagram: str | None = None
 
 
 async def _read_upload_bounded(upload: UploadFile, max_bytes: int = MAX_UPLOAD_BYTES) -> bytes:
@@ -79,6 +81,8 @@ async def api_chat(payload: ChatRequest) -> dict[str, Any]:
     return {
         "answer": result["answer"],
         "status": result.get("status", "ok"),
+        "source": result.get("source"),
+        "svg_diagram": result.get("svg_diagram"),
     }
 
 

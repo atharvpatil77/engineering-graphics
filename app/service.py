@@ -25,6 +25,7 @@ from engineering_graphics_ai.models.interfaces import LLMProvider
 from engineering_graphics_ai.rag.generator import FakeLLMProvider, RAGGenerationError, RAGGenerator
 from engineering_graphics_ai.retrieval.hybrid import HybridKnowledgeRetriever
 from engineering_graphics_ai.retrieval.reranker import CrossEncoderReranker
+from engineering_graphics_ai.solver import solve_eg_problem
 
 logger = logging.getLogger(__name__)
 
@@ -229,6 +230,17 @@ class AIService:
             return {
                 "answer": "Please enter an Engineering Graphics question.",
                 "status": "error",
+            }
+
+        # 0. Deterministic Engineering Graphics numerical solver (takes precedence over LLM math)
+        solver_res = solve_eg_problem(clean_q)
+        if solver_res.matched:
+            return {
+                "answer": solver_res.explanation_markdown,
+                "status": "ok",
+                "source": "deterministic_solver",
+                "svg_diagram": solver_res.svg_diagram,
+                "solver_results": solver_res.results,
             }
 
         # 1. Out-of-domain guard (allow both EG theory and AutoCAD procedural queries)

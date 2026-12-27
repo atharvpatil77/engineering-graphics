@@ -359,18 +359,25 @@ function initChat() {
     scrollToBottom();
 
     try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 75000);
       let response;
-      if (activeFile) {
-        const fd = new FormData();
-        fd.append('file', activeFile);
-        fd.append('question', rawQuestion);
-        response = await fetch('/api/image_chat', { method: 'POST', body: fd });
-      } else {
-        response = await fetch('/api/chat', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ question: rawQuestion }),
-        });
+      try {
+        if (activeFile) {
+          const fd = new FormData();
+          fd.append('file', activeFile);
+          fd.append('question', rawQuestion);
+          response = await fetch('/api/image_chat', { method: 'POST', body: fd, signal: controller.signal });
+        } else {
+          response = await fetch('/api/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ question: rawQuestion }),
+            signal: controller.signal,
+          });
+        }
+      } finally {
+        clearTimeout(timeoutId);
       }
 
       const data = await response.json();
@@ -378,22 +385,31 @@ function initChat() {
 
       if (!response.ok) {
         showUploadError(data.detail || 'Upload rejected by server.');
-        appendMessage('ai', data.detail || 'Could not process the uploaded file.');
+        appendMessage('ai', data.detail || 'Could not process the uploaded file.', null, 'ERROR', null);
       } else if (data.answer) {
-        appendMessage('ai', data.answer);
-        if (activeFile) {
+        const isErr = ['error', 'provider_error', 'rate_limited', 'configuration_error'].includes(data.status);
+        const badge = isErr
+          ? 'PROVIDER ERROR'
+          : (data.source === 'deterministic_solver'
+              ? 'VERIFIED SOLVER'
+              : (data.source && data.source.includes('autocad') ? 'AUTOCAD EXTENSION' : 'GROUNDED BIS-SP46'));
+        appendMessage('ai', data.answer, null, badge, data.svg_diagram || null);
+        if (activeFile && !isErr) {
           isFollowUpContext = true;
           if (attachMeta) {
             attachMeta.textContent = `${formatBytes(activeFile.size)} • Retained for follow-up questions`;
           }
         }
       } else {
-        appendMessage('ai', "I'm sorry, I could not process your query at this moment.");
+        appendMessage('ai', "I'm sorry, I could not process your query at this moment.", null, 'ERROR', null);
       }
     } catch (err) {
       console.error('Chat API Error:', err);
       thinkingElem.remove();
-      appendMessage('ai', 'Error connecting to Engineering Graphics AI service. Please verify your connection.');
+      const msg = err && err.name === 'AbortError'
+        ? 'The request timed out after 75 seconds. The upstream AI provider may be overloaded — please retry.'
+        : 'Error connecting to Engineering Graphics AI service. Please verify your connection.';
+      appendMessage('ai', msg, null, 'ERROR', null);
     } finally {
       sendBtn.disabled = false;
       textarea.focus();
@@ -418,7 +434,7 @@ function initChat() {
     setTimeout(() => { chatForm.dispatchEvent(new Event('submit')); }, 150);
   }
 
-  function appendMessage(sender, text, previewUrl = null) {
+  function appendMessage(sender, text, previewUrl = null, badgeLabel = 'GROUNDED BIS-SP46', svgDiagram = null) {
     const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     const row = document.createElement('div');
     row.className = `message-row ${sender}`;
@@ -436,13 +452,17 @@ function initChat() {
       `;
     } else {
       const formattedContent = formatAIMessage(text);
+      const svgHtml = svgDiagram ? `<div style="margin-top:12px;">${svgDiagram}</div>` : '';
+      const badgeStyle = (badgeLabel === 'PROVIDER ERROR' || badgeLabel === 'ERROR')
+        ? ' style="background:rgba(239,68,68,0.2);color:#fca5a5;border-color:rgba(239,68,68,0.5);"'
+        : '';
       row.innerHTML = `
         <div class="message-meta">
           <span class="meta-sender">EG-AI // RESPONSE</span>
-          <span class="meta-badge">GROUNDED BIS-SP46</span>
+          <span class="meta-badge"${badgeStyle}>${badgeLabel}</span>
           <span class="meta-time">${timeStr}</span>
         </div>
-        <div class="message-box ai-content">${formattedContent}</div>
+        <div class="message-box ai-content">${formattedContent}${svgHtml}</div>
       `;
       // Render LaTeX math in the AI message box after DOM insertion
       const msgBox = row.querySelector('.ai-content');
